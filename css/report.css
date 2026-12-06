@@ -17,7 +17,19 @@
 .chapterInner {
   max-width: 1180px;
   margin: 0 auto;
-  padding: var(--space-16) var(--space-6);
+  padding: clamp(72px, 11vh, 150px) var(--space-6);
+}
+
+/* A beat is one thing to look at. It holds most of a screen and centres its
+   content in that space, so the next beat shows as a sliver at the bottom and
+   you know to keep going. Four small figures crammed into one viewport is what
+   this replaces: the eye could not tell which of them it was meant to read. */
+.beat {
+  min-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(40px, 7vh, 88px);
 }
 
 /* each section announces itself once, quietly */
@@ -60,7 +72,7 @@
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   gap: var(--space-2);
-  height: clamp(180px, 26vh, 300px);
+  height: clamp(150px, 21vh, 260px);
   margin-bottom: var(--space-10);
 }
 .collage figure { margin: 0; overflow: hidden; border-radius: var(--radius-surface); }
@@ -83,7 +95,7 @@
   margin: var(--space-6) 0 0;
   max-width: 54ch;
   font-size: clamp(16px, 1.5vw, 21px);
-  line-height: 1.55;
+  line-height: 1.62;
   color: var(--ink-2);
 }
 .coverFoot {
@@ -108,7 +120,7 @@
 
 /* ---------- 2. the figure ---------- */
 
-.figureWrap { text-align: center; padding-block: var(--space-10); }
+.figureWrap { text-align: center; }
 .bigEyebrow {
   margin: 0 0 var(--space-4);
   font-size: var(--text-md);
@@ -142,9 +154,8 @@
 .statRow {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: var(--space-6);
-  margin-top: var(--space-16);
-  padding-top: var(--space-6);
+  gap: clamp(24px, 4vw, 56px);
+  padding-top: var(--space-8);
   border-top: 1px solid var(--line);
   text-align: left;
 }
@@ -414,68 +425,79 @@
 
 /* ===========================================================================
    Figures added 2026-12-05, each one taken from a reference rather than
-   invented: the logo field from Dovetail, the ring from 1Password, the
+   invented: the cluster from Framer, the ring from 1Password, the
    facing bars from Retool, the source list from Duolingo. Maximal in how
    much is on screen, minimal in how much you have to read to get it.
    =========================================================================== */
 
-/* ---- the logo field, behind the cover (Dovetail) ---- */
+/* ---- the cover cluster (Framer, Unfair) ---- */
+/* Three marks overlapping and a circle for the other 28. It is one line tall,
+   which is the whole point: the logo wall that was here pushed the headline
+   below the fold on load. */
 
-.field {
+.cluster {
   display: flex;
+  align-items: center;
+  gap: var(--space-4);
   flex-wrap: wrap;
-  gap: var(--space-2);
   margin-bottom: var(--space-8);
 }
-.fieldTile {
+.clusterStack { display: flex; align-items: center; }
+.clusterDot {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 0 0 3px var(--canvas);
+  margin-left: -10px;
   display: inline-flex;
   align-items: center;
-  gap: var(--label-gap);
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-control);
-  background: var(--canvas);
-  font-size: var(--text-sm);
-  line-height: var(--leading-sm);
-  color: var(--ink-3);
-  /* Thirty of them recede so one can come forward. This is the only place on
-     the page where opacity carries meaning, and it is safe here because the
-     name is also written next to every tile. */
-  opacity: .42;
-  filter: grayscale(1);
-  transition: opacity var(--dur-fluid) var(--ease), filter var(--dur-fluid) var(--ease);
+  justify-content: center;
+  overflow: hidden;
+  flex: 0 0 auto;
 }
-.fieldTile:hover { opacity: 1; filter: none; color: var(--ink); }
-.fieldTile .dsNavMedia { flex: 0 0 18px; width: 18px; height: 18px; }
-.fieldTile .fieldName { white-space: nowrap; }
-
-/* the one that is lit */
-.fieldTile[data-origin="africa"] {
-  opacity: 1;
-  filter: none;
-  color: var(--ink);
+.clusterStack .clusterDot:first-child { margin-left: 0; }
+.clusterDot img { width: 22px; height: 22px; object-fit: contain; display: block; }
+.clusterDot[data-more="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--canvas);
+  font-size: var(--text-sm);
   font-weight: 600;
-  border-color: var(--highlight-edge);
-  background-image: linear-gradient(var(--highlight), var(--highlight));
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
+  font-variant-numeric: tabular-nums;
+}
+.clusterSay {
+  margin: 0;
+  font-size: var(--text-md);
+  line-height: var(--leading-read);
+  color: var(--ink-3);
 }
 
 /* ---- the ring (1Password) ---- */
 
+/* Centred as a PAIR. It used to be flex:1 on the words, which stretched the
+   text box to the right edge while the words themselves stopped at 24ch, so
+   the block looked like it had a hole in it. Both parts size to content now
+   and the pair sits in the middle. */
 .ringBlock {
   display: flex;
   align-items: center;
-  gap: var(--space-10);
+  justify-content: center;
+  gap: clamp(32px, 6vw, 96px);
   flex-wrap: wrap;
-  margin-top: var(--space-16);
-  padding: var(--space-8);
+  padding: clamp(32px, 6vh, 80px) var(--space-8);
   border: 1px solid var(--line);
   border-radius: var(--radius-surface);
   background: var(--surface);
   text-align: left;
 }
-.ringSvg { width: 180px; height: 180px; flex: 0 0 180px; display: block; }
+.ringSvg {
+  width: clamp(200px, 24vw, 320px);
+  height: clamp(200px, 24vw, 320px);
+  flex: 0 0 auto;
+  display: block;
+}
 .ringTrack { stroke: var(--line-strong); }
 .ringArc   { stroke: var(--origin); }
 .ringText {
@@ -485,12 +507,12 @@
   fill: var(--ink);
   font-variant-numeric: tabular-nums;
 }
-.ringSay { flex: 1; min-width: 260px; }
+.ringSay { flex: 0 1 440px; min-width: 260px; }
 .ringSay p {
   margin: 0;
   font-family: var(--font-read);
-  font-size: clamp(20px, 2.2vw, 30px);
-  line-height: 1.3;
+  font-size: clamp(21px, 2.3vw, 32px);
+  line-height: 1.36;
   max-width: 24ch;
   text-wrap: balance;
 }
@@ -505,7 +527,7 @@
 
 /* ---- the facing bars (Retool) ---- */
 
-.facing { margin-top: var(--space-12); }
+.facing { display: block; }
 .facingHead {
   display: grid;
   grid-template-columns: 1fr 160px 1fr;
@@ -631,5 +653,4 @@
   .paperPlate { height: 86px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fieldTile { transition: none; }
 }

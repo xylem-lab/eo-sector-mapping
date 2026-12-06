@@ -9,8 +9,8 @@
       one row, no legend. Africa's row is one office and one link, which is a
       sliver on both sides, and that is the whole argument in one line.
 
-   3. The logo field. All 31 marks behind the cover headline, every one of
-      them faded except Syecomp.
+   3. The cluster. Three marks and a +28 on the cover, with one line of
+      fact under them. Small on purpose: it sits above the headline.
 
    No library. Three functions, each one writes markup into an element that
    already exists.                                                            */
@@ -68,23 +68,36 @@
     }).join('');
   }
 
-  /* ---- 3. the logo field ------------------------------------------------ */
+  /* ---- 3. the cluster, on the cover ---------------------------------- */
+  /* Three marks overlapping, then a circle carrying everyone else, then one
+     line of fact. The wall of 31 logos that was here read as a sponsor strip
+     and pushed the headline off the first screen; this says the same thing in
+     a tenth of the height. Framer and Unfair both do it this way. */
 
-  function field(orgs) {
-    /* Reach order, so the biggest operators sit first and the eye crosses
-       them on the way to the one that is lit. */
-    var sorted = orgs.slice().sort(function (a, b) { return b.af.length - a.af.length; });
-    return sorted.map(function (o) {
-      var africa = o.cont === 'Africa';
-      var has = window.LOGOS && window.LOGOS[String(o.id)];
-      var w = String(o.name).split(/[^A-Za-z0-9]+/).filter(Boolean);
-      var mark = window.C.media(has
-        ? { logo: 'img/logos/' + o.id + '.png' }
-        : { mono: (w.length > 1 ? w[0][0] + w[1][0] : (w[0] || '?').slice(0, 2)) });
-      return '<span class="fieldTile"' + (africa ? ' data-origin="africa"' : '') +
-             ' title="' + window.C.esc(o.name + ' · ' + o.hq) + '">' + mark +
-             '<span class="fieldName">' + window.C.esc(o.name) + '</span></span>';
-    }).join('');
+  var SHOWN = 3;
+
+  function cluster(orgs) {
+    var withMark = orgs.slice()
+      .sort(function (a, b) { return b.af.length - a.af.length; })
+      .filter(function (o) { return window.LOGOS && window.LOGOS[String(o.id)]; });
+
+    var lead = withMark.slice(0, SHOWN);
+    var rest = orgs.length - lead.length;
+
+    var dots = lead.map(function (o) {
+      return '<span class="clusterDot" title="' + window.C.esc(o.name) + '">' +
+             '<img src="img/logos/' + o.id + '.png" alt="" loading="lazy">' +
+             '</span>';
+    }).join('') +
+    '<span class="clusterDot" data-more="true">+' + rest + '</span>';
+
+    var countries = new Set();
+    orgs.forEach(function (o) { o.af.forEach(function (t) { countries.add(t[0]); }); });
+
+    return '<span class="clusterStack" aria-hidden="true">' + dots + '</span>' +
+           '<p class="clusterSay">' + orgs.length +
+           ' organisations watching farms across ' + countries.size +
+           ' African countries</p>';
   }
 
   window.FIGURES = {
@@ -93,8 +106,8 @@
       if (r) r.innerHTML = ring(1, D.orgs.length);
       var f = $('#facing');
       if (f) f.innerHTML = facing(D.orgs);
-      var g = $('#field');
-      if (g) g.innerHTML = field(D.orgs);
+      var g = $('#cluster');
+      if (g) g.innerHTML = cluster(D.orgs);
     }
   };
 })();

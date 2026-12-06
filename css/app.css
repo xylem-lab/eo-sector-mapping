@@ -26,22 +26,17 @@ body {
   top: 0;
   z-index: 20;
 }
-/* The lab's mark. No logo file exists, so this is a typographic lockup plus a
-   drawn mark: three vessels of different heights inside a rounded square.
-   Xylem is the tissue that carries water up a plant, which is what the three
-   strokes are. Drop a real SVG in over it the day the lab has one. */
+/* The lab's own mark: the tree whose roots run into circuit traces, with the
+   satellite. Cropped out of XylemLab logo.png, whose "LAB" is set in white and
+   so disappears on a light page. The name is set in the page's own type
+   instead, which also means the lockup works in both themes. */
 .lockup { display: flex; align-items: center; gap: var(--space-2); }
-.lockupMark { width: 26px; height: 26px; flex: 0 0 auto; }
-.lmBox {
-  fill: none;
-  stroke: var(--primary);
-  stroke-width: 1.5;
-}
-.lmFlow {
-  fill: none;
-  stroke: var(--primary);
-  stroke-width: 1.5;
-  stroke-linecap: round;
+.lockupMark {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  display: block;
+  object-fit: contain;
 }
 .lockupText { display: flex; flex-direction: column; line-height: 1.15; }
 .lockupText b { font-weight: 600; font-size: var(--text-md); letter-spacing: -0.01em; }
