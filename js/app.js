@@ -187,16 +187,11 @@
   /* the arcs arrive once; a reader who asked for no animation gets them
      already there rather than a map of invisible lines */
   function drawIn(svg) {
-    all('#map .flow').forEach(function (p) {
-      var len = 0;
-      try { len = p.getTotalLength(); } catch (e) { len = 0; }
-      p.style.setProperty('--dash', len.toFixed(1));
-    });
-    /* The offsets are all this function owns now. motion.js puts #map into
-       .scrub and writes one progress number a frame; report.css works out
-       each arc's share of it from --n. .drawn stays for the no-script and
-       no-animation paths, where the scrub rule is not in play and the arcs
-       have to be simply there. */
+    /* This used to measure all 88 paths with getTotalLength to feed --dash,
+       which the draw-on reveal needed. The reveal runs on stroke-opacity now,
+       so the measurement is gone and so are 88 forced layouts on load.
+       .drawn stays for the no-script and no-animation paths, where the scrub
+       rule is not in play and the arcs have to be simply there. */
     svg.classList.add('drawn');
   }
 

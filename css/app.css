@@ -70,9 +70,24 @@ body {
   /* Square ends on a thin curve leave a visible nick where the line meets its
      dot. Every routed line in the reference set is round-capped. */
   stroke-linecap: round;
+  /* Dashed, because these are NOT routes. Nobody travels Virginia to Lusaka
+     along this curve: the line says an organisation works in a country, and a
+     solid stroke claims a path through the space between. Felt and PamPam draw
+     the same distinction, solid for a way you go, broken for a thing you are
+     connected to.
+
+     Round caps extend each dash by half the stroke width at both ends, so the
+     gap has to outrun the dash or a thick line closes up into a solid one.
+     That is why the heavier variants below carry their own pattern rather
+     than inheriting this one. */
+  stroke-dasharray: 2.2 3.2;
   transition: stroke var(--fast) var(--ease), stroke-width var(--fast) var(--ease), opacity var(--fast) var(--ease);
 }
-.flow[data-origin="africa"] { stroke: var(--origin); stroke-width: 1.6; }
+.flow[data-origin="africa"] {
+  stroke: var(--origin);
+  stroke-width: 1.6;
+  stroke-dasharray: 3.4 4.6;
+}
 
 .hq {
   fill: var(--flow-hi);
@@ -105,6 +120,7 @@ body {
   opacity: .92;
   stroke: var(--primary-mark);
   stroke-width: 1.1;
+  stroke-dasharray: 2.6 3.6;
 }
 .map[data-sel] .flow[data-on="true"][data-origin="africa"] { stroke: var(--origin); }
 .map[data-sel] .hq { fill-opacity: .18; }

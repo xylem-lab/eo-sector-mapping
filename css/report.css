@@ -443,8 +443,19 @@ html { scroll-behavior: smooth; }
    .flow class is used by the presentation stage, which has no .drawn parent,
    and an unscoped rule would leave every arc there at full offset, which is
    to say invisible. */
-#map .flow { stroke-dasharray: var(--dash, 0); stroke-dashoffset: var(--dash, 0); }
-#map.drawn .flow { stroke-dashoffset: 0; transition: stroke-dashoffset 400ms cubic-bezier(.22,.9,.32,1); }
+/* The reveal used to run on stroke-dashoffset against a dasharray set to the
+   path's whole length, which is the standard draw-on trick and which took
+   stroke-dasharray for itself. The dash now has a job: it says these lines are
+   relationships, not routes. So the arrival moves to stroke-opacity.
+
+   stroke-opacity rather than opacity, because selection already owns opacity
+   to dim the unchosen field. Kept apart they MULTIPLY, which is what is
+   wanted: an arc that has not arrived yet stays invisible whether it is
+   selected or not, and one that has arrived but is not selected lands at the
+   .06 the dimming asks for. On one property they would have fought by
+   specificity and the losing one would have been silently dropped. */
+#map .flow { stroke-opacity: 0; }
+#map.drawn .flow { stroke-opacity: 1; transition: stroke-opacity 400ms cubic-bezier(.22,.9,.32,1); }
 
 @media (max-width: 1180px) {
   .rail { display: none; }
@@ -849,7 +860,12 @@ html { scroll-behavior: smooth; }
 #map.scrub .flow,
 #map.scrub.drawn .flow {
   --q: clamp(0, calc((var(--p, 1) - var(--n, 0) * 0.52) / 0.48), 1);
-  stroke-dashoffset: calc(var(--dash, 0) * (1 - var(--q)));
+  stroke-opacity: var(--q);
+  /* The dashes travel the last stretch as the arc fades up, so an arriving
+     line still reads as going somewhere. It is the same scrub number, so it
+     runs backwards on the way up like everything else, and it is still at
+     rest once the arc has landed. */
+  stroke-dashoffset: calc((1 - var(--q)) * 26);
   transition: none;
 }
 
