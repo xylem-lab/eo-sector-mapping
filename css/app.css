@@ -67,6 +67,9 @@ body {
   fill: none;
   stroke: var(--flow);
   stroke-width: .7;
+  /* Square ends on a thin curve leave a visible nick where the line meets its
+     dot. Every routed line in the reference set is round-capped. */
+  stroke-linecap: round;
   transition: stroke var(--fast) var(--ease), stroke-width var(--fast) var(--ease), opacity var(--fast) var(--ease);
 }
 .flow[data-origin="africa"] { stroke: var(--origin); stroke-width: 1.6; }
@@ -89,8 +92,20 @@ body {
 .hqHit:focus-visible + .hq { fill-opacity: 1; }
 .site { fill: var(--africa-line); }
 
-.map[data-sel] .flow { opacity: .1; }
-.map[data-sel] .flow[data-on="true"] { opacity: 1; stroke: var(--flow-hi); stroke-width: 1.4; }
+/* Selection is carried by COLOUR on a quiet ground, not by weight. Going
+   darker and thicker is what made nine arcs from one office read as a single
+   slab: the eye saw one heavy mark, not nine relationships. Terracotta is the
+   page's designated mark colour, it is the only saturated thing on the map, and
+   at 1.1px the arcs stay separate where they bundle near the office.
+
+   The resting field drops to .06 rather than .1 so the selected set has an
+   almost empty page to sit on, which is what every routed map does. */
+.map[data-sel] .flow { opacity: .06; }
+.map[data-sel] .flow[data-on="true"] {
+  opacity: .92;
+  stroke: var(--primary-mark);
+  stroke-width: 1.1;
+}
 .map[data-sel] .flow[data-on="true"][data-origin="africa"] { stroke: var(--origin); }
 .map[data-sel] .hq { fill-opacity: .18; }
 .map[data-sel] .hq[data-on="true"] { fill-opacity: 1; }

@@ -8,11 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
-<link rel="stylesheet" href="css/tokens.css?v=19">
-<link rel="stylesheet" href="css/components.css?v=19">
-<link rel="stylesheet" href="css/app.css?v=19">
-<link rel="stylesheet" href="css/report.css?v=19">
-<link rel="stylesheet" href="css/stage.css?v=19">
+<link rel="stylesheet" href="css/tokens.css?v=20">
+<link rel="stylesheet" href="css/components.css?v=20">
+<link rel="stylesheet" href="css/app.css?v=20">
+<link rel="stylesheet" href="css/report.css?v=20">
+<link rel="stylesheet" href="css/stage.css?v=20">
 </head>
 <body>
 
@@ -118,14 +118,29 @@
     <aside class="mapPanel">
       <p class="mapPanelHead" id="panelhead"></p>
       <div class="detail" id="detail" data-open="false"></div>
-      <div class="mapList" id="list"></div>
+      <div class="mapList" id="list" data-lenis-prevent></div>
     </aside>
   </div>
 
-  <div class="chapterInner" style="padding-top:var(--space-4);padding-bottom:var(--space-16)">
+  <div class="chapterInner" style="padding-top:var(--space-4)">
     <p class="statKey" style="max-width:72ch">The dots sit in the middle of a country, not at a
       street address, so everyone in the same country shares one dot. A dot with a ring around it
       has more than one organisation on it. Press it to see who.</p>
+  </div>
+
+  <!-- The map above answers "where does the work go". It cannot answer "is that
+       where the farmers are", because every country on it is drawn at its land
+       area, and land area is not people. So the same 31 organisations again,
+       over a continent redrawn by rural population. -->
+  <div class="chapterInner cartoWrap" style="padding-bottom:var(--space-16)">
+    <div class="beat"><div class="cartoSection reveal">
+      <h2 class="cartoHead">Now put the farmers back in</h2>
+      <p class="cartoLede">A map drawn at land area says Namibia matters as much as Malawi.
+        Farming does not work that way. Here every African country is redrawn as a circle
+        sized by how many people live rurally, and shaded by how many of the 31 work there.
+        The biggest circles are the palest.</p>
+      <div class="cartoBlock" id="cartogram"></div>
+    </div></div>
   </div>
 </section>
 
@@ -246,17 +261,18 @@
   <p class="stageHint" id="stageHint"></p>
 </section>
 
-<script src="js/vendor/lenis.min.js?v=19"></script>
-<script src="js/components.js?v=19"></script>
-<script src="js/icons.js?v=19"></script>
-<script src="js/flags.js?v=19"></script>
-<script src="js/figures.js?v=19"></script>
-<script src="js/world.js?v=19"></script>
-<script src="js/stage.js?v=19"></script>
-<script src="js/report.js?v=19"></script>
-<script src="js/app.js?v=19"></script>
-<script src="js/motion.js?v=19"></script>
-<script src="js/scroll.js?v=19"></script>
+<script src="js/vendor/lenis.min.js?v=20"></script>
+<script src="js/components.js?v=20"></script>
+<script src="js/icons.js?v=20"></script>
+<script src="js/flags.js?v=20"></script>
+<script src="js/figures.js?v=20"></script>
+<script src="js/carto.js?v=20"></script>
+<script src="js/world.js?v=20"></script>
+<script src="js/stage.js?v=20"></script>
+<script src="js/report.js?v=20"></script>
+<script src="js/app.js?v=20"></script>
+<script src="js/motion.js?v=20"></script>
+<script src="js/scroll.js?v=20"></script>
 
 </body>
 </html>

@@ -206,6 +206,8 @@ html { scroll-behavior: smooth; }
   top: var(--space-4);
   right: var(--space-4);
   width: 300px;
+  /* it floats over the map, so it takes its share of the stage and no more */
+  max-width: calc(100% - var(--space-8));
   max-height: calc(100% - var(--space-8));
   display: flex;
   flex-direction: column;
@@ -225,7 +227,18 @@ html { scroll-behavior: smooth; }
   color: var(--ink-3);
 }
 .mapPanelHead b { color: var(--ink); font-weight: 600; }
-.mapList { overflow-y: auto; }
+/* `min-height: 0` is the whole fix. A flex child's min-height defaults to its
+   CONTENT height, so this list refused to shrink, grew past the panel, and the
+   panel's overflow: hidden quietly clipped it. The rows past the cut could not
+   be reached and the wheel did nothing, because there was no scrollable box
+   for it to act on. `data-lenis-prevent` on the element in the markup hands the
+   wheel back from the smooth-scroll layer once there IS one. */
+.mapList {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
 
 .detail { padding: var(--space-3); border-bottom: 1px solid var(--line); display: none; }
 .detail[data-open="true"] { display: block; }
@@ -433,7 +446,7 @@ html { scroll-behavior: smooth; }
 #map .flow { stroke-dasharray: var(--dash, 0); stroke-dashoffset: var(--dash, 0); }
 #map.drawn .flow { stroke-dashoffset: 0; transition: stroke-dashoffset 400ms cubic-bezier(.22,.9,.32,1); }
 
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .rail { display: none; }
   .mapPanel { position: static; width: auto; max-height: none; margin: var(--space-4); box-shadow: none; }
 }
@@ -862,6 +875,11 @@ html { scroll-behavior: smooth; }
   transform: scale(calc(1 + var(--a, 0) * 0.02));
   transform-origin: 50% 40%;
 }
+/* The settle scales the stage past its own box, and the panel is pinned to
+   that box's right edge, so at the top of the move the panel rode off the
+   side of the screen. Clip to the stage: the map may bleed, the panel may
+   not. */
+.mapStage { overflow: hidden; }
 [data-motion="live"] .mapPanel {
   opacity: calc(1 - var(--a, 0) * 1.4);
   transform: translate3d(calc(var(--a, 0) * 22px), 0, 0);
@@ -922,4 +940,236 @@ mark.hl {
   padding: 0 0.14em;
   margin: 0 -0.14em;
   border-radius: 1px;
+}
+
+
+/* ===================================================================
+   The cartogram.
+
+   Layout is figure-left, apparatus-right, because the apparatus is three
+   things a reader uses WHILE looking at the figure (a readout, two keys and
+   the full list) and sending any of them below the fold would mean scrolling
+   away from the thing they explain.
+   =================================================================== */
+
+.cartoBlock {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+.cartoBlock > .ctNote { grid-column: 1 / -1; }
+
+.ctStage { position: relative; min-width: 0; }
+.ctSvg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* ---- the circles ---------------------------------------------------- */
+
+.ctCircle {
+  stroke: var(--carto-stroke);
+  stroke-width: 1;
+  fill: var(--carto-empty);
+  transition: fill var(--fast) var(--ease), stroke-width var(--fast) var(--ease);
+  cursor: pointer;
+}
+.ctCircle[data-cls="1"] { fill: var(--carto-1); }
+.ctCircle[data-cls="2"] { fill: var(--carto-2); }
+.ctCircle[data-cls="3"] { fill: var(--carto-3); }
+.ctCircle[data-cls="4"] { fill: var(--carto-4); }
+.ctCircle[data-cls="0"] { fill: var(--carto-empty); stroke: var(--carto-empty-line); }
+
+/* Focus dims the field rather than brightening one circle. Brightening works
+   on a chart with six marks; across fifty it just adds a fifty-first value to
+   the colour scale the reader is already reading. */
+.cartoBlock[data-focused]:not([data-focused=""]) .ctCircle { opacity: .34; }
+.cartoBlock[data-focused]:not([data-focused=""]) .ctCircle.is-on {
+  opacity: 1;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.ctCircle:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.ctName {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  fill: var(--ink);
+  pointer-events: none;
+}
+.ctName[data-cls="3"], .ctName[data-cls="4"] { fill: var(--canvas); }
+
+/* ---- the locator ---------------------------------------------------- */
+/* A Dorling throws adjacency away, and readers misread cartogram topology
+   even when a true map sits beside them, so this is linked rather than
+   merely present: focusing a circle lights the same country here. */
+
+.ctLoc {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 27%;
+  max-width: 190px;
+  margin: 0;
+  padding: var(--space-2);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-surface);
+}
+.ctLoc svg { display: block; width: 100%; height: auto; }
+.ctLoc figcaption {
+  margin-top: var(--space-1);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  line-height: var(--lh-sm);
+  color: var(--ink-3);
+}
+.ctShape {
+  fill: var(--carto-empty);
+  stroke: var(--carto-empty-line);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  transition: fill var(--fast) var(--ease);
+}
+.ctShape.is-on { fill: var(--origin); }
+
+/* ---- the apparatus -------------------------------------------------- */
+
+.ctSide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.ctRead {
+  padding: var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-surface);
+  min-height: 116px;
+}
+.ctReadHint, .ctReadLine, .ctReadStat, .ctReadRate {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  line-height: var(--lh-read);
+  color: var(--ink-2);
+}
+.ctReadHint { color: var(--ink-3); }
+.ctReadName {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-ui);
+  font-size: var(--text-md);
+  line-height: var(--lh-md);
+  font-weight: 600;
+  color: var(--ink);
+}
+.ctReadStat b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ctReadLine { margin-top: var(--space-1); }
+.ctReadNone { color: var(--ink-3); }
+.ctReadRate {
+  margin-top: var(--space-1);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.ctKey { display: flex; flex-direction: column; gap: var(--label-gap); }
+.ctKeyHead {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  line-height: var(--lh-sm);
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.ctKeyList { display: flex; flex-direction: column; gap: var(--space-1); }
+.ctKeyRow {
+  display: flex;
+  align-items: center;
+  gap: var(--label-gap);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  line-height: var(--lh-sm);
+  color: var(--ink-2);
+}
+.ctSw {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--carto-stroke);
+  background: var(--carto-empty);
+}
+.ctSw[data-cls="1"] { background: var(--carto-1); }
+.ctSw[data-cls="2"] { background: var(--carto-2); }
+.ctSw[data-cls="3"] { background: var(--carto-3); }
+.ctSw[data-cls="4"] { background: var(--carto-4); }
+.ctSw[data-cls="0"] { background: var(--carto-empty); border-color: var(--carto-empty-line); }
+
+.ctKeySvg { display: block; width: 100%; max-width: 184px; height: auto; overflow: visible; }
+.ctKeyCircle { fill: none; stroke: var(--line-strong); stroke-width: 1; }
+.ctKeyTick {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  fill: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- the full list -------------------------------------------------- */
+/* Every country is here, so nothing the figure says is reachable only by
+   hitting a circle a few pixels across. The rows are the shared nav item;
+   only the selected tint and the scroll container belong to this figure. */
+
+.ctRows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 340px;
+  /* the same flex-child trap the map panel fell into: an explicit max-height
+     saves this one, but min-height: 0 is what actually guarantees it */
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-2);
+}
+.ctRowWrap { display: block; }
+.ctRowWrap.is-on .dsNavItem {
+  background: var(--origin-soft);
+  color: var(--ink);
+}
+
+.ctNote, .ctFail {
+  margin: var(--space-4) 0 0;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  line-height: var(--lh-read);
+  color: var(--ink-3);
+  max-width: 86ch;
+}
+.ctNote b { font-weight: 600; color: var(--ink-2); }
+
+@media (max-width: 900px) {
+  .cartoBlock { grid-template-columns: minmax(0, 1fr); }
+  .ctLoc { position: static; width: 100%; max-width: 150px; margin-top: var(--space-3); }
+  .ctRows { max-height: 260px; }
+}
+
+.cartoSection { display: flex; flex-direction: column; gap: var(--space-4); }
+.cartoHead {
+  margin: 0;
+  font-family: var(--font-read);
+  font-size: var(--text-lg);
+  line-height: var(--lh-lg);
+  font-weight: 600;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.cartoLede {
+  margin: 0;
+  max-width: 62ch;
+  font-family: var(--font-ui);
+  font-size: var(--text-md);
+  line-height: var(--lh-read);
+  color: var(--ink-2);
 }

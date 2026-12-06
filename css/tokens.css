@@ -554,3 +554,53 @@
     --fringe-b: rgba(226, 124, 84, 0.26);
   }
 }
+
+
+/* ---------- the cartogram scale -----------------------------------------
+   A single-hue sequential ramp, four steps, light to dark. Three rules put
+   it here rather than on any colour the page already owns.
+
+   It is not terracotta. Terracotta is the accent and the page allows one
+   primary thing per screen; spending it on a four-step scale would leave the
+   figure's actual finding nothing louder to be marked with.
+
+   It is not a status hue. Success, warning and error name a CONDITION, and
+   "six organisations work here" is a quantity, not a condition. An amber
+   country would read as a country in trouble.
+
+   It is not `--origin` either, which on this page means the one arc that
+   starts inside Africa. Teal is in the project's vocabulary and unused in
+   this scope, so the figure gets a hue of its own that collides with nothing.
+
+   Sequential, not diverging: there is no meaningful midpoint between one
+   organisation and nine. More is darker in light mode and lighter in dark,
+   so in both themes more data reads as more ink.                          */
+:root {
+  --carto-1: #D7E8ED;
+  --carto-2: #93C3D0;
+  --carto-3: #4E92A6;
+  --carto-4: #0E6F86;
+  --carto-stroke: rgba(27, 25, 23, 0.22);
+  --carto-empty: #ECE9E4;
+  --carto-empty-line: rgba(27, 25, 23, 0.14);
+}
+[data-theme="dark"] {
+  --carto-1: #1D3A42;
+  --carto-2: #2E6273;
+  --carto-3: #4A96AC;
+  --carto-4: #7CC8DD;
+  --carto-stroke: rgba(236, 234, 231, 0.26);
+  --carto-empty: #22252B;
+  --carto-empty-line: rgba(236, 234, 231, 0.16);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --carto-1: #1D3A42;
+    --carto-2: #2E6273;
+    --carto-3: #4A96AC;
+    --carto-4: #7CC8DD;
+    --carto-stroke: rgba(236, 234, 231, 0.26);
+    --carto-empty: #22252B;
+    --carto-empty-line: rgba(236, 234, 231, 0.16);
+  }
+}

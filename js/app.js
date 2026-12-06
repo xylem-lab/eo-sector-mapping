@@ -332,14 +332,21 @@
 
     /* the logo manifest is small and optional: if it fails, every row falls
        back to initials and nothing else changes */
+    /* The cartogram is its own file because it carries 49 country outlines and
+       the flow map needs none of them. It is also optional in the same way the
+       logo manifest is: if it fails, that one figure says so and the rest of
+       the page is untouched. */
     Promise.all([
       fetch('data/edges.json').then(function (r) { return r.json(); }),
       fetch('img/logos/logos.json').then(function (r) { return r.json(); })
-        .catch(function () { return {}; })
+        .catch(function () { return {}; }),
+      fetch('data/cartogram.json').then(function (r) { return r.json(); })
+        .catch(function () { return null; })
     ]).then(function (res) {
       D = res[0];
       window.LOGOS = res[1];
       render();
+      if (window.CARTO) window.CARTO.mount(res[2]);
     });
   }
 
