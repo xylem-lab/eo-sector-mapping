@@ -1,0 +1,635 @@
+/* EO SECTOR MAPPING — the report.
+
+   Five sections, one idea each, a numbered stepper down the left edge.
+   Catherine screen-shares this instead of a PowerPoint; a journalist reads
+   it afterwards. Both need the same thing: one claim per screenful.
+
+   References in ../references: 05 and 07 for the cover, 01 and 03 for the
+   figure, 15 / 16 / 19 for the map, 04 for the dark band, 12 / 13 for the
+   index.                                                                   */
+
+/* ---------- chapters ---------- */
+
+.chapter {
+  position: relative;
+  scroll-margin-top: 0;
+}
+.chapterInner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: var(--space-16) var(--space-6);
+}
+
+/* each section announces itself once, quietly */
+.kicker {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-6);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-weight: 600;
+  letter-spacing: var(--tracking-dense);
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.kicker .num { font-variant-numeric: tabular-nums; color: var(--line-strong); }
+
+/* calm fade-up as a section arrives */
+.reveal { opacity: 0; transform: translateY(16px); }
+.reveal.seen {
+  opacity: 1;
+  transform: none;
+  transition: opacity 320ms var(--ease), transform 320ms var(--ease);
+}
+
+/* ---------- 1. cover ---------- */
+
+.cover {
+  /* the masthead is sticky at 56px, so a full 100vh cover pushes its own
+     credit line below the fold, which is the one thing a cover must not do */
+  min-height: calc(100vh - 56px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-16) var(--space-6) var(--space-8);
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.collage {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--space-2);
+  height: clamp(180px, 26vh, 300px);
+  margin-bottom: var(--space-10);
+}
+.collage figure { margin: 0; overflow: hidden; border-radius: var(--radius-surface); }
+.collage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.collage .c1 { grid-column: span 5; }
+.collage .c2 { grid-column: span 3; }
+.collage .c3 { grid-column: span 4; }
+
+.coverTitle {
+  font-family: var(--font-read);
+  font-size: clamp(40px, 7.4vw, 104px);
+  line-height: 0.98;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin: 0;
+  max-width: 16ch;
+  text-wrap: balance;
+}
+.coverThesis {
+  margin: var(--space-6) 0 0;
+  max-width: 54ch;
+  font-size: clamp(16px, 1.5vw, 21px);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.coverFoot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+  margin-top: var(--space-10);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+.credit {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.credit b { display: block; font-weight: 600; color: var(--ink-2); letter-spacing: var(--tracking-dense); }
+
+/* ---------- 2. the figure ---------- */
+
+.figureWrap { text-align: center; padding-block: var(--space-10); }
+.bigEyebrow {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-md);
+  color: var(--ink-3);
+}
+.bigNumber {
+  font-family: var(--font-read);
+  font-size: clamp(110px, 20vw, 260px);
+  line-height: .84;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: var(--origin-ink);
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+.bigNumber .of {
+  font-size: .34em;
+  letter-spacing: -0.01em;
+  color: var(--ink-3);
+}
+.bigCaption {
+  margin: var(--space-5) auto 0;
+  max-width: 22ch;
+  font-family: var(--font-read);
+  font-size: clamp(22px, 2.8vw, 40px);
+  line-height: 1.25;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.statRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-6);
+  margin-top: var(--space-16);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+.statVal {
+  display: block;
+  font-family: var(--font-read);
+  font-size: clamp(40px, 4.4vw, 64px);
+  line-height: 1;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.statKey {
+  display: block;
+  margin-top: var(--space-2);
+  font-size: var(--text-md);
+  line-height: var(--leading-read);
+  color: var(--ink-3);
+  max-width: 24ch;
+}
+
+/* ---------- 3. the map ---------- */
+
+.mapChapter .chapterInner { padding-bottom: var(--space-8); }
+.mapStage {
+  position: relative;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.mapStage .map { display: block; width: 100%; height: auto; }
+
+.mapPanel {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  width: 300px;
+  max-height: calc(100% - var(--space-8));
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-surface);
+  background: var(--canvas);
+  box-shadow: var(--shadow-pop);
+  overflow: hidden;
+}
+.mapPanelHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+.mapPanelHead b { color: var(--ink); font-weight: 600; }
+.mapList { overflow-y: auto; }
+
+.detail { padding: var(--space-3); border-bottom: 1px solid var(--line); display: none; }
+.detail[data-open="true"] { display: block; }
+.detailName {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-2);
+  font-size: 15px;
+  font-weight: 500;
+}
+.detailMeta {
+  display: flex; align-items: center; gap: var(--space-2);
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm); color: var(--ink-3);
+}
+.detailMeta .ic { color: var(--ink-3); }
+.detailCountries { margin: 0; font-size: var(--text-sm); line-height: var(--leading-read); color: var(--ink-2); }
+.detailCountries em { color: var(--ink-3); font-style: normal; }
+
+/* several organisations share a country centroid, so the dot is a stack.
+   A ring says how many, and clicking cycles rather than always picking the
+   topmost in DOM order. */
+.hqStack { stroke: var(--canvas); stroke-width: .8; }
+.stackRing { fill: none; stroke: var(--flow-hi); stroke-opacity: .5; }
+
+/* ---------- 4. the statement ---------- */
+
+.statement {
+  position: relative;
+  background: var(--statement-bg);
+  color: var(--statement-ink);
+  overflow: hidden;
+}
+.statement::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('../img/eo-mali-inland-delta.jpg');
+  background-size: cover;
+  background-position: center 40%;
+  opacity: .22;
+  filter: grayscale(.3);
+}
+.statement::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--statement-veil-top), var(--statement-veil-bot));
+}
+.statementInner { position: relative; z-index: 1; }
+.statement .kicker { color: var(--statement-ink-3); }
+.statement .kicker .num { color: var(--statement-ink-4); }
+.statementLead {
+  font-family: var(--font-read);
+  font-size: clamp(26px, 3.4vw, 46px);
+  line-height: 1.22;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+  max-width: 20ch;
+  text-wrap: balance;
+}
+.statementBody {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+.statementBody p { margin: 0; color: var(--statement-ink-2); line-height: 1.7; }
+.statementBody b { color: var(--statement-ink); font-weight: 600; }
+
+/* ---------- 5. index and method ---------- */
+
+.tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-5); }
+
+.orgTable { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.orgTable th {
+  text-align: left;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-weight: 600;
+  color: var(--ink-3);
+  border-bottom: 1px solid var(--line-strong);
+  white-space: nowrap;
+}
+.orgTable td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--text-md);
+  line-height: var(--leading-read);
+  vertical-align: top;
+}
+.orgTable tbody tr:hover { background: var(--hover); }
+.orgTable .num { text-align: right; }
+.orgTable .sector { display: inline-flex; align-items: center; gap: var(--label-gap); color: var(--ink-2); }
+.orgTable .who { display: inline-flex; align-items: center; gap: var(--space-2); }
+.orgTable .who > span { font-weight: 500; }
+
+/* The one African head office, struck straight across the row the way a
+   highlighter crosses a line of print: a single band at about two thirds the
+   row's height, not reaching either end, with the ink left black underneath.
+   A row cannot be lifted or scaled without its columns tearing away from
+   their neighbours, so the hover reaction here is the band growing to fill
+   the row rather than the pop-out the panel gets. */
+.orgTable tr[data-origin="africa"] {
+  background-image: linear-gradient(var(--highlight), var(--highlight));
+  background-repeat: no-repeat;
+  background-size: calc(100% - 10px) 64%;
+  background-position: 5px 60%;
+  transition: background-size var(--dur-fluid) var(--ease);
+}
+.orgTable tr[data-origin="africa"]:hover { background-size: 100% 100%; }
+.orgTable tr[data-origin="africa"] .dsPin { color: var(--highlight-ink); }
+.orgTable tr[data-origin="africa"] .who > span { font-weight: 600; }
+
+.method { margin-top: var(--space-12); }
+.method h3 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-weight: 600;
+  letter-spacing: var(--tracking-dense);
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.method ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: var(--space-2); }
+.method li { color: var(--ink-2); max-width: 78ch; line-height: var(--leading-read); }
+
+.attrib {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-8);
+  margin-top: var(--space-12);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+.attrib a, .attrib span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--label-gap);
+  font-size: var(--text-sm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  text-decoration: none;
+  opacity: .7;
+  transition: opacity 180ms var(--ease), color 180ms var(--ease);
+}
+.attrib a:hover { opacity: 1; color: var(--ink); }
+
+/* ---------- the stepper ---------- */
+
+.rail {
+  position: fixed;
+  left: var(--space-5);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.rail a {
+  width: var(--h-sm);
+  height: var(--h-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  font: 500 var(--text-sm)/1 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+  text-decoration: none;
+  transition: color 180ms var(--ease), background 180ms var(--ease), border-color 180ms var(--ease);
+}
+.rail a:hover { color: var(--ink); border-color: var(--line-strong); }
+.rail a[aria-current="true"] { color: var(--canvas); background: var(--ink); border-color: var(--ink); }
+.rail a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* ---------- motion ---------- */
+
+/* The arcs draw themselves in, once. Scoped to #map on purpose: the same
+   .flow class is used by the presentation stage, which has no .drawn parent,
+   and an unscoped rule would leave every arc there at full offset, which is
+   to say invisible. */
+#map .flow { stroke-dasharray: var(--dash, 0); stroke-dashoffset: var(--dash, 0); }
+#map.drawn .flow { stroke-dashoffset: 0; transition: stroke-dashoffset 400ms cubic-bezier(.22,.9,.32,1); }
+
+@media (max-width: 1080px) {
+  .rail { display: none; }
+  .mapPanel { position: static; width: auto; max-height: none; margin: var(--space-4); box-shadow: none; }
+}
+@media (max-width: 760px) {
+  .chapterInner, .cover { padding-left: var(--space-4); padding-right: var(--space-4); }
+  .collage { height: 150px; }
+  .collage .c3 { display: none; }
+  .collage .c1 { grid-column: span 7; }
+  .collage .c2 { grid-column: span 5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .orgTable tr[data-origin="africa"] .who { transition: none; }
+  #map.drawn .flow { transition: none; }
+  .rail a, .attrib a { transition: none; }
+}
+
+/* ===========================================================================
+   Figures added 2026-12-05, each one taken from a reference rather than
+   invented: the logo field from Dovetail, the ring from 1Password, the
+   facing bars from Retool, the source list from Duolingo. Maximal in how
+   much is on screen, minimal in how much you have to read to get it.
+   =========================================================================== */
+
+/* ---- the logo field, behind the cover (Dovetail) ---- */
+
+.field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-8);
+}
+.fieldTile {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--label-gap);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--canvas);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  color: var(--ink-3);
+  /* Thirty of them recede so one can come forward. This is the only place on
+     the page where opacity carries meaning, and it is safe here because the
+     name is also written next to every tile. */
+  opacity: .42;
+  filter: grayscale(1);
+  transition: opacity var(--dur-fluid) var(--ease), filter var(--dur-fluid) var(--ease);
+}
+.fieldTile:hover { opacity: 1; filter: none; color: var(--ink); }
+.fieldTile .dsNavMedia { flex: 0 0 18px; width: 18px; height: 18px; }
+.fieldTile .fieldName { white-space: nowrap; }
+
+/* the one that is lit */
+.fieldTile[data-origin="africa"] {
+  opacity: 1;
+  filter: none;
+  color: var(--ink);
+  font-weight: 600;
+  border-color: var(--highlight-edge);
+  background-image: linear-gradient(var(--highlight), var(--highlight));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+/* ---- the ring (1Password) ---- */
+
+.ringBlock {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  flex-wrap: wrap;
+  margin-top: var(--space-16);
+  padding: var(--space-8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-surface);
+  background: var(--surface);
+  text-align: left;
+}
+.ringSvg { width: 180px; height: 180px; flex: 0 0 180px; display: block; }
+.ringTrack { stroke: var(--line-strong); }
+.ringArc   { stroke: var(--origin); }
+.ringText {
+  font-family: var(--font-read);
+  font-size: 46px;
+  font-weight: 600;
+  fill: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ringSay { flex: 1; min-width: 260px; }
+.ringSay p {
+  margin: 0;
+  font-family: var(--font-read);
+  font-size: clamp(20px, 2.2vw, 30px);
+  line-height: 1.3;
+  max-width: 24ch;
+  text-wrap: balance;
+}
+.ringSay small {
+  display: block;
+  margin-top: var(--space-3);
+  font-size: var(--text-md);
+  line-height: var(--leading-read);
+  color: var(--ink-3);
+  max-width: 46ch;
+}
+
+/* ---- the facing bars (Retool) ---- */
+
+.facing { margin-top: var(--space-12); }
+.facingHead {
+  display: grid;
+  grid-template-columns: 1fr 160px 1fr;
+  align-items: end;
+  gap: var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--line-strong);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-weight: 600;
+  letter-spacing: var(--tracking-dense);
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.facingHead span:first-child { text-align: right; }
+.facingHead span:nth-child(2) { text-align: center; letter-spacing: 0; text-transform: none; font-weight: 400; }
+
+.facingRow {
+  display: grid;
+  grid-template-columns: 1fr 160px 1fr;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+.facingSide { display: flex; align-items: center; gap: var(--space-3); }
+.facingSide[data-side="left"] { flex-direction: row-reverse; }
+.facingBar {
+  height: 22px;
+  border-radius: 2px;
+  background: var(--primary-mark);
+  min-width: 3px;
+  transform-origin: right center;
+}
+.facingSide[data-side="right"] .facingBar { transform-origin: left center; background: var(--ink-3); }
+.facingVal {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  flex: 0 0 auto;
+}
+.facingName { text-align: center; font-size: var(--text-md); color: var(--ink-2); }
+
+.facingRow[data-origin="africa"] {
+  background-image: linear-gradient(var(--highlight), var(--highlight));
+  background-repeat: no-repeat;
+  background-size: calc(100% - 10px) 72%;
+  background-position: 5px 56%;
+}
+.facingRow[data-origin="africa"] .facingName { font-weight: 600; color: var(--ink); }
+.facingRow[data-origin="africa"] .facingBar { background: var(--origin); }
+
+/* ---- flags ---- */
+
+.flag {
+  width: 20px;
+  height: 15px;
+  flex: 0 0 20px;
+  object-fit: cover;
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  display: inline-block;
+  vertical-align: -2px;
+}
+.place { display: inline-flex; align-items: center; gap: var(--label-gap); }
+.places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+.places .place { display: inline-flex; align-items: center; gap: var(--label-gap); }
+.places .place[data-drawn="false"] { color: var(--ink-3); }
+
+/* ---- the source list (Duolingo) ---- */
+
+.papers { display: flex; flex-direction: column; margin-top: var(--space-4); }
+.paper {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-3);
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+.paper:last-child { border-bottom: none; }
+.paperPlate {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 118px;
+  padding: var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--surface);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  color: var(--ink-3);
+  overflow: hidden;
+}
+.paperPlate b {
+  font-family: var(--font-read);
+  font-size: 15px;
+  line-height: 1.2;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.paperPlate i { font-style: normal; font-variant-numeric: tabular-nums; }
+.paperTitle { margin: 0 0 var(--space-1); font-size: var(--text-md); font-weight: 600; line-height: var(--leading-read); }
+.paperWho { margin: 0 0 var(--space-2); font-size: var(--text-md); color: var(--ink-2); }
+.paperWhere { margin: 0; font-size: var(--text-sm); color: var(--ink-3); }
+.paperWhere a { color: var(--link); }
+
+@media (max-width: 760px) {
+  .ringBlock { gap: var(--space-6); padding: var(--space-4); }
+  .facingHead, .facingRow { grid-template-columns: 1fr 96px 1fr; gap: var(--space-2); }
+  .facingVal { font-size: var(--text-md); }
+  .paper { grid-template-columns: 64px 1fr; }
+  .paperPlate { height: 86px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fieldTile { transition: none; }
+}

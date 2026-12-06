@@ -1,0 +1,167 @@
+/* THE STAGE — presentation mode.
+
+   Catherine screen-shares this to a World Bank webinar and talks over it.
+   So the map is the room, not a chart in a box, and the number floats on it
+   at a size that survives a projector.
+
+   Reference: Google Analytics realtime (full-bleed map, floating card,
+   explicit exit), Reducto and Browserbase (one enormous figure with tiny
+   labels), Kit (numbered steps down the left edge).
+
+   Three steps. One click between any two. Nothing else on screen.            */
+
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: var(--canvas);
+  display: none;
+}
+body[data-mode="stage"] .stage { display: block; }
+body[data-mode="stage"] { overflow: hidden; }
+body[data-mode="stage"] .masthead,
+body[data-mode="stage"] .rail,
+body[data-mode="stage"] .chapter { display: none; }
+
+/* ---------- the ground ---------- */
+
+.stageMap { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stageMap .land { fill: var(--land);   stroke: var(--land-line);   stroke-width: .4; }
+.stageMap .afr  { fill: var(--africa); stroke: var(--africa-line); stroke-width: .4; }
+
+.stageMap .flow {
+  fill: none;
+  stroke: var(--flow);
+  stroke-width: .6;
+  opacity: 0;
+  transition: opacity var(--dur-settle) var(--ease), stroke var(--dur-fluid) var(--ease);
+}
+.stageMap .hq {
+  fill: var(--flow-hi);
+  fill-opacity: 0;
+  transition: fill-opacity var(--dur-settle) var(--ease);
+}
+
+/* step 1 — the ground is quiet, the number does the work */
+body[data-step="1"] .stageMap .flow { opacity: .14; }
+body[data-step="1"] .stageMap .hq   { fill-opacity: .18; }
+
+/* step 2 — every line, so the volume lands */
+body[data-step="2"] .stageMap .flow { opacity: .5; }
+body[data-step="2"] .stageMap .hq   { fill-opacity: .55; }
+body[data-step="2"] .stageMap .flow[data-origin="africa"] {
+  stroke: var(--origin); stroke-width: 2.4; opacity: 1;
+}
+
+/* step 3 — one organisation at a time */
+body[data-step="3"] .stageMap .flow { opacity: .06; }
+body[data-step="3"] .stageMap .hq   { fill-opacity: .1; }
+body[data-step="3"] .stageMap .flow[data-on="true"] {
+  opacity: 1; stroke: var(--flow-hi); stroke-width: 1.8;
+}
+body[data-step="3"] .stageMap .hq[data-on="true"] { fill-opacity: 1; }
+
+/* ---------- the figure ---------- */
+
+.figure {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+  max-width: min(92vw, 1100px);
+}
+.figEyebrow {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-weight: 600;
+  letter-spacing: var(--tracking-dense);
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.figNumber {
+  font-family: var(--font-read);
+  font-size: clamp(96px, 22vw, 320px);
+  line-height: .86;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+.figNumber.accent { color: var(--origin); }
+.figCaption {
+  margin: var(--space-4) 0 0;
+  font-family: var(--font-read);
+  font-size: clamp(20px, 2.4vw, 34px);
+  line-height: 1.3;
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+.figNote {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-md);
+  line-height: var(--leading-read);
+  color: var(--ink-3);
+}
+
+/* the figure sits on a plate only where lines run beneath it */
+.figPlate {
+  display: inline-block;
+  padding: var(--space-6) var(--space-8);
+  border-radius: var(--radius-surface);
+  background: color-mix(in srgb, var(--canvas) 86%, transparent);
+}
+
+/* ---------- the stepper ---------- */
+
+.steps {
+  position: absolute;
+  left: var(--space-8);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.step {
+  width: var(--h-sm);
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+  position: relative;
+}
+.step[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--canvas);
+}
+
+/* ---------- chrome, as quiet as it can be ---------- */
+
+.stageBar {
+  position: absolute;
+  right: var(--space-6);
+  top: var(--space-6);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.stageHint {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-6);
+  transform: translateX(-50%);
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+
+@media (max-width: 760px) {
+  .steps { left: 50%; top: auto; bottom: var(--space-10); transform: translateX(-50%); flex-direction: row; }
+  .figNumber { font-size: clamp(72px, 30vw, 160px); }
+  .stageHint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stageMap .flow, .stageMap .hq, .step { transition: none; }
+}

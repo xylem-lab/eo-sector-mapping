@@ -1,0 +1,525 @@
+/* ===========================================================================
+   Base design system — tokens.
+
+   This is the ONLY file in the project permitted to hold a colour literal.
+   `scripts/check_compliance.py` gate X7 enforces that; everything else binds
+   `var(--token)`.
+
+   Three layers, in order:
+     1. primitive/*   raw values, reference only. Never bound by a component.
+     2. semantic/*    what the base system ships. Same names, same values, so a rule
+                      written here would drop into the portal unchanged.
+     3. domain/*      this product's own vocabulary (the drought scale),
+                      aliased ONTO the semantic status families so the whole
+                      palette can move off terracotta by editing layer 1.
+
+   Scope is [data-ds="v1"], matching the portal, so an un-opted element keeps
+   browser defaults rather than silently inheriting a half-applied theme.
+   Dark is the base; light overrides. Both are complete.
+   =========================================================================== */
+
+:root {
+  /* ---- 1. PRIMITIVES — raw, reference only ---- */
+  --base-navy:               #12151C;
+  --base-navy-chrome:        #0A0C10;
+  --base-navy-chrome-2:      #0E1016;
+  --base-deep-navy:          #1F242D;
+  --base-bg-hover-raw:       #252B35;
+  --base-bg-active-raw:      #2D333F;
+  --base-white:              #FFFFFF;
+  --base-sand:               #E3D5C0;
+  --base-text-secondary-raw: #A0B0C0;
+  --base-text-muted-raw:     #8F9CAA;
+
+  --base-terracotta:         #9C3B22;
+  --base-terracotta-hover:   #B04327;
+  --base-terracotta-active:  #7E2F1B;
+  --base-terracotta-bright:  #D97352;
+  --base-terracotta-link:    #DE8467;
+  --base-terracotta-mark:    #C96645;
+
+  --base-success:            #22B573;
+  --base-success-bright:     #3DDB94;
+  --base-warning:            #E8A23D;
+  --base-warning-bright:     #F2BD66;
+  --base-error:              #E5484D;
+  --base-error-bright:       #F87171;
+  --base-info:               #2FA8D5;
+  --base-info-bright:        #7CB8FF;
+  --base-slate-soft:         #667380;
+  --base-ink:                #0F172A;
+
+  /* ---- GEOMETRY — mode-invariant, so it lives on the bare root ---- */
+
+  /* The three-tier shape contract. Chrome and cells square, controls and
+     fields 4, surfaces 6, counts and people full. */
+  --radius-none:    0px;
+  --radius-control: 4px;
+  --radius-field:   4px;
+  --radius-surface: 6px;
+  --radius-full:    9999px;
+
+  /* The 4px grid. 6 is the one off-grid value (label to control) and is
+     written as a literal at its call sites, visible in review. */
+  --space-1: 4px;   --space-2: 8px;   --space-3: 12px;  --space-4: 16px;
+  --space-5: 20px;  --space-6: 24px;  --space-8: 32px;  --space-10: 40px;
+  --space-12: 48px; --space-16: 64px;
+  --label-gap: 6px;
+
+  /* The control ladder. There is no fourth tier. */
+  --h-lg: 36px;  --h-md: 32px;  --h-sm: 28px;
+  --pad-lg: 16px; --pad-md: 12px; --pad-sm: 8px;
+
+  /* Chips are NOT on that ladder. Passive metadata, three tiers of their own,
+     each a rung tighter for a count badge than for a chip. */
+  --chip-sm: 20px; --chip-md: 24px; --chip-lg: 32px;
+  --badge-sm: 18px; --badge-md: 22px; --badge-lg: 30px;
+
+  /* The glove-touch boundary. Anything pressable below this gets a 44x44
+     ::after; gate X3 checks it is actually there. */
+  --touch: 44px;
+
+  /* ---- TYPE — the six base textStyles, plus two documented branches ---- */
+  --font-ui:   'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-read: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  /* No monospace anywhere. Figures set in Inter with tabular-nums. */
+  --font-mono: var(--font-ui);
+
+  --text-cover: 52px;  --leading-cover: 58px;
+  --text-xl:    38px;  --leading-xl:    46px;
+  --text-lg:    18px;  --leading-lg:    24px;
+  --text-md:    13px;  --leading-md:    18px;
+  --text-sm:    12px;  --leading-sm:    16px;
+  --text-xs:    10px;  --leading-xs:    12px;   /* column heads only (gate X6) */
+
+  /* Reading tier: text that stacks or wraps, rather than one line. */
+  --leading-read-sm: 18px;
+  --leading-read:    20px;
+
+  /* BRANCH. The base scale tops out at 38px for a cover headline because nothing in a
+     fab-shop OS is spoken aloud. This product is nothing else: a presenter
+     reads off the screen at arm's length. Fluid 23-28px on 1.58. */
+  --text-air: clamp(23px, 1.75vw, 28px);
+  --leading-air: 1.58;
+
+  --tracking-dense: 0.08em;
+  --tracking-chip:  0;
+
+  /* ---- MOTION — the base curves and durations ---- */
+  --ease:            cubic-bezier(0.16, 1, 0.3, 1);     /* ease-out-expo */
+  --ease-spring:     cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-instant:     150ms;
+  --dur-fluid:       300ms;
+  --dur-settle:      420ms;
+}
+
+/* =========================================================================
+   2. SEMANTIC — dark is the base, exactly as the portal ships it
+   ========================================================================= */
+
+[data-ds="v1"] {
+  color-scheme: dark;
+
+  /* Monotonic L* surface ladder. Never a drop shadow for depth. */
+  --bg-chrome:   var(--base-navy-chrome);
+  --bg-chrome-2: var(--base-navy-chrome-2);
+  --bg-surface:  var(--base-navy);
+  --bg-elevated: var(--base-deep-navy);
+  --bg-hover:    var(--base-bg-hover-raw);
+  --bg-active:   var(--base-bg-active-raw);
+  --row-hover:   var(--bg-hover);
+
+  /* Translucent sand. A solid border the value of its surface disappears. */
+  --border:          rgba(227, 213, 192, 0.14);
+  --border-subtle:   rgba(227, 213, 192, 0.08);
+  --border-strong:   rgba(227, 213, 192, 0.26);
+  --border-card:     rgba(227, 213, 192, 0.08);
+  --divider:         rgba(227, 213, 192, 0.16);
+  --divider-strong:  rgba(227, 213, 192, 0.24);
+
+  --text-primary:   var(--base-white);
+  --text-secondary: var(--base-text-secondary-raw);
+  --text-muted:     var(--base-text-muted-raw);
+  --text-sand:      var(--base-sand);
+  --text-on-primary: var(--base-white);
+
+  /* Terracotta split by job: --primary is a FILL that carries a white label,
+     --primary-mark is a LINE drawn on the surface, --link is link TEXT. */
+  --primary:        var(--base-terracotta);
+  --primary-hover:  var(--base-terracotta-hover);
+  --primary-active: var(--base-terracotta-active);
+  --primary-bright: var(--base-terracotta-bright);
+  --primary-mark:   var(--base-terracotta-mark);
+  --link:           var(--base-terracotta-link);
+  --primary-soft:   rgba(156, 59, 34, 0.16);
+  --primary-border: rgba(156, 59, 34, 0.25);
+
+  /* 16% is the tint rule for every -soft, without exception. */
+  --success:        var(--base-success);
+  --success-bright: var(--base-success-bright);
+  --success-soft:   rgba(34, 181, 115, 0.16);
+  --success-border: rgba(34, 181, 115, 0.28);
+  --warning:        var(--base-warning);
+  --warning-bright: var(--base-warning-bright);
+  --warning-soft:   rgba(232, 162, 61, 0.16);
+  --warning-border: rgba(232, 162, 61, 0.28);
+  --error:          var(--base-error);
+  --error-bright:   var(--base-error-bright);
+  --error-soft:     rgba(229, 72, 77, 0.16);
+  --error-border:   rgba(229, 72, 77, 0.28);
+  --info:           var(--base-info);
+  --info-bright:    var(--base-info-bright);
+  --info-soft:      rgba(47, 168, 213, 0.16);
+
+  --neutral-soft-16: rgba(102, 115, 128, 0.16);
+
+  /* The highlighter. Not a status: a status says what condition a thing is
+     in, and this says "of everything here, THIS is the one you came for".
+     A product sets its own values; these are the fallback. */
+  --highlight:      rgba(255, 206, 61, 0.20);
+  --highlight-edge: rgba(255, 206, 61, 0.46);
+  --highlight-ink:  var(--warning-bright);
+
+  /* Surface-agnostic. Outline and ghost controls carry no fill of their own;
+     these lift whatever surface they land on. */
+  --overlay-hover:  rgba(255, 255, 255, 0.08);
+  --overlay-active: rgba(255, 255, 255, 0.12);
+
+  /* The terracotta selection wash, 8%. One pair, so one edit reaches every
+     selected row. Never a solid --primary fill: "you picked this" is not a
+     primary action, and it must not count against the one-primary limit. */
+  --nav-selected-bg:  rgba(156, 59, 34, 0.08);
+  --nav-selected-ink: var(--link);
+
+  --focus: var(--base-info-bright);
+  --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.32), 0 2px 6px rgba(0, 0, 0, 0.24);
+
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+[data-ds="v1"][data-theme="light"] {
+  color-scheme: light;
+
+  --bg-chrome:   #E7E9ED;
+  --bg-chrome-2: #F1F3F5;
+  --bg-surface:  #F7F8FA;
+  --bg-elevated: #FFFFFF;
+  --bg-hover:    #E5E8EE;
+  --bg-active:   #DADFE7;
+  --row-hover:   rgba(15, 23, 42, 0.03);
+
+  --border:         rgba(15, 23, 42, 0.12);
+  --border-subtle:  rgba(15, 23, 42, 0.07);
+  --border-strong:  rgba(15, 23, 42, 0.22);
+  --border-card:    rgba(15, 23, 42, 0.09);
+  --divider:        var(--border-subtle);
+  --divider-strong: var(--border);
+
+  --text-primary:   var(--base-ink);
+  --text-secondary: #475569;
+  --text-muted:     #586371;
+  --text-sand:      #6E5F4C;
+
+  /* The -bright halves are TEXT colours. In light they have to go dark
+     enough to hold 4.5:1 at 12px, so they invert rather than brighten. */
+  --link:           var(--base-terracotta);
+  --success-bright: #136540;
+  --warning-bright: #76531F;
+  --error-bright:   #973033;
+  --info-bright:    #1C6682;
+
+  --overlay-hover:  rgba(15, 23, 42, 0.04);
+  --overlay-active: rgba(15, 23, 42, 0.08);
+
+  /* 20% yellow is invisible on white; on paper a highlighter is nearly
+     opaque and the ink shows through it. */
+  --highlight:      rgba(255, 214, 71, 0.62);
+  --highlight-edge: rgba(246, 190, 23, 0.90);
+
+  --shadow-popover: 0 8px 24px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+/* =========================================================================
+   3. DOMAIN — the drought scale.
+
+   Aliases onto the semantic status families rather than introducing four new
+   hues. A status hue names a CONDITION, and these are conditions: moderate
+   drought is the harm, mild is the warning, normal is the clear state, and
+   "not named in the script" is an absence of information, so it takes the
+   neutral family and never a hue.
+
+   Swapping the palette later means editing layer 1. Nothing below changes.
+   ========================================================================= */
+
+[data-ds="v1"] {
+  --lvl-moderate:        var(--error);
+  --lvl-moderate-soft:   var(--error-soft);
+  --lvl-moderate-ink:    var(--error-bright);
+  --lvl-moderate-border: var(--error-border);
+
+  --lvl-mild:            var(--warning);
+  --lvl-mild-soft:       var(--warning-soft);
+  --lvl-mild-ink:        var(--warning-bright);
+  --lvl-mild-border:     var(--warning-border);
+
+  --lvl-normal:          var(--success);
+  --lvl-normal-soft:     var(--success-soft);
+  --lvl-normal-ink:      var(--success-bright);
+  --lvl-normal-border:   var(--success-border);
+
+  /* No reading on record. Grey on purpose: an absence is not a condition. */
+  --lvl-unstated:        var(--text-muted);
+  --lvl-unstated-soft:   var(--neutral-soft-16);
+  --lvl-unstated-ink:    var(--text-muted);
+  --lvl-unstated-border: var(--border-strong);
+
+  /* Map ground. A choropleth is terrain you read a card against, not a chart,
+     so the resting fill is a wash and only the focused district comes up. */
+  --map-fill-rest:  0.14;
+  --map-fill-focus: 0.52;
+  --map-fill-dim:   0.07;
+}
+
+/* ===================================================================
+   EO Sector Mapping — project additions. The map needs a ground, a
+   flow colour and one accent for the single arc that starts inside
+   Africa. Everything above is the shared base and is not edited here.
+   =================================================================== */
+:root {
+  /* 3-tier shape contract */
+  --radius-none: 0px;
+  --radius-control: 4px;
+  --radius-field: 4px;
+  --radius-surface: 6px;
+  --radius-full: 9999px;
+
+  /* 4px grid, 6 / 12 / 16 rhythm */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+  --space-12: 48px; --space-16: 64px;
+  --label-gap: 6px;
+
+  /* control heights: there is no fourth tier */
+  --h-lg: 36px; --h-md: 32px; --h-sm: 28px;
+
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-read: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+
+  --text-xl: 38px;  --lh-xl: 44px;
+  --text-lg: 18px;  --lh-lg: 24px;
+  --text-md: 13px;  --lh-md: 18px;
+  --text-sm: 12px;  --lh-sm: 16px;
+  --lh-read: 20px;
+  --tracking-dense: 0.08em;
+
+  --ease: cubic-bezier(.22, .9, .32, 1);
+  --fast: 140ms; --base: 240ms; --slow: 420ms;
+
+  /* light */
+  --canvas:      #FFFFFF;
+  --surface:     #FAFAF9;
+  --surface-2:   #F5F4F2;
+  --hover:       #F2F1EF;
+  --line:        #E8E6E3;
+  --line-strong: #D8D5D1;
+  --ink:         #1B1917;
+  --ink-2:       #55504B;
+  --ink-3:       #8B847D;
+
+  /* the two terracottas, by job: fill vs mark */
+  --primary:      #9C3B22;
+  --primary-mark: #C96645;
+  --link:         #B2512F;
+  --on-primary:   #FFFFFF;
+
+  /* the map */
+  --land:        #EFEDEA;
+  --land-line:   #DFDCD8;
+  --africa:      #F3E4DC;
+  --africa-line: #D9B6A4;
+  --flow:        rgba(85, 80, 75, .22);
+  --flow-hi:     #55504B;
+  --origin:      #0E6F86;          /* the one line that starts in Africa */
+  --origin-soft: rgba(14, 111, 134, .16);
+
+  --focus: #0E6F86;
+  --shadow-pop: 0 4px 16px rgba(27,25,23,.10), 0 1px 3px rgba(27,25,23,.06);
+
+  /* The statement band. It is deliberately dark in BOTH themes: a chapter
+     break in a light page, a continuation in a dark one. So it carries its
+     own ink rather than the theme's, and these tokens are not overridden
+     below. The veil is what keeps the NASA photograph behind the type from
+     costing the words their contrast. */
+  --statement-bg:       #15161A;
+  --statement-ink:      #ECEAE7;
+  --statement-ink-2:    rgba(236, 234, 231, .78);
+  --statement-ink-3:    rgba(236, 234, 231, .50);
+  --statement-ink-4:    rgba(236, 234, 231, .30);
+  --statement-veil-top: rgba(21, 22, 26, .82);
+  --statement-veil-bot: rgba(21, 22, 26, .94);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --canvas:      #15161A;
+    --surface:     #1B1D22;
+    --surface-2:   #22252B;
+    --hover:       #272B32;
+    --line:        #2E323A;
+    --line-strong: #3D424B;
+    --ink:         #ECEAE7;
+    --ink-2:       #A8A39D;
+    --ink-3:       #79736D;
+
+    --primary:      #C14A2A;
+    --primary-mark: #D97352;
+    --link:         #DE8467;
+
+    --land:        #22252B;
+    --land-line:   #2E323A;
+    --africa:      #342520;
+    --africa-line: #5C3A2E;
+    --flow:        rgba(168, 163, 157, .20);
+    --flow-hi:     #ECEAE7;
+    --origin:      #5CB4CE;
+    --origin-soft: rgba(92, 180, 206, .18);
+
+    --focus: #5CB4CE;
+    --shadow-pop: 0 6px 22px rgba(0,0,0,.46), 0 1px 3px rgba(0,0,0,.34);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --canvas:      #15161A;
+  --surface:     #1B1D22;
+  --surface-2:   #22252B;
+  --hover:       #272B32;
+  --line:        #2E323A;
+  --line-strong: #3D424B;
+  --ink:         #ECEAE7;
+  --ink-2:       #A8A39D;
+  --ink-3:       #79736D;
+
+  --primary:      #C14A2A;
+  --primary-mark: #D97352;
+  --link:         #DE8467;
+
+  --land:        #22252B;
+  --land-line:   #2E323A;
+  --africa:      #342520;
+  --africa-line: #5C3A2E;
+  --flow:        rgba(168, 163, 157, .20);
+  --flow-hi:     #ECEAE7;
+  --origin:      #5CB4CE;
+  --origin-soft: rgba(92, 180, 206, .18);
+
+  --focus: #5CB4CE;
+  --shadow-pop: 0 6px 22px rgba(0,0,0,.46), 0 1px 3px rgba(0,0,0,.34);
+  color-scheme: dark;
+}
+
+/* ===========================================================================
+   4. EO PALETTE — the final word, and the only place these decisions live.
+
+   The base ships terracotta because the portal it came from is a fabrication
+   shop. The system colour here is electric indigo, picked by elimination.
+
+   On a page about Earth observation, most hues already MEAN something before
+   the interface gets to use them: green is vegetation, which is literally
+   what NDVI renders and what the data measures; blue is water; amber is the
+   Africa accent below; red is an alert. Indigo is the one bright hue on the
+   wheel that carries no reading in this subject, so it can be pure
+   interface. It is also as far from the gold as it is possible to get, which
+   is what makes the one highlighted row hit as hard as it does.
+
+   That warm half does one job and one job only: Syecomp. One organisation in
+   the sample is headquartered in Africa, which is the finding, so the gold
+   marks its arc and its dot and a highlighter wash marks its row. Nothing
+   else on the page is allowed to be warm. The moment a second thing is gold,
+   the gold stops meaning "this is the one".
+
+   Both scopes are set together. The bare :root serves anything outside
+   [data-ds="v1"]; the scoped block overrides the base semantic layer above,
+   which is where the buttons and links actually read their colour from.
+   =========================================================================== */
+
+:root,
+[data-ds="v1"],
+[data-ds="v1"][data-theme="light"] {
+  --primary:         #4F3BD9;
+  --primary-hover:   #5B48E5;
+  --primary-active:  #3F2FB5;
+  --primary-bright:  #6A57F0;
+  --primary-mark:    #6A57F0;
+  --link:            #4A38CC;
+  --primary-soft:    rgba(79, 59, 217, 0.16);
+  --primary-border:  rgba(79, 59, 217, 0.25);
+  --nav-selected-bg:  rgba(79, 59, 217, 0.08);
+  --nav-selected-ink: var(--link);
+  --on-primary:      #FFFFFF;
+  --text-on-primary: #FFFFFF;
+  --focus:           #6A57F0;
+
+  /* the one warm family */
+  --origin:       #B4690E;   /* the arc and the dot on the map */
+  --origin-ink:   #8A4F07;   /* the same idea as TEXT, dark enough to read */
+  --highlight-ink: #8A4F07;
+  --origin-soft:  rgba(180, 105, 14, 0.16);
+
+  /* the highlighter. A real one is translucent yellow with the ink left
+     black underneath, which is why nothing here recolours the label. */
+  --highlight:      rgba(255, 214, 71, 0.62);
+  --highlight-edge: rgba(246, 190, 23, 0.90);
+}
+
+:root[data-theme="dark"],
+[data-ds="v1"][data-theme="dark"] {
+  --primary:         #6A57F0;
+  --primary-hover:   #7A69F5;
+  --primary-active:  #5745CE;
+  --primary-bright:  #9A8BFF;
+  --primary-mark:    #9A8BFF;
+  --link:            #AE9FFF;
+  --primary-soft:    rgba(106, 87, 240, 0.18);
+  --primary-border:  rgba(106, 87, 240, 0.30);
+  --nav-selected-bg:  rgba(106, 87, 240, 0.12);
+  --nav-selected-ink: var(--link);
+  --focus:           #9A8BFF;
+
+  --origin:       #E3A43C;
+  --origin-ink:   #F0BE62;
+  --origin-soft:  rgba(227, 164, 60, 0.18);
+  --highlight-ink: #F0BE62;
+
+  /* 62% yellow over charcoal is a mustard block that eats the text. The wash
+     drops to a fifth and the label stays white, which is what a highlighter
+     looks like on a dark page. */
+  --highlight:      rgba(255, 206, 61, 0.20);
+  --highlight-edge: rgba(255, 206, 61, 0.46);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]),
+  [data-ds="v1"]:not([data-theme="light"]) {
+    --primary:         #6A57F0;
+    --primary-hover:   #7A69F5;
+    --primary-active:  #5745CE;
+    --primary-bright:  #9A8BFF;
+    --primary-mark:    #9A8BFF;
+    --link:            #AE9FFF;
+    --primary-soft:    rgba(106, 87, 240, 0.18);
+    --nav-selected-bg:  rgba(106, 87, 240, 0.12);
+    --focus:           #9A8BFF;
+
+    --origin:       #E3A43C;
+    --origin-ink:   #F0BE62;
+    --origin-soft:  rgba(227, 164, 60, 0.18);
+    --highlight-ink: #F0BE62;
+
+    --highlight:      rgba(255, 206, 61, 0.20);
+    --highlight-edge: rgba(255, 206, 61, 0.46);
+  }
+}

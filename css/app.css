@@ -1,0 +1,131 @@
+/* EO Sector Mapping — the page shell and the map itself.
+
+   The five editorial sections live in report.css. This file holds what is
+   shared: the reset, the masthead, and everything inside the map SVG.        */
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font: 400 var(--text-md)/var(--lh-read) var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- chrome ---------- */
+
+.masthead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 56px;
+  padding: 0 var(--space-6);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+/* The lab's mark. No logo file exists, so this is a typographic lockup plus a
+   drawn mark: three vessels of different heights inside a rounded square.
+   Xylem is the tissue that carries water up a plant, which is what the three
+   strokes are. Drop a real SVG in over it the day the lab has one. */
+.lockup { display: flex; align-items: center; gap: var(--space-2); }
+.lockupMark { width: 26px; height: 26px; flex: 0 0 auto; }
+.lmBox {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 1.5;
+}
+.lmFlow {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.lockupText { display: flex; flex-direction: column; line-height: 1.15; }
+.lockupText b { font-weight: 600; font-size: var(--text-md); letter-spacing: -0.01em; }
+.lockupText i {
+  font-style: normal;
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+.mastDot {
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--ink-3);
+  flex: 0 0 auto;
+}
+.wordmark { font-weight: 400; color: var(--ink-3); letter-spacing: -0.01em; }
+.grow { flex: 1; }
+#chrome { display: flex; align-items: center; gap: var(--space-2); }
+
+/* ---------- the map ---------- */
+
+.map { display: block; width: 100%; height: auto; }
+
+.land { fill: var(--land);   stroke: var(--land-line);   stroke-width: .5; }
+.afr  { fill: var(--africa); stroke: var(--africa-line); stroke-width: .5; }
+
+.flow {
+  fill: none;
+  stroke: var(--flow);
+  stroke-width: .7;
+  transition: stroke var(--fast) var(--ease), stroke-width var(--fast) var(--ease), opacity var(--fast) var(--ease);
+}
+.flow[data-origin="africa"] { stroke: var(--origin); stroke-width: 1.6; }
+
+.hq {
+  fill: var(--flow-hi);
+  fill-opacity: .55;
+  stroke: var(--surface);
+  stroke-width: .6;
+  pointer-events: none;
+  transition: fill-opacity var(--fast) var(--ease);
+}
+.hq[data-origin="africa"] { fill: var(--origin); fill-opacity: 1; }
+
+/* The press lands on .hqHit, which is bigger than the dot and invisible.
+   The dot itself takes no pointer events, so hover is read off the hit
+   circle and passed to the dot as its next sibling. */
+.hqHit { fill: transparent; cursor: pointer; }
+.hqHit:hover + .hq { fill-opacity: .95; }
+.hqHit:focus-visible + .hq { fill-opacity: 1; }
+.site { fill: var(--africa-line); }
+
+.map[data-sel] .flow { opacity: .1; }
+.map[data-sel] .flow[data-on="true"] { opacity: 1; stroke: var(--flow-hi); stroke-width: 1.4; }
+.map[data-sel] .flow[data-on="true"][data-origin="africa"] { stroke: var(--origin); }
+.map[data-sel] .hq { fill-opacity: .18; }
+.map[data-sel] .hq[data-on="true"] { fill-opacity: 1; }
+
+/* ---------- the panel's rows ---------- */
+
+.rowwrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-right: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+.rowwrap:last-child { border-bottom: none; }
+.rowwrap .dsNavItem { flex: 1; min-width: 0; }
+/* The label stays in the ordinary ink. The highlighter band behind it is
+   what says "this is the one", exactly as it would on paper, and the pin
+   says why. Colouring the name as well would make it read as a status, and
+   a second wash behind the band just makes both of them muddy, so the row
+   itself stays clean and the component draws the band. */
+.rowwrap[data-origin="africa"] .dsNavName { font-weight: 600; }
+.rowwrap .n {
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 920px) {
+  .masthead { padding: 0 var(--space-4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow, .hq { transition: none; }
+}

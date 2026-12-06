@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-ds="v1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whose Priorities? Satellites, farms, and who is doing the watching</title>
+<meta name="description" content="We picked 31 organisations that use satellites to watch Africa's farms. One of them is based in Africa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="css/tokens.css?v=9">
+<link rel="stylesheet" href="css/components.css?v=9">
+<link rel="stylesheet" href="css/app.css?v=9">
+<link rel="stylesheet" href="css/report.css?v=9">
+<link rel="stylesheet" href="css/stage.css?v=9">
+</head>
+<body>
+
+<nav class="rail" id="rail" aria-label="Chapters">
+  <a href="#ch1" data-ch="ch1" aria-label="1. Cover">1</a>
+  <a href="#ch2" data-ch="ch2" aria-label="2. The count">2</a>
+  <a href="#ch3" data-ch="ch3" aria-label="3. The map">3</a>
+  <a href="#ch4" data-ch="ch4" aria-label="4. Why it matters">4</a>
+  <a href="#ch5" data-ch="ch5" aria-label="5. The list">5</a>
+</nav>
+
+<header class="masthead">
+  <span class="lockup">
+    <svg class="lockupMark" viewBox="0 0 24 24" role="img" aria-label="Xylem Lab">
+      <rect class="lmBox" x="1.5" y="1.5" width="21" height="21" rx="5"></rect>
+      <path class="lmFlow" d="M8 17.5V10M12 17.5V6M16 17.5v-5.5"></path>
+    </svg>
+    <span class="lockupText"><b>Xylem Lab</b><i>University of Maryland</i></span>
+  </span>
+  <span class="mastDot" aria-hidden="true"></span>
+  <span class="wordmark">Whose priorities?</span>
+  <div class="grow"></div>
+  <span id="chrome"></span>
+</header>
+
+<!-- 1. COVER ------------------------------------------------------------- -->
+<section class="chapter cover" id="ch1">
+  <div class="collage">
+    <figure class="c1"><img src="img/eo-nile-delta.jpg" alt="Satellite view of irrigated fields in the northeastern Nile Delta, photographed from the Space Shuttle."></figure>
+    <figure class="c2"><img src="img/eo-egypt-pivot-irrigation.jpg" alt="Circles of center-pivot irrigation in southern Egypt, photographed from the International Space Station."></figure>
+    <figure class="c3"><img src="img/eo-mali-inland-delta.jpg" alt="The inland delta of the Niger river in Mali, imaged by the MISR instrument on NASA's Terra satellite."></figure>
+  </div>
+
+  <div>
+    <div class="field" id="field" aria-label="The 31 organisations we picked"></div>
+    <h1 class="coverTitle">Whose priorities?</h1>
+    <p class="coverThesis">Satellites watch Africa's farms every day. We picked 31 of the
+      organisations doing the watching, at random. One of them is based in Africa.</p>
+  </div>
+
+  <div class="coverFoot">
+    <p class="credit"><b>Nakalembe, Devereux &amp; Alana G.</b>The Geographical Review</p>
+    <span id="scroll"></span>
+  </div>
+</section>
+
+<!-- 2. THE COUNT --------------------------------------------------------- -->
+<section class="chapter" id="ch2">
+  <div class="chapterInner">
+    <p class="kicker reveal"><span class="num">02</span> The count</p>
+
+    <div class="figureWrap">
+      <p class="bigEyebrow reveal">Based in Africa</p>
+      <p class="bigNumber reveal" id="bigNumber">1<span class="of"> of 31</span></p>
+      <p class="bigCaption reveal">That one is Syecomp, in Ghana. The other 30 run their
+        Africa work from somewhere else.</p>
+    </div>
+
+    <div class="statRow">
+      <div class="reveal"><span class="statVal" data-to="299">299</span><span class="statKey">organisations on the 2021 map of this field</span></div>
+      <div class="reveal"><span class="statVal" data-to="31">31</span><span class="statKey">we drew at random, then checked they work on food</span></div>
+      <div class="reveal"><span class="statVal" data-to="87">87</span><span class="statKey">lines on the map, one for each country a group works in</span></div>
+      <div class="reveal"><span class="statVal" data-to="29">29</span><span class="statKey">African countries where that work lands</span></div>
+    </div>
+
+    <div class="ringBlock reveal">
+      <div id="ring"></div>
+      <div class="ringSay">
+        <p>Three in a hundred. That is how many of these organisations sit on the continent
+          they are built for.</p>
+        <small>One out of 31. We drew the 31 at random from 299, so this is not a list anyone
+          picked. It is what the whole field looks like.</small>
+      </div>
+    </div>
+
+    <div class="facing reveal">
+      <div class="facingHead">
+        <span>Where they sit</span>
+        <span></span>
+        <span>Countries they work in</span>
+      </div>
+      <div id="facing"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. THE MAP ----------------------------------------------------------- -->
+<section class="chapter mapChapter" id="ch3">
+  <div class="chapterInner">
+    <p class="kicker reveal"><span class="num">03</span> Where the work lands</p>
+    <h2 class="bigCaption reveal" style="margin-left:0;margin-top:0;max-width:34ch">Every line
+      starts at a head office and ends in a country where that organisation works on food.</h2>
+  </div>
+
+  <div class="mapStage" id="mapStage">
+    <svg class="map" id="map" role="img"
+         aria-label="World map with lines running from head offices to the African countries where they work"></svg>
+
+    <aside class="mapPanel">
+      <p class="mapPanelHead" id="panelhead"></p>
+      <div class="detail" id="detail" data-open="false"></div>
+      <div class="mapList" id="list"></div>
+    </aside>
+  </div>
+
+  <div class="chapterInner" style="padding-top:var(--space-4);padding-bottom:var(--space-16)">
+    <p class="statKey" style="max-width:72ch">The dots sit in the middle of a country, not at a
+      street address, so everyone in the same country shares one dot. A dot with a ring around it
+      has more than one organisation on it. Press it to see who.</p>
+  </div>
+</section>
+
+<!-- 4. WHY IT MATTERS ---------------------------------------------------- -->
+<section class="chapter statement" id="ch4">
+  <div class="chapterInner statementInner">
+    <p class="kicker reveal"><span class="num">04</span> Why it matters</p>
+    <p class="statementLead reveal">Whoever runs the project is the one who learns how to do it.</p>
+    <div class="statementBody">
+      <p class="reveal">A satellite tool for African farms usually gets ordered somewhere else,
+        built somewhere else, and the data ends up somewhere else. <b>23 of the 31</b> are
+        companies. <b>26</b> run on private money. The work reaches 29 African countries. The
+        budget, the decisions and the files stay home.</p>
+      <p class="reveal">This is not about anyone's intentions. It is about <b>who gets better at
+        the job</b>. Every project teaches the organisation that ran it. Do that for twenty years
+        and the people who know how to do this work are not the people being watched.</p>
+      <p class="reveal">NASA Harvest put this dataset together, and NASA Harvest is <b>one of the
+        31</b>, tied for the widest reach. We counted ourselves on purpose. A map of this field
+        that leaves out the mapmaker is describing somebody else's problem.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. THE LIST ---------------------------------------------------------- -->
+<section class="chapter" id="ch5">
+  <div class="chapterInner">
+    <p class="kicker reveal"><span class="num">05</span> All 31</p>
+
+    <div class="tabs" id="tabs"></div>
+
+    <table class="orgTable">
+      <thead>
+        <tr>
+          <th scope="col">Organisation</th>
+          <th scope="col">Head office</th>
+          <th scope="col">Type</th>
+          <th scope="col" class="num">African countries</th>
+        </tr>
+      </thead>
+      <tbody id="orgBody"></tbody>
+    </table>
+
+    <div class="method">
+      <h3>How we picked the 31</h3>
+      <ul>
+        <li>In 2021 Radiant Earth published a map of everyone using machine learning on satellite
+          data. It listed 317 links. Taking out the duplicates left 284, and the authors added
+          17 more. That makes 299.</li>
+        <li>We gave all 299 a random number, sorted the list by it, and went down it in order
+          until we had 31 that work on food or early warning. We left out the big international
+          NGOs and the regional hubs, because their money gets counted twice. Nobody was
+          hand-picked.</li>
+        <li>The other 268 have a name and a home country and nothing else. No project locations,
+          no coordinates. They cannot be drawn.</li>
+        <li>NASA Harvest works in Somalia, but the file has no coordinate for it. Somalia is the
+          30th African country on the list and the only one missing from the map, so you see 87
+          of the 88 links.</li>
+      </ul>
+    </div>
+
+    <div class="method">
+      <h3>Where this comes from</h3>
+      <div class="papers">
+        <div class="paper">
+          <div class="paperPlate"><b>Whose Priorities?</b><i>The Geographical Review</i></div>
+          <div>
+            <p class="paperTitle">Whose Priorities? Examining Inequities in Earth Observation
+              Advancements Across Africa</p>
+            <p class="paperWho">Catherine Nakalembe, Hannah Devereux, Alana G.</p>
+            <p class="paperWhere">The paper this page is built from.</p>
+          </div>
+        </div>
+        <div class="paper">
+          <div class="paperPlate"><b>EOaforgs_geo.csv</b><i>31 rows, 88 links</i></div>
+          <div>
+            <p class="paperTitle">The leading organisations dataset</p>
+            <p class="paperWho">Put together by Alana G., July 2024</p>
+            <p class="paperWhere">Every number on this page is read straight out of this file.
+              <a href="https://doi.org/10.5281/zenodo.13145805" target="_blank" rel="noopener">doi.org/10.5281/zenodo.13145805</a>, free to reuse.</p>
+          </div>
+        </div>
+        <div class="paper">
+          <div class="paperPlate"><b>ML4EO Market Map</b><i>2021, 317 links</i></div>
+          <div>
+            <p class="paperTitle">Radiant Earth's map of machine learning on satellite data</p>
+            <p class="paperWho">Radiant Earth Foundation</p>
+            <p class="paperWhere">The 299 we drew from, after duplicates came out and 17 were
+              added.</p>
+          </div>
+        </div>
+        <div class="paper">
+          <div class="paperPlate"><b>UCS Satellite Database</b><i>who flies what</i></div>
+          <div>
+            <p class="paperTitle">Union of Concerned Scientists satellite database</p>
+            <p class="paperWho">Union of Concerned Scientists</p>
+            <p class="paperWhere">Used next to the market map to work out who operates which
+              satellites.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="attrib">
+      <span>Xylem Lab</span>
+      <span>University of Maryland</span>
+      <span>NASA Harvest</span>
+      <a href="https://doi.org/10.5281/zenodo.13145805" target="_blank" rel="noopener">Zenodo<span id="extIcon"></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="stage" id="stage" aria-label="Presentation">
+  <svg class="stageMap" id="stageMap" role="img"
+       aria-label="World map with lines from head offices to the African countries they work in"></svg>
+  <div class="figure" id="figure"></div>
+  <nav class="steps" id="steps" aria-label="Steps"></nav>
+  <div class="stageBar" id="stageBar"></div>
+  <p class="stageHint" id="stageHint"></p>
+</section>
+
+<script src="js/components.js?v=9"></script>
+<script src="js/icons.js?v=9"></script>
+<script src="js/flags.js?v=9"></script>
+<script src="js/figures.js?v=9"></script>
+<script src="js/world.js?v=9"></script>
+<script src="js/stage.js?v=9"></script>
+<script src="js/report.js?v=9"></script>
+<script src="js/app.js?v=9"></script>
+
+</body>
+</html>
