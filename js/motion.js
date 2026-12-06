@@ -183,8 +183,14 @@
          run, and the whole map would draw at once. */
       if (!flows || !flows.length) {
         flows = all('#map .flow');
-        flows.forEach(function (f, i) {
-          f.style.setProperty('--n', (i / Math.max(1, flows.length - 1)).toFixed(4));
+        /* The shadows are indexed by the same arithmetic, out of the same
+           line, so each one carries exactly its own arc's number and the
+           two arrive together. Written twice they would drift apart, and a
+           shadow that lands before its line is worse than no shadow. */
+        [flows, all('#map .flowShade')].forEach(function (set) {
+          set.forEach(function (f, i) {
+            f.style.setProperty('--n', (i / Math.max(1, set.length - 1)).toFixed(4));
+          });
         });
       }
       map.style.setProperty('--p', m.p.toFixed(4));

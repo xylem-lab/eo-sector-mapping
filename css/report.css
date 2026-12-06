@@ -459,6 +459,10 @@ html { scroll-behavior: smooth; }
    specificity and the losing one would have been silently dropped. */
 #map .flow { stroke-opacity: 0; }
 #map.drawn .flow { stroke-opacity: 1; transition: stroke-opacity 400ms cubic-bezier(.22,.9,.32,1); }
+/* The shadows arrive with their arcs. Scoped to #map like the rule above,
+   so the presentation stage, which has neither class, keeps both. */
+#map .flowShade { stroke-opacity: 0; }
+#map.drawn .flowShade { stroke-opacity: .5; transition: stroke-opacity 400ms cubic-bezier(.22,.9,.32,1); }
 
 @media (max-width: 1180px) {
   .rail { display: none; }
@@ -474,7 +478,8 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
   .orgTable tr[data-origin="africa"] .who { transition: none; }
-  #map.drawn .flow { transition: none; }
+  #map.drawn .flow,
+  #map.drawn .flowShade { transition: none; }
   .rail a, .attrib a { transition: none; }
 }
 
@@ -868,6 +873,15 @@ html { scroll-behavior: smooth; }
      line still reads as going somewhere. It is the same scrub number, so it
      runs backwards on the way up like everything else, and it is still at
      rest once the arc has landed. */
+  stroke-dashoffset: calc((1 - var(--q)) * 26);
+  transition: none;
+}
+/* Same number, same share of the run, so a shadow never lands ahead of the
+   line that throws it. */
+#map.scrub .flowShade,
+#map.scrub.drawn .flowShade {
+  --q: clamp(0, calc((var(--p, 1) - var(--n, 0) * 0.52) / 0.48), 1);
+  stroke-opacity: calc(var(--q) * .5);
   stroke-dashoffset: calc((1 - var(--q)) * 26);
   transition: none;
 }

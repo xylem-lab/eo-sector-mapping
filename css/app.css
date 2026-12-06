@@ -89,6 +89,24 @@ body {
   stroke-dasharray: 3.4 4.6;
 }
 
+/* The arc's shadow on the ground.
+
+   Dashed like the line it belongs to, and that is not decoration. A solid
+   straight line between two points reads as a ROUTE, which is the one thing
+   these arcs are not; the dash says relationship in both places. It is a
+   little wider than the line and far fainter, because a shadow spreads and
+   a shadow is not a mark of its own. It takes no pointer events: there is
+   nothing to press on a shadow. */
+.flowShade {
+  fill: none;
+  stroke: var(--flow);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-dasharray: 2.2 3.2;
+  stroke-opacity: .5;
+  pointer-events: none;
+}
+
 .hq {
   fill: var(--flow-hi);
   fill-opacity: .55;
@@ -115,7 +133,9 @@ body {
 
    The resting field drops to .06 rather than .1 so the selected set has an
    almost empty page to sit on, which is what every routed map does. */
-.map[data-sel] .flow { opacity: .06; }
+.map[data-sel] .flow,
+.map[data-sel] .flowShade { opacity: .06; }
+.map[data-sel] .flowShade[data-on="true"] { opacity: 1; }
 .map[data-sel] .flow[data-on="true"] {
   opacity: .92;
   stroke: var(--primary-mark);

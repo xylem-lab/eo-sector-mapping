@@ -91,12 +91,20 @@
     var svg = $('#map');
     svg.setAttribute('viewBox', '0 0 ' + W.w + ' ' + W.h);
 
-    var flows = [], hqs = [], sites = {}, n = 0;
+    var flows = [], chords = [], hqs = [], sites = {}, n = 0;
     orgs.forEach(function (o) {
       var a = px(o.hqlon, o.hqlat), af = o.cont === 'Africa';
       o.af.forEach(function (t) {
         var b = px(t[1], t[2]);
         sites[t[0]] = b;
+        /* The shadow the arc casts on the ground. An arc bows up out of the
+           map, so lit from straight overhead what it throws down is the
+           straight chord between its two ends: welded to the same two
+           points the line is, widest from the line at the apex, which is
+           where the line is highest. That is why the planes can move apart
+           without anything coming unstuck. */
+        chords.push({ org: o.id, d: 'M' + a[0].toFixed(1) + ',' + a[1].toFixed(1) +
+                                    'L' + b[0].toFixed(1) + ',' + b[1].toFixed(1) });
         flows.push('<path class="flow" data-org="' + o.id + '" data-origin="' +
                    (af ? 'africa' : 'out') + '" style="transition-delay:' +
                    Math.min(n++ * 5, 480) + 'ms" d="' + arc(a, b) + '"></path>');
@@ -136,6 +144,10 @@
              sites[k][1].toFixed(1) + '" r="1.6"><title>' + esc(k) + '</title></circle>';
     }).join('');
 
+    var shades = chords.map(function (c) {
+      return '<path class="flowShade" data-org="' + c.org + '" d="' + c.d + '"></path>';
+    }).join('');
+
     /* Two planes, so the network reads as sitting ABOVE the ground instead
        of being printed on it. report.css moves them at different rates as
        the stage crosses the screen.
@@ -148,11 +160,16 @@
        landmass) and why the site dots, the arcs and the offices are one
        group rather than three: separating the arcs from their endpoints
        would float the lines off the dots they run between, which is the one
-       thing on this map that must never happen. */
+       thing on this map that must never happen.
+
+       The shadows go in the GROUND group, over the land and under the
+       network, because a shadow is cast ON the ground and stays there when
+       the thing above it moves. That separation is the height. */
     var mapHtml =
       '<g class="mLayer mGround">' +
         '<path class="land" d="' + W.land + '"></path>' +
         '<path class="afr" d="' + W.africa + '"></path>' +
+        shades +
       '</g>' +
       '<g class="mLayer mNet">' + dots + flows.join('') + hqs.join('') + '</g>';
     svg.innerHTML = mapHtml;
@@ -255,7 +272,7 @@
     if (sel === null) svg.removeAttribute('data-sel');
     else svg.setAttribute('data-sel', sel);
 
-    all('.flow').forEach(function (e) {
+    all('.flow, .flowShade').forEach(function (e) {
       e.setAttribute('data-on', String(Number(e.dataset.org) === sel));
     });
     all('.hq').forEach(function (e) {
