@@ -1,7 +1,10 @@
 /* The report: everything that is not the map.
 
-   Three jobs. It moves the chapter rail as you scroll, it brings each section
-   in once, and it renders the organisation index with its filters.
+   Two jobs. It moves the chapter rail as you scroll, and it renders the
+   organisation index with its filters. Scroll reveals used to live here too
+   and now belong to motion.js, which owns every piece of movement on the
+   page; two files deciding when a thing appears is how they end up
+   disagreeing.
 
    Motion is here rather than in app.js because it is one decision: 140 to
    240ms, one curve, and nothing at all when the reader has asked for no
@@ -25,24 +28,6 @@
 
   var SECTOR_ICON = { Commercial: 'commercial', NGO: 'ngo', Government: 'government' };
   var PIN_LABEL = 'The only organisation in the sample headquartered in Africa';
-
-  /* ---- reveals ---------------------------------------------------------- */
-
-  function reveals() {
-    var items = all('.reveal');
-    if (STILL || !window.IntersectionObserver) {
-      items.forEach(function (e) { e.classList.add('seen'); });
-      return;
-    }
-    var io = new IntersectionObserver(function (rows) {
-      rows.forEach(function (r) {
-        if (!r.isIntersecting) return;
-        r.target.classList.add('seen');
-        io.unobserve(r.target);
-      });
-    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.1 });
-    items.forEach(function (e) { io.observe(e); });
-  }
 
   /* ---- the count-up ----------------------------------------------------- */
   /* Once, when the stat row first arrives, and only on figures that are worth
@@ -178,7 +163,7 @@
   }
 
   window.REPORT = {
-    init: function () { scrollBtn(); reveals(); counters(); rail(); },
+    init: function () { scrollBtn(); counters(); rail(); },
     mount: function (d) { D = d; tabs(); body(); }
   };
 })();

@@ -64,12 +64,20 @@ html { scroll-behavior: smooth; }
 .kicker .num { font-variant-numeric: tabular-nums; color: var(--line-strong); }
 
 /* calm fade-up as a section arrives */
-.reveal { opacity: 0; transform: translateY(16px); }
-.reveal.seen {
+/* The resting state is below and invisible; motion.js says when a thing has
+   been reached, and whether it left through the top. Everything on this page
+   travels the same way, upward, so the page reads as one movement rather than
+   a set of effects. */
+.reveal { opacity: 0; transform: translateY(18px); }
+.reveal[data-seen="in"] {
   opacity: 1;
   transform: none;
-  transition: opacity 320ms var(--ease), transform 320ms var(--ease);
+  transition: opacity 560ms var(--ease) var(--d, 0ms),
+              transform 560ms var(--ease) var(--d, 0ms);
 }
+/* Having been read is the default, so most things simply stay put once they
+   are past. Only the sections that earn an exit below declare one. */
+.reveal[data-seen="above"] { opacity: 1; transform: none; }
 
 /* ---------- 1. cover ---------- */
 
@@ -686,4 +694,148 @@ html { scroll-behavior: smooth; }
   .paperPlate { height: 86px; }
 }
 @media (prefers-reduced-motion: reduce) {
+}
+
+
+/* ---------- the four transitions ---------- */
+/* Written here rather than in a file of their own because each one belongs to
+   the section above it, and a transition kept away from the thing it moves is
+   how a page ends up with motion nobody can account for. */
+
+/* 1. The cover leaves at three speeds.
+
+   --p is how far through its own height the reader has scrolled, set by
+   motion.js. The photographs go fastest and the credit line slowest, so the
+   cover comes apart as it goes instead of sliding off in one piece. The whole
+   thing is gone by the time p reaches 1, which is one cover-height of scroll,
+   by which point it is off screen anyway. */
+.cover .collage {
+  transform: translateY(calc(var(--p, 0) * -46px));
+  opacity: calc(1 - var(--p, 0) * 0.9);
+  will-change: transform;
+}
+.cover .coverMid {
+  transform: translateY(calc(var(--p, 0) * -24px));
+  opacity: calc(1 - var(--p, 0) * 0.75);
+  will-change: transform;
+}
+.cover .coverFoot {
+  transform: translateY(calc(var(--p, 0) * -9px));
+  opacity: calc(1 - var(--p, 0) * 0.6);
+}
+
+/* 2. The count: a beat arrives, is read, and releases upward.
+
+   The arrival carries the stagger delay; the release does not. A figure that
+   waits its turn on the way in looks sequenced, and one that waits its turn on
+   the way out looks like the page is lagging. */
+.beat .reveal[data-seen="above"] {
+  opacity: 0;
+  transform: translateY(-16px);
+  transition: opacity 300ms var(--ease) 0ms, transform 300ms var(--ease) 0ms;
+}
+.mapChapter .reveal[data-seen="above"] {
+  opacity: 0;
+  transform: translateY(-16px);
+  transition: opacity 300ms var(--ease) 0ms, transform 300ms var(--ease) 0ms;
+}
+
+/* The ring draws its own arc. It is three percent of a circle, so this is a
+   16px line growing over most of a second: the figure is small, and taking
+   time over it is the only way to make that register as the point. */
+.ringArc { stroke-dashoffset: var(--arc, 0); }
+.ringBlock[data-seen="in"] .ringArc {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 900ms var(--ease) 220ms;
+}
+
+/* 3. The map settles and then hands over to the panel.
+
+   Scale only, never opacity: if motion.js fails to load, a map at 1.012 is
+   indistinguishable from a map at 1, and a map at opacity 0 is a missing map.
+   The arcs draw themselves (see #map.drawn above), which is the real arrival. */
+.mapStage {
+  transform: scale(1.012);
+  transform-origin: 50% 40%;
+  transition: transform 900ms var(--ease);
+}
+.mapStage[data-live="true"] { transform: none; }
+
+.mapPanel {
+  opacity: 0;
+  transform: translateX(12px);
+}
+.mapStage[data-live="true"] .mapPanel {
+  opacity: 1;
+  transform: none;
+  transition: opacity 420ms var(--ease) 460ms, transform 420ms var(--ease) 460ms;
+}
+
+/* 4. The statement wipes open, then recedes rather than leaving.
+
+   The wipe runs top down, in reading order, while the block itself rises: read
+   the way you would read it, arriving the way everything else arrives. The
+   -2% keeps descenders and the italic overhang out of the clip.
+
+   On the way out it loses light and does not move. It is the argument of the
+   piece, and an argument that slides away while you are still on it is a
+   gimmick; one that dims as you leave it is a page turning. */
+.statementLead {
+  opacity: 1;
+  clip-path: inset(0 0 102% 0);
+  transform: translateY(14px);
+}
+.statementLead[data-seen="in"] {
+  clip-path: inset(0 0 -2% 0);
+  transform: none;
+  transition: clip-path 760ms var(--ease) 80ms, transform 760ms var(--ease) 80ms;
+}
+.statementLead[data-seen="above"] {
+  clip-path: inset(0 0 -2% 0);
+  transform: none;
+  opacity: 0.32;
+  transition: opacity 420ms var(--ease);
+}
+.statement .statementBody .reveal[data-seen="above"] {
+  opacity: 0.32;
+  transform: none;
+  transition: opacity 420ms var(--ease);
+}
+
+/* ---------- the rail is a vessel ---------- */
+/* The five chapter marks were five separate dots. Joining them with a line
+   that fills as you read makes the rail say where you are in the whole
+   document, not only which chapter you are in, and it is the one piece of the
+   page that is continuous from the first screen to the last. */
+
+.railVessel {
+  position: absolute;
+  left: 50%;
+  top: 2px;
+  bottom: 2px;
+  width: 1px;
+  margin-left: -0.5px;
+  background: var(--line);
+  overflow: hidden;
+}
+.railVessel::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(var(--read, 0) * 100%);
+  background: var(--origin);
+}
+/* The marks sit on the line, so they need the page under them or the rule
+   runs straight through the digits. */
+.rail a { background: var(--canvas); position: relative; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cover .collage,
+  .cover .coverMid,
+  .cover .coverFoot { transform: none; opacity: 1; }
+  .mapStage { transform: none; }
+  .statementLead { clip-path: none; transform: none; }
+  .railVessel::after { display: none; }
 }

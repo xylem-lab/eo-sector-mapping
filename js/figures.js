@@ -33,7 +33,11 @@
            '<circle class="ringTrack" cx="100" cy="100" r="' + r + '" fill="none" stroke-width="12"></circle>' +
            '<circle class="ringArc" cx="100" cy="100" r="' + r + '" fill="none" stroke-width="12"' +
            ' stroke-linecap="round" transform="rotate(-90 100 100)"' +
-           ' stroke-dasharray="' + (c * pct).toFixed(1) + ' ' + (c * (1 - pct)).toFixed(1) + '"></circle>' +
+           ' stroke-dasharray="' + (c * pct).toFixed(1) + ' ' + (c * (1 - pct)).toFixed(1) + '"' +
+           /* report.css draws the arc from this offset down to zero when the
+              block arrives; it has to be the arc's own length, not the
+              circumference, or the line starts somewhere off the circle */
+           ' style="--arc:' + (c * pct).toFixed(1) + '"></circle>' +
            '<text class="ringText" x="100" y="100" text-anchor="middle" dominant-baseline="central">' +
            Math.round(pct * 100) + '%</text></svg>';
   }
