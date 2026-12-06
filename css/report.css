@@ -872,6 +872,48 @@ html { scroll-behavior: smooth; }
   transition: none;
 }
 
+/* 4b. The map has depth: the network rides above the ground.
+
+   The ground (land and the Africa fill) and the network (site dots, arcs,
+   offices) move at different rates and in opposite directions as the stage
+   crosses the screen, and the ground also pulls back a little while the
+   network comes forward. Two rates in opposite directions is what reads as
+   one plane sitting over another; a single rate only reads as drift.
+
+   It is driven by --s, not --t, and that is the whole safety of it. --t is
+   zero at exactly one scroll position, so parallax on --t would leave the
+   dots a few units off their countries for the entire time the map is
+   actually being read. --s is flat at zero across the middle band and only
+   ramps up towards the edges, so the two planes are in EXACT register for
+   as long as the map is on screen to be read, and separate only while it is
+   arriving or leaving. A map that lies about where Kenya is to buy a motion
+   effect is not worth the effect.
+
+   The scale rides --a for the same reason: it is zero through the middle
+   band too. Both planes are the identity transform at rest, which is also
+   what a reader with no JavaScript gets, since both custom properties fall
+   back to 0.
+
+   transform-box and transform-origin are written out because the CSS
+   default origin for an SVG element is its own 0 0, not its centre, and a
+   scale about the top left corner of the world swings Africa sideways. */
+.mLayer {
+  transform-box: view-box;
+  transform-origin: 50% 40%;
+  will-change: transform;
+}
+/* The units are viewBox units, not screen pixels: a CSS transform on an SVG
+   element works in the local coordinate system. The map is 1000 units wide
+   across the full page, so one unit is roughly one and a half pixels. */
+[data-motion="live"] .mGround {
+  transform: translate3d(0, calc(var(--s, 0) * -9px), 0)
+             scale(calc(1 - var(--a, 0) * 0.008));
+}
+[data-motion="live"] .mNet {
+  transform: translate3d(0, calc(var(--s, 0) * 6px), 0)
+             scale(calc(1 + var(--a, 0) * 0.006));
+}
+
 /* 5. The statement arrives a word at a time, and leaves the same way.
 
    Each word owns its place in the sentence as --n and resolves when the
@@ -938,6 +980,7 @@ html { scroll-behavior: smooth; }
   .cover .coverMid,
   .cover .coverFoot { transform: none; opacity: 1; filter: none; }
   .mapStage, .mapPanel { transform: none; opacity: 1; }
+  .mLayer { transform: none; will-change: auto; }
   .statementLead .word { opacity: 1; filter: none; transform: none; }
   .railVessel::after { display: none; }
 }

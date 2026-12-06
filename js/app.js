@@ -136,10 +136,25 @@
              sites[k][1].toFixed(1) + '" r="1.6"><title>' + esc(k) + '</title></circle>';
     }).join('');
 
+    /* Two planes, so the network reads as sitting ABOVE the ground instead
+       of being printed on it. report.css moves them at different rates as
+       the stage crosses the screen.
+
+       What is in which group is not a layout choice, it is the map's own
+       constraint. A dot for Kenya has to be over Kenya and an arc has to end
+       on the office it starts from, so anything welded to a coordinate rides
+       the same plane as everything else welded to a coordinate. That is why
+       land and the Africa fill are one group (the fill has to sit on the
+       landmass) and why the site dots, the arcs and the offices are one
+       group rather than three: separating the arcs from their endpoints
+       would float the lines off the dots they run between, which is the one
+       thing on this map that must never happen. */
     var mapHtml =
-      '<path class="land" d="' + W.land + '"></path>' +
-      '<path class="afr" d="' + W.africa + '"></path>' +
-      dots + flows.join('') + hqs.join('');
+      '<g class="mLayer mGround">' +
+        '<path class="land" d="' + W.land + '"></path>' +
+        '<path class="afr" d="' + W.africa + '"></path>' +
+      '</g>' +
+      '<g class="mLayer mNet">' + dots + flows.join('') + hqs.join('') + '</g>';
     svg.innerHTML = mapHtml;
     if (window.STAGE) window.STAGE.build(D, W, mapHtml);
 
