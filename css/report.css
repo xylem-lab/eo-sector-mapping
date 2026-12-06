@@ -461,8 +461,13 @@ html { scroll-behavior: smooth; }
 #map.drawn .flow { stroke-opacity: 1; transition: stroke-opacity 400ms cubic-bezier(.22,.9,.32,1); }
 /* The shadows arrive with their arcs. Scoped to #map like the rule above,
    so the presentation stage, which has neither class, keeps both. */
+/* How dark the shadows sit, in ONE place: the resting rule and the scrub
+   rule below both read it, and a shadow that is right at rest and wrong
+   while scrolling is what two numbers would buy. Raise it for more height,
+   drop it towards 0 if 88 more lines crowd the map. */
+#map { --shade: .5; }
 #map .flowShade { stroke-opacity: 0; }
-#map.drawn .flowShade { stroke-opacity: .5; transition: stroke-opacity 400ms cubic-bezier(.22,.9,.32,1); }
+#map.drawn .flowShade { stroke-opacity: var(--shade); transition: stroke-opacity 400ms cubic-bezier(.22,.9,.32,1); }
 
 @media (max-width: 1180px) {
   .rail { display: none; }
@@ -881,7 +886,7 @@ html { scroll-behavior: smooth; }
 #map.scrub .flowShade,
 #map.scrub.drawn .flowShade {
   --q: clamp(0, calc((var(--p, 1) - var(--n, 0) * 0.52) / 0.48), 1);
-  stroke-opacity: calc(var(--q) * .5);
+  stroke-opacity: calc(var(--q) * var(--shade));
   stroke-dashoffset: calc((1 - var(--q)) * 26);
   transition: none;
 }
