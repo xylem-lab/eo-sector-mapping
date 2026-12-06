@@ -176,8 +176,8 @@
   /* The highlighter. Not a status: a status says what condition a thing is
      in, and this says "of everything here, THIS is the one you came for".
      A product sets its own values; these are the fallback. */
-  --highlight:      rgba(255, 239, 0, 0.20);
-  --highlight-edge: rgba(255, 239, 0, 0.46);
+  --highlight:      rgba(255, 239, 0, 0.14);
+  --highlight-edge: rgba(255, 239, 0, 0.30);
   --highlight-ink:  var(--warning-bright);
 
   /* Surface-agnostic. Outline and ghost controls carry no fill of their own;
@@ -236,8 +236,8 @@
      rgba(255,239,0,.69) composites to exactly #FFF44F on white, which is the
      standard lemon yellow. 255,214,71 was goldenrod: too red, too dark, and
      it read as a tan wash rather than a pen. Body text keeps 15.2:1 on it. */
-  --highlight:      rgba(255, 239, 0, 0.69);
-  --highlight-edge: rgba(230, 210, 0, 0.90);
+  --highlight:      rgba(255, 239, 0, 0.44);
+  --highlight-edge: rgba(230, 210, 0, 0.60);
 
   --shadow-popover: 0 8px 24px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.08);
 }
@@ -474,8 +474,8 @@
   /* the highlighter: translucent lemon over the page, ink left black
      underneath, which is why nothing here recolours the label. The pair
      lands on #FFF44F over white. */
-  --highlight:      rgba(255, 239, 0, 0.69);
-  --highlight-edge: rgba(230, 210, 0, 0.90);
+  --highlight:      rgba(255, 239, 0, 0.44);
+  --highlight-edge: rgba(230, 210, 0, 0.60);
 }
 
 :root[data-theme="dark"],
@@ -499,8 +499,8 @@
 
   /* 69% lemon over charcoal is a slab that eats the text. Same ink, dropped
      to a fifth, and the label stays white: a highlighter on a dark page. */
-  --highlight:      rgba(255, 239, 0, 0.20);
-  --highlight-edge: rgba(255, 239, 0, 0.46);
+  --highlight:      rgba(255, 239, 0, 0.14);
+  --highlight-edge: rgba(255, 239, 0, 0.30);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -521,7 +521,36 @@
     --origin-soft:  rgba(227, 164, 60, 0.18);
     --highlight-ink: #F0BE62;
 
-    --highlight:      rgba(255, 239, 0, 0.20);
-    --highlight-edge: rgba(255, 239, 0, 0.46);
+    --highlight:      rgba(255, 239, 0, 0.14);
+    --highlight-edge: rgba(255, 239, 0, 0.30);
+  }
+}
+
+
+/* ---------- the lens fringe ----------------------------------------------
+   Defined here at the end, on every selector at once, rather than in each of
+   the four palette blocks above. A token that has to be written four times
+   is a token that will one day be written three times, which is how the
+   highlighter spent a day at the wrong colour for anyone whose system was
+   set to dark.
+
+   Real glass does not defocus into grey. It separates, because the short
+   wavelengths come to a focus in a different place from the long ones, and
+   you get a cool edge on one side and a warm edge on the other. This page is
+   about instruments looking at the ground, so the page's own lens does the
+   same thing. Both are weak on purpose: at a third of their strength this
+   reads as optics, and at full strength it reads as a 3D film.             */
+:root {
+  --fringe-a: rgba(36, 104, 156, 0.30);
+  --fringe-b: rgba(188, 72, 34, 0.30);
+}
+[data-theme="dark"] {
+  --fringe-a: rgba(108, 176, 226, 0.26);
+  --fringe-b: rgba(226, 124, 84, 0.26);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fringe-a: rgba(108, 176, 226, 0.26);
+    --fringe-b: rgba(226, 124, 84, 0.26);
   }
 }

@@ -722,18 +722,30 @@ html { scroll-behavior: smooth; }
    resolve as they reach the middle. Blur is the one expensive thing here, so
    it is opt-in by --blur and capped: a handful of elements, never the body
    text, never more than 6px. */
+/* The focus pull, on --f rather than --a.
+
+   --a is presence and clears early; --f is focus and clears late, so the lens
+   is still pulling for a long time after the text is opaque and in place.
+   Driving both off one ramp, which is what this did at first, means the only
+   way to make the focus slower is to leave the words half transparent while
+   they are soft, and that is why it read as fast however the numbers were
+   tuned. */
 [data-motion="live"] [data-fx="focus"],
 [data-motion="live"] [data-fx="sweep"] {
-  filter: blur(calc(var(--a, 1) * var(--blur, 0px)));
+  filter: blur(calc(var(--f, 1) * var(--blur, 0px)));
+  /* and real glass does not defocus into grey: it separates, cool one side
+     and warm the other, which is the whole of what a lens fringe is */
+  text-shadow: calc(var(--f, 1) * -2px) 0 0 var(--fringe-a),
+               calc(var(--f, 1) *  2px) 0 0 var(--fringe-b);
 }
-/* Seven elements, 5px, and nothing with a lot of area: blur is the one
-   effect here the compositor cannot do for free, and a blurred full-width
-   block costs more than every transform on the page put together. */
-[data-motion="live"] .kicker,
+/* Blur is the one effect here the compositor cannot do for free, so it stays
+   on a handful of elements and off anything with a lot of area: a blurred
+   full-width block costs more than every transform on this page together. */
 [data-motion="live"] .bigNumber,
-[data-motion="live"] .bigEyebrow,
-[data-motion="live"] .bigCaption,
-[data-motion="live"] .statRow > * { --blur: 5px; }
+[data-motion="live"] .bigCaption  { --blur: 14px; }
+[data-motion="live"] .kicker,
+[data-motion="live"] .bigEyebrow  { --blur: 10px; }
+[data-motion="live"] .statRow > * { --blur: 9px; }
 
 /* The sweep. A band of visibility travels up through the element over the
    whole of its pass: uncovered from its bottom edge on the way in, and
@@ -746,7 +758,7 @@ html { scroll-behavior: smooth; }
    one, so there is a long middle where the whole thing is simply visible. */
 [data-motion="live"] [data-fx="sweep"] { opacity: calc(1 - var(--a, 1) * 0.8); }
 [data-motion="live"] [data-fx="sweep"] {
-  --u: calc((1 - var(--t, 1)) / 2);
+  --u: calc((1 - var(--t, 0)) / 2);
   --lead: calc(var(--u) * 300% - 10%);
   --trail: calc(var(--u) * 300% - 215%);
   -webkit-mask-image: linear-gradient(to top,
@@ -889,4 +901,23 @@ html { scroll-behavior: smooth; }
   .mapStage, .mapPanel { transform: none; opacity: 1; }
   .statementLead .word { opacity: 1; filter: none; transform: none; }
   .railVessel::after { display: none; }
+}
+
+
+/* ---------- the inline highlighter ---------- */
+/* The same band the one African row gets in the table, over a word in a line
+   of print. Lower two thirds of the line, ink untouched: a highlighter is
+   translucent and goes over what is already written, it does not recolour
+   it. The negative margin lets the band start a hair before the word and end
+   a hair after, the way a pen does, without the word moving. */
+mark.hl {
+  background-color: transparent;
+  background-image: linear-gradient(var(--highlight), var(--highlight));
+  background-repeat: no-repeat;
+  background-size: 100% 58%;
+  background-position: 0 78%;
+  color: inherit;
+  padding: 0 0.14em;
+  margin: 0 -0.14em;
+  border-radius: 1px;
 }

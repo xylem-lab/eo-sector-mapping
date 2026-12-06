@@ -57,12 +57,29 @@
 
   var items = [];
 
-  function track(el, write) { items.push({ el: el, write: write, live: true }); }
+  function track(el, write, lag) {
+    items.push({ el: el, write: write, lag: lag || 0 });
+  }
+
+  /* Siblings that would otherwise resolve in unison resolve in order instead,
+     so focus crosses a row rather than landing on it. A lag of 0.2 is about a
+     fifth of the element's travel: enough to read as a sweep, short enough
+     that the last one is sharp well before it leaves. */
+  function lagChildren(sel, step) {
+    all(sel).forEach(function (group) {
+      Array.prototype.forEach.call(group.children, function (c, i) {
+        c.setAttribute('data-lag', (i * step).toFixed(3));
+      });
+    });
+  }
+  lagChildren('.statRow', 0.22);
+  lagChildren('.statementBody', 0.30);
+  lagChildren('.figureWrap', 0.18);
 
   /* the general case: everything that was a .reveal */
   all('.reveal').forEach(function (el) {
     if (!el.hasAttribute('data-fx')) el.setAttribute('data-fx', 'focus');
-    track(el, null);
+    track(el, null, Number(el.getAttribute('data-lag')) || 0);
   });
 
   /* Two showpieces get the sweep as well as the focus pull, and both of them
@@ -114,14 +131,23 @@
        is supposed to be writes only, which is the exact thing the two-pass
        loop below exists to avoid. The figure is rendered by figures.js after
        the data arrives, so this stays null until it is there. */
-    var arc = null, arcLen = 0;
+    var arc = null, arcLen = 0, pctEl = null, pctTo = 0, pctShown = -1;
     track(ringHost, function (m) {
       if (!arc) {
         arc = ringHost.querySelector('.ringArc');
         if (!arc) return;
         arcLen = Number(getComputedStyle(arc).getPropertyValue('--arc')) || 0;
+        /* the figure in the middle was a fixed 3%, printed beside an arc that
+           was winding: the one number on the page that disagreed with the
+           drawing it was sitting inside */
+        pctEl = ringHost.querySelector('.ringText');
+        pctTo = pctEl ? (parseInt(pctEl.textContent, 10) || 0) : 0;
       }
       arc.style.strokeDashoffset = (arcLen * (1 - m.p)).toFixed(2);
+      if (pctEl) {
+        var n = Math.round(pctTo * m.p);
+        if (n !== pctShown) { pctShown = n; pctEl.textContent = n + '%'; }
+      }
     });
   }
 
@@ -210,10 +236,21 @@
       if (r.bottom < -vh * 0.5 || r.top > vh * 1.5) { reads.push(null); continue; }
       c = r.top + r.height / 2;
       t = clamp((c - vh / 2) / ((vh + r.height) / 2), -1, 1);
-      a = smooth(clamp((Math.abs(t) - 0.26) / 0.56, 0, 1));
+      var m2 = Math.abs(t);
+      /* Two ramps, not one. --a is presence: it clears early, so the words
+         are opaque and in place for most of their time on screen. --f is
+         focus, and it clears late and travels nearly the whole way, so the
+         lens is still pulling long after the text has arrived. Sharing one
+         ramp, as this did at first, means the only way to slow the focus down
+         is to leave the text half transparent while it is soft, which is why
+         the whole thing read as fast. --f is not smoothed either: a
+         smoothstep spends its middle in a hurry, and the middle is the part
+         anybody actually watches. */
+      var lag = items[i].lag;
       reads.push({
         t: t,
-        a: a,
+        a: (a = smooth(clamp((m2 - 0.30) / 0.46, 0, 1))),
+        f: clamp((m2 - 0.08 + lag * 0.16) / 0.74, 0, 1),
         s: t < 0 ? -a : a,
         /* p is the other way of asking: zero as the element appears at the
            bottom, one by the time it has settled in the middle */
@@ -224,8 +261,15 @@
     for (i = 0; i < items.length; i++) {
       m = reads[i];
       if (!m) continue;
+      /* --t is the one the sweep reads, and leaving it out is how the ring
+         and the big number vanished: the mask fell back to the default, which
+         puts the band below the element, which is a blank space where a
+         figure used to be. A default that hides something is a bad default,
+         so the rule below also stops applying if --t is missing. */
+      items[i].el.style.setProperty('--t', m.t.toFixed(3));
       items[i].el.style.setProperty('--a', m.a.toFixed(3));
       items[i].el.style.setProperty('--s', m.s.toFixed(3));
+      items[i].el.style.setProperty('--f', m.f.toFixed(3));
       if (items[i].write) items[i].write(m);
     }
 
