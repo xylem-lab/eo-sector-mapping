@@ -227,6 +227,9 @@ html { scroll-behavior: smooth; }
   color: var(--ink-3);
 }
 .mapPanelHead b { color: var(--ink); font-weight: 600; }
+/* display: flex above beats the user-agent's [hidden] { display: none }, so
+   hiding it needs saying here or the empty head keeps its padding and rule. */
+.mapPanelHead[hidden] { display: none; }
 /* `min-height: 0` is the whole fix. A flex child's min-height defaults to its
    CONTENT height, so this list refused to shrink, grew past the panel, and the
    panel's overflow: hidden quietly clipped it. The rows past the cut could not

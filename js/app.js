@@ -176,10 +176,17 @@
              '<span class="n">' + o.af.length + '</span></span>';
     }).join('');
 
-    $('#panelhead').innerHTML = g
+    /* The head earns its line only while the list is NARROWED. At rest it was
+       captioning a list that captions itself: the rows are the organisations
+       and the count is on the page twice already. Pressed on a stacked point
+       it is load-bearing, because without it the list quietly gets shorter and
+       reads as data going missing rather than as a filter. */
+    var head = $('#panelhead');
+    head.hidden = !g;
+    head.innerHTML = g
       ? '<b>' + esc(g.hq) + '</b><span>' + g.ids.length + ' of ' + sorted.length +
         ', one head office point</span>'
-      : '<b>' + sorted.length + ' organisations</b><span>by African countries reached</span>';
+      : '';
 
     bindRows();
   }
