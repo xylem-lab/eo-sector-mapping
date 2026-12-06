@@ -659,11 +659,15 @@ html { scroll-behavior: smooth; }
   align-items: start;
 }
 .paper:last-child { border-bottom: none; }
+/* The plate is a drawing of what the source is, with its own one-line
+   caption under it. It used to carry the title in the serif, which said the
+   same words as the heading six pixels to its right, and clipped them when
+   the words were long. */
 .paperPlate {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  height: 118px;
+  align-items: stretch;
+  gap: var(--space-2);
   padding: var(--space-2);
   border: 1px solid var(--line);
   border-radius: 2px;
@@ -671,16 +675,27 @@ html { scroll-behavior: smooth; }
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
   color: var(--ink-3);
-  overflow: hidden;
 }
-.paperPlate b {
-  font-family: var(--font-read);
-  font-size: 15px;
-  line-height: 1.2;
-  color: var(--ink-2);
-  font-weight: 600;
+.paperPlate i {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
-.paperPlate i { font-style: normal; font-variant-numeric: tabular-nums; }
+.srcMarkBox { display: block; }
+.srcMark {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: var(--ink-3);
+  stroke: none;
+}
+/* the orbits are the one mark drawn as lines rather than filled shapes */
+.srcMark ellipse { stroke: var(--line-strong); }
+/* One accent per mark, and it is always the same thing: the part of the
+   population this page is about. */
+.srcMark .mkInk { fill: var(--origin); }
+.srcMark .mkFaint { fill: var(--line-strong); }
+.srcMark .mkBody { fill: var(--ink-3); stroke: none; }
 .paperTitle { margin: 0 0 var(--space-1); font-size: var(--text-md); font-weight: 600; line-height: var(--leading-read); }
 .paperWho { margin: 0 0 var(--space-2); font-size: var(--text-md); color: var(--ink-2); }
 .paperWhere { margin: 0; font-size: var(--text-sm); color: var(--ink-3); }
@@ -691,7 +706,6 @@ html { scroll-behavior: smooth; }
   .facingHead, .facingRow { grid-template-columns: 1fr 96px 1fr; gap: var(--space-2); }
   .facingVal { font-size: var(--text-md); }
   .paper { grid-template-columns: 64px 1fr; }
-  .paperPlate { height: 86px; }
 }
 @media (prefers-reduced-motion: reduce) {
 }

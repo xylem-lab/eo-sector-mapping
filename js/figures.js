@@ -104,6 +104,98 @@
            ' African countries</p>';
   }
 
+
+  /* ---- 4. the source marks ---------------------------------------------- */
+  /* The four sources had typeset plates: the paper's title set in the serif,
+     the file's name, and so on. Two problems. The plate repeated the title
+     printed six pixels to its right, and "EOaforgs_geo.csv" is wider than 92
+     pixels, so it was clipped mid-word.
+
+     The obvious fix is the publisher's logo in each box. It is also the wrong
+     one: four brand marks in a column is a sponsor strip, which is what the
+     wall of 31 logos on the cover turned out to be. A source mark here draws
+     what the source IS instead, all four in the same ink and the same weight,
+     so they read as a set of figures rather than a row of badges.
+
+       the paper    ruled lines, the thesis line in the accent
+       the dataset  31 rows, the one African office marked
+       the map      299 dots, the 31 we drew inked
+       the database orbits, and what is on them
+
+     The 299 is 23 across and 13 down, which is exactly 299, so the field is
+     the population rather than a picture of one. The 31 are placed by a fixed
+     seed: they were drawn at random, and a tidy stride would say they were
+     not.                                                                     */
+
+  function markPaper() {
+    var lines = '';
+    for (var i = 0; i < 9; i++) {
+      var w = (i === 0) ? 44 : (i === 8 ? 34 : 68 - (i % 3) * 7);
+      lines += '<rect x="2" y="' + (4 + i * 7) + '" width="' + w + '" height="2" rx="1"' +
+               (i === 0 ? ' class="mkInk"' : '') + '></rect>';
+    }
+    return '<svg class="srcMark" viewBox="0 0 72 68" role="img" aria-label="A page of text">' +
+           lines + '</svg>';
+  }
+
+  function markRows(total, hit) {
+    var r = '';
+    for (var i = 0; i < total; i++) {
+      /* a gentle rag, three lengths: a table has rows of roughly one
+         length, and a wide zigzag reads as a chart of something */
+      r += '<rect x="2" y="' + (2 + i * 2.1).toFixed(1) + '" width="' +
+           (i === hit ? 68 : 56 + ((i * 7) % 3) * 6) + '" height="' +
+           (i === hit ? '1.8' : '1.2') + '" rx="0.6"' +
+           (i === hit ? ' class="mkInk"' : '') + '></rect>';
+    }
+    return '<svg class="srcMark" viewBox="0 0 72 68" role="img" aria-label="' + total +
+           ' rows, one of them marked">' + r + '</svg>';
+  }
+
+  function markField(cols, rows, drawn) {
+    /* a fixed seed, so the scatter is the same every load and is still a
+       scatter: a stride would read as a pattern, and the 31 were not one */
+    var n = cols * rows, pick = {}, got = 0, seed = 20210, guard = 0;
+    /* Math.imul keeps this in 32 bits. Written as a plain multiply it leaves
+       float64's exact range on the first step, the low bits go, and the
+       sequence can settle on one value: a loop that never reaches `drawn` and
+       hangs the page. The guard is there because a seeded loop that cannot
+       finish should stop, not freeze. */
+    while (got < drawn && guard++ < 10000) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      var at = seed % n;
+      if (!pick[at]) { pick[at] = true; got++; }
+    }
+    var d = '';
+    for (var i = 0; i < n; i++) {
+      d += '<circle cx="' + (2.4 + (i % cols) * 3.0).toFixed(1) +
+           '" cy="' + (4 + Math.floor(i / cols) * 4.6).toFixed(1) +
+           '" r="' + (pick[i] ? '1.5' : '1') + '"' +
+           (pick[i] ? ' class="mkInk"' : ' class="mkFaint"') + '></circle>';
+    }
+    return '<svg class="srcMark" viewBox="0 0 72 68" role="img" aria-label="' + n +
+           ' points, ' + drawn + ' of them marked">' + d + '</svg>';
+  }
+
+  function markOrbits() {
+    return '<svg class="srcMark" viewBox="0 0 72 68" role="img" aria-label="Satellites on orbits">' +
+           '<circle cx="36" cy="34" r="9" class="mkBody"></circle>' +
+           '<ellipse cx="36" cy="34" rx="20" ry="20" fill="none" stroke-width="1"></ellipse>' +
+           '<ellipse cx="36" cy="34" rx="30" ry="16" fill="none" stroke-width="1"' +
+           ' transform="rotate(-24 36 34)"></ellipse>' +
+           '<circle cx="56" cy="34" r="2.2" class="mkInk"></circle>' +
+           '<circle cx="24" cy="15" r="1.8"></circle>' +
+           '<circle cx="12" cy="44" r="1.8"></circle>' +
+           '<circle cx="48" cy="55" r="1.8"></circle></svg>';
+  }
+
+  var MARKS = {
+    paper:    markPaper,
+    dataset:  function () { return markRows(31, 18); },
+    marketmap: function () { return markField(23, 13, 31); },
+    database: markOrbits
+  };
+
   window.FIGURES = {
     mount: function (D) {
       var r = $('#ring');
@@ -112,6 +204,14 @@
       if (f) f.innerHTML = facing(D.orgs);
       var g = $('#cluster');
       if (g) g.innerHTML = cluster(D.orgs);
+
+      Array.prototype.forEach.call(
+        document.querySelectorAll('[data-mark]'),
+        function (host) {
+          var fn = MARKS[host.getAttribute('data-mark')];
+          if (fn) host.innerHTML = fn();
+        }
+      );
     }
   };
 })();
