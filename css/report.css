@@ -10,10 +10,15 @@
 
 /* ---------- chapters ---------- */
 
-/* The chapter rail jumps between 1 and 5, and a jump that teleports reads as
-   a page swap rather than a move. This eases those jumps only. It does NOT
-   touch the wheel: scroll hijacking is a different thing, it fights the
-   reader's own input, and it is not what Sunstone does either. */
+/* Eased scroll. js/scroll.js explains the choice; these four rules are what
+   Lenis itself requires. html.lenis only appears once it is actually running,
+   so the fallback below stays in charge when it is not: no library, or a
+   reader who asked for no animation. */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 

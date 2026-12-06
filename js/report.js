@@ -167,7 +167,11 @@
     var b = $('.js-scroll');
     if (b) b.addEventListener('click', function () {
       var t = document.getElementById('ch2');
-      if (t) t.scrollIntoView({ behavior: STILL ? 'auto' : 'smooth', block: 'start' });
+      if (!t) return;
+      /* Lenis owns the scroll position when it is running; calling
+         scrollIntoView as well leaves the two arguing over it. */
+      if (window.LENIS) window.LENIS.scrollTo(t, { duration: 1.2 });
+      else t.scrollIntoView({ behavior: STILL ? 'auto' : 'smooth', block: 'start' });
     });
     var ext = $('#extIcon');
     if (ext && window.ICON) ext.innerHTML = window.ICON('external');
