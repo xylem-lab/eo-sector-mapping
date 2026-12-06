@@ -57,27 +57,17 @@ html { scroll-behavior: smooth; }
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
   font-weight: 600;
-  letter-spacing: var(--tracking-dense);
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   color: var(--ink-3);
 }
 .kicker .num { font-variant-numeric: tabular-nums; color: var(--line-strong); }
 
 /* calm fade-up as a section arrives */
-/* The resting state is below and invisible; motion.js says when a thing has
-   been reached, and whether it left through the top. Everything on this page
-   travels the same way, upward, so the page reads as one movement rather than
-   a set of effects. */
-.reveal { opacity: 0; transform: translateY(18px); }
-.reveal[data-seen="in"] {
-  opacity: 1;
-  transform: none;
-  transition: opacity 560ms var(--ease) var(--d, 0ms),
-              transform 560ms var(--ease) var(--d, 0ms);
-}
-/* Having been read is the default, so most things simply stay put once they
-   are past. Only the sections that earn an exit below declare one. */
-.reveal[data-seen="above"] { opacity: 1; transform: none; }
+/* Nothing is hidden by default. The old version set .reveal to opacity 0 and
+   relied on JavaScript to put it back, which means a failed script is a blank
+   report. motion.js sets data-motion on <html> once it is actually running,
+   and only then does any of this apply. */
+.reveal { opacity: 1; }
 
 /* ---------- 1. cover ---------- */
 
@@ -136,11 +126,10 @@ html { scroll-behavior: smooth; }
   margin: 0;
   font-size: var(--text-sm);
   line-height: 1.7;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   color: var(--ink-3);
 }
-.credit b { display: block; font-weight: 600; color: var(--ink-2); letter-spacing: var(--tracking-dense); }
+.credit b { display: block; font-weight: 600; color: var(--ink-2); letter-spacing: 0.01em; }
 
 /* ---------- 2. the figure ---------- */
 
@@ -377,8 +366,7 @@ html { scroll-behavior: smooth; }
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
   font-weight: 600;
-  letter-spacing: var(--tracking-dense);
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   color: var(--ink-3);
 }
 .method ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: var(--space-2); }
@@ -398,8 +386,7 @@ html { scroll-behavior: smooth; }
   align-items: center;
   gap: var(--label-gap);
   font-size: var(--text-sm);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   color: var(--ink-3);
   text-decoration: none;
   opacity: .7;
@@ -579,12 +566,11 @@ html { scroll-behavior: smooth; }
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
   font-weight: 600;
-  letter-spacing: var(--tracking-dense);
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   color: var(--ink-3);
 }
 .facingHead span:first-child { text-align: right; }
-.facingHead span:nth-child(2) { text-align: center; letter-spacing: 0; text-transform: none; font-weight: 400; }
+.facingHead span:nth-child(2) { text-align: center; letter-spacing: 0; font-weight: 400; }
 
 .facingRow {
   display: grid;
@@ -711,109 +697,160 @@ html { scroll-behavior: smooth; }
 }
 
 
-/* ---------- the four transitions ---------- */
-/* Written here rather than in a file of their own because each one belongs to
-   the section above it, and a transition kept away from the thing it moves is
-   how a page ends up with motion nobody can account for. */
+/* ---------- the scrub ---------- */
 
-/* 1. The cover leaves at three speeds.
+/* Every rule below reads three numbers that motion.js rewrites each frame:
 
-   --p is how far through its own height the reader has scrolled, set by
-   motion.js. The photographs go fastest and the credit line slowest, so the
-   cover comes apart as it goes instead of sliding off in one piece. The whole
-   thing is gone by the time p reaches 1, which is one cover-height of scroll,
-   by which point it is off screen anyway. */
-.cover .collage {
-  transform: translateY(calc(var(--p, 0) * -46px));
+     --t   +1 below the fold, 0 centred, -1 past the top
+     --a   0 at rest in the middle, 1 at either end
+     --s   --a with --t's sign, for anything that needs a direction
+
+   Nothing here is an animation or a transition. There is no duration and no
+   easing, because there is nothing to ease: the number IS the position, so
+   the motion is exactly as fast as the reader's hand and runs backwards the
+   moment they do. */
+
+[data-motion="live"] [data-fx="focus"],
+[data-motion="live"] [data-fx="sweep"] {
+  opacity: calc(1 - var(--a, 1));
+  transform: translate3d(0, calc(var(--s, 1) * 46px), 0)
+             scale(calc(1 - var(--a, 1) * 0.022));
+}
+
+/* The focus pull. A page about satellites looking at the ground gets the one
+   camera move that is about its own subject: things arrive out of focus and
+   resolve as they reach the middle. Blur is the one expensive thing here, so
+   it is opt-in by --blur and capped: a handful of elements, never the body
+   text, never more than 6px. */
+[data-motion="live"] [data-fx="focus"],
+[data-motion="live"] [data-fx="sweep"] {
+  filter: blur(calc(var(--a, 1) * var(--blur, 0px)));
+}
+/* Seven elements, 5px, and nothing with a lot of area: blur is the one
+   effect here the compositor cannot do for free, and a blurred full-width
+   block costs more than every transform on the page put together. */
+[data-motion="live"] .kicker,
+[data-motion="live"] .bigNumber,
+[data-motion="live"] .bigEyebrow,
+[data-motion="live"] .bigCaption,
+[data-motion="live"] .statRow > * { --blur: 5px; }
+
+/* The sweep. A band of visibility travels up through the element over the
+   whole of its pass: uncovered from its bottom edge on the way in, and
+   uncovered out of existence from the same edge on the way out. One
+   direction, one pass. A fade in and a fade out is two events; this is one
+   movement that happens to pass through the middle.
+
+   --u runs 0 (fully below) to 1 (fully past). The band's two edges chase each
+   other up the box, the leading one 1.1 of a box-height ahead of the trailing
+   one, so there is a long middle where the whole thing is simply visible. */
+[data-motion="live"] [data-fx="sweep"] { opacity: calc(1 - var(--a, 1) * 0.8); }
+[data-motion="live"] [data-fx="sweep"] {
+  --u: calc((1 - var(--t, 1)) / 2);
+  --lead: calc(var(--u) * 300% - 10%);
+  --trail: calc(var(--u) * 300% - 215%);
+  -webkit-mask-image: linear-gradient(to top,
+      transparent var(--trail),
+      currentColor calc(var(--trail) + 16%),
+      currentColor calc(var(--lead) - 16%),
+      transparent var(--lead));
+  mask-image: linear-gradient(to top,
+      transparent var(--trail),
+      currentColor calc(var(--trail) + 16%),
+      currentColor calc(var(--lead) - 16%),
+      transparent var(--lead));
+}
+/* Both edges climb at 3 box-heights per pass, 205% apart: the leading one is
+   past the top at u = 0.37 and the trailing one reaches the bottom at
+   u = 0.72, so the thing is wholly visible for a third of its travel and is
+   being uncovered, or uncovered out of existence, for the rest. The trailing
+   edge was 45% further back at first, which put it there only once the fade
+   had already finished the job, so the wipe out was a thing you could prove
+   in the code and not see on the screen.
+
+   Narrow the gap and a headline flickers; widen it and there is no sweep. */
+
+/* 1. The cover comes apart in depth.
+
+   --p is how far through its own height the reader has gone. The three parts
+   travel at different rates and tip by different amounts, so it separates as
+   it leaves rather than sliding off as one board. The rotations are under a
+   degree: enough to read as depth, not enough to read as a trick. */
+[data-motion="live"] .cover .collage {
+  transform: perspective(900px)
+             translate3d(0, calc(var(--p, 0) * -70px), calc(var(--p, 0) * -90px))
+             rotateX(calc(var(--p, 0) * 3.2deg));
+  transform-origin: 50% 0%;
+  opacity: calc(1 - var(--p, 0) * 1.1);
+  filter: blur(calc(var(--p, 0) * 7px));
+  will-change: transform, opacity;
+}
+[data-motion="live"] .cover .coverMid {
+  transform: translate3d(0, calc(var(--p, 0) * -34px), 0);
   opacity: calc(1 - var(--p, 0) * 0.9);
-  will-change: transform;
+  will-change: transform, opacity;
 }
-.cover .coverMid {
-  transform: translateY(calc(var(--p, 0) * -24px));
-  opacity: calc(1 - var(--p, 0) * 0.75);
-  will-change: transform;
-}
-.cover .coverFoot {
-  transform: translateY(calc(var(--p, 0) * -9px));
-  opacity: calc(1 - var(--p, 0) * 0.6);
+[data-motion="live"] .cover .coverFoot {
+  transform: translate3d(0, calc(var(--p, 0) * -12px), 0);
+  opacity: calc(1 - var(--p, 0) * 0.7);
 }
 
-/* 2. The count: a beat arrives, is read, and releases upward.
-
-   The arrival carries the stagger delay; the release does not. A figure that
-   waits its turn on the way in looks sequenced, and one that waits its turn on
-   the way out looks like the page is lagging. */
-.beat .reveal[data-seen="above"] {
-  opacity: 0;
-  transform: translateY(-16px);
-  transition: opacity 300ms var(--ease) 0ms, transform 300ms var(--ease) 0ms;
-}
-.mapChapter .reveal[data-seen="above"] {
-  opacity: 0;
-  transform: translateY(-16px);
-  transition: opacity 300ms var(--ease) 0ms, transform 300ms var(--ease) 0ms;
-}
-
-/* The ring draws its own arc. It is three percent of a circle, so this is a
-   16px line growing over most of a second: the figure is small, and taking
-   time over it is the only way to make that register as the point. */
+/* 2. The ring winds and unwinds. motion.js drives the offset directly,
+   because it has to read the arc's own length to do it. */
 .ringArc { stroke-dashoffset: var(--arc, 0); }
-.ringBlock[data-seen="in"] .ringArc {
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 900ms var(--ease) 220ms;
+[data-motion="live"] .ringArc { transition: none; }
+
+/* 3. The facing bars grow out of the centre line rather than appearing at
+   full length. Each row carries its own --grow, staggered, so the continents
+   arrive in the order they are printed. */
+.facingSide[data-side="left"] .facingBar  { transform-origin: 100% 50%; }
+.facingSide[data-side="right"] .facingBar { transform-origin: 0 50%; }
+[data-motion="live"] .facingBar {
+  transform: scaleX(var(--grow, 1));
+}
+[data-motion="live"] .facingVal {
+  opacity: calc(0.25 + var(--grow, 1) * 0.75);
 }
 
-/* 3. The map settles and then hands over to the panel.
+/* 4. The 87 arcs draw across the chapter, and retract when you leave it.
 
-   Scale only, never opacity: if motion.js fails to load, a map at 1.012 is
-   indistinguishable from a map at 1, and a map at opacity 0 is a missing map.
-   The arcs draw themselves (see #map.drawn above), which is the real arrival. */
-.mapStage {
-  transform: scale(1.012);
+   One custom property is written per frame; each arc works out its own share
+   from --n, its place in the run. --n * 0.52 staggers the starts over half
+   the pass, so the lines arrive as a sequence rather than a curtain, and the
+   last one lands as the map centres. Unset --p means fully drawn, which is
+   what a reader with no JavaScript should get. */
+#map.scrub .flow,
+#map.scrub.drawn .flow {
+  --q: clamp(0, calc((var(--p, 1) - var(--n, 0) * 0.52) / 0.48), 1);
+  stroke-dashoffset: calc(var(--dash, 0) * (1 - var(--q)));
+  transition: none;
+}
+
+/* 5. The statement arrives a word at a time, and leaves the same way.
+
+   Each word owns its place in the sentence as --n and resolves when the
+   scroll reaches it. Reading order, at reading pace, under the reader's own
+   hand. The blur matters more than the fade here: a word that sharpens reads
+   as a word being understood, and a word that only brightens reads as a
+   lighting cue. */
+.statementLead .word {
+  display: inline-block;
+  --w: clamp(0, calc((var(--p, 1) - var(--n, 0) * 0.52) / 0.3), 1);
+  opacity: var(--w, 1);
+  filter: blur(calc((1 - var(--w, 1)) * 7px));
+  transform: translate3d(0, calc((1 - var(--w, 1)) * 16px), 0);
+}
+
+/* 6. The map stage settles. Scale only, never opacity: a map at 1.012 is
+   indistinguishable from a map at 1 if this file never loads, and a map at
+   opacity 0 is a missing map. */
+[data-motion="live"] .mapStage {
+  transform: scale(calc(1 + var(--a, 0) * 0.02));
   transform-origin: 50% 40%;
-  transition: transform 900ms var(--ease);
 }
-.mapStage[data-live="true"] { transform: none; }
-
-.mapPanel {
-  opacity: 0;
-  transform: translateX(12px);
-}
-.mapStage[data-live="true"] .mapPanel {
-  opacity: 1;
-  transform: none;
-  transition: opacity 420ms var(--ease) 460ms, transform 420ms var(--ease) 460ms;
-}
-
-/* 4. The statement wipes open, then recedes rather than leaving.
-
-   The wipe runs top down, in reading order, while the block itself rises: read
-   the way you would read it, arriving the way everything else arrives. The
-   -2% keeps descenders and the italic overhang out of the clip.
-
-   On the way out it loses light and does not move. It is the argument of the
-   piece, and an argument that slides away while you are still on it is a
-   gimmick; one that dims as you leave it is a page turning. */
-.statementLead {
-  opacity: 1;
-  clip-path: inset(0 0 102% 0);
-  transform: translateY(14px);
-}
-.statementLead[data-seen="in"] {
-  clip-path: inset(0 0 -2% 0);
-  transform: none;
-  transition: clip-path 760ms var(--ease) 80ms, transform 760ms var(--ease) 80ms;
-}
-.statementLead[data-seen="above"] {
-  clip-path: inset(0 0 -2% 0);
-  transform: none;
-  opacity: 0.32;
-  transition: opacity 420ms var(--ease);
-}
-.statement .statementBody .reveal[data-seen="above"] {
-  opacity: 0.32;
-  transform: none;
-  transition: opacity 420ms var(--ease);
+[data-motion="live"] .mapPanel {
+  opacity: calc(1 - var(--a, 0) * 1.4);
+  transform: translate3d(calc(var(--a, 0) * 22px), 0, 0);
 }
 
 /* ---------- the rail is a vessel ---------- */
@@ -848,8 +885,8 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   .cover .collage,
   .cover .coverMid,
-  .cover .coverFoot { transform: none; opacity: 1; }
-  .mapStage { transform: none; }
-  .statementLead { clip-path: none; transform: none; }
+  .cover .coverFoot { transform: none; opacity: 1; filter: none; }
+  .mapStage, .mapPanel { transform: none; opacity: 1; }
+  .statementLead .word { opacity: 1; filter: none; transform: none; }
   .railVessel::after { display: none; }
 }

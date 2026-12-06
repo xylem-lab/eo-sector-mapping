@@ -192,24 +192,12 @@
       try { len = p.getTotalLength(); } catch (e) { len = 0; }
       p.style.setProperty('--dash', len.toFixed(1));
     });
-    if (STILL) { svg.classList.add('drawn'); return; }
-
-    /* Two screens separate the cover from the map, so drawing at load spent
-       the one real piece of motion on the page in an empty room. motion.js
-       sets data-live when the stage arrives; until then the arcs sit at full
-       offset, which is to say waiting. */
-    var stage = document.getElementById('mapStage');
-    function go() {
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () { svg.classList.add('drawn'); });
-      });
-    }
-    if (!stage || stage.getAttribute('data-live') === 'true') { go(); return; }
-    new MutationObserver(function (m, obs) {
-      if (stage.getAttribute('data-live') !== 'true') return;
-      obs.disconnect();
-      go();
-    }).observe(stage, { attributes: true, attributeFilter: ['data-live'] });
+    /* The offsets are all this function owns now. motion.js puts #map into
+       .scrub and writes one progress number a frame; report.css works out
+       each arc's share of it from --n. .drawn stays for the no-script and
+       no-animation paths, where the scrub rule is not in play and the arcs
+       have to be simply there. */
+    svg.classList.add('drawn');
   }
 
   /* ---- selection -------------------------------------------------------- */

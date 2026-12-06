@@ -1,35 +1,46 @@
 /* How the report moves.
 
-   One idea, applied four times. Xylem is the tissue that draws water upward
-   through a plant, root to canopy, in a column that does not break. On a page
-   you scroll down, the content travels up past you, which is the same
-   direction. So everything here moves one way: it rises into place, and it
-   keeps rising on the way out. Nothing drops in, nothing scales up at the
-   reader, nothing bounces. A page where every element arrives from a different
-   direction reads as effects; a page where they all travel the same way reads
-   as one movement, and you stop noticing it, which is the point.
+   The first version of this file was wrong, and wrong in a way worth writing
+   down. It watched for an element to arrive, added a class, and let a 560ms
+   tween play. That is a trigger, and a trigger has two problems. It only
+   happens once, so scrolling back up shows you a finished thing rather than
+   the thing coming apart again. And while it plays, the tween is in charge:
+   you can stop scrolling and it carries on without you, which is why that
+   kind of motion always feels like a page performing at you.
 
-   One curve throughout, --ease, which is ease-out-expo: it leaves quickly and
-   settles slowly, so a thing looks like it is coming to rest rather than
-   stopping. It is the same curve the eased scroll uses, so the page and the
-   wheel agree.
+   Nothing here plays. Every element carries one number, its position relative
+   to the middle of the screen, rewritten every frame:
 
-   Four transitions:
+       --t   +1 below the fold, 0 dead centre, -1 gone past the top
+       --a   0 at rest in the middle, 1 at either extreme
+       --s   --a again, but keeping the sign of --t, for anything directional
 
-     1. The cover leaves at three speeds. Photographs fastest, headline next,
-        credit line slowest. You watch it go instead of it being gone.
-     2. The count arrives a beat at a time, and the four figures 70ms apart,
-        so the row fills rather than appearing. Each beat releases upward once
-        it is read.
-     3. The map settles and draws itself when you reach it, not at load, where
-        nobody was looking. The panel follows once the lines have landed.
-     4. The statement wipes open from its first line down and then stays. It
-        recedes rather than leaving: it is the argument, and an argument that
-        dissolves while you are reading it is a gimmick.
+   There is no state, no timer and nothing to finish. Scroll half a figure in
+   and it sits half in. Scroll back and it runs backwards, exactly, because
+   backwards is just the same arithmetic with a smaller number. That is the
+   whole idea, and everything below is a different way of spending it.
 
-   Nothing at all for a reader who asked for no animation. Everything is
-   written as a data-seen attribute and a CSS variable; the CSS owns the
-   movement, this file only says where the reader is.                          */
+   What each thing does with its number:
+
+     focus    the page behaves like an instrument acquiring focus. Things
+              arrive out of focus and resolve as they reach the middle, and
+              go soft again on the way out. This is a page about satellites
+              looking at the ground, so a focus pull is the one camera move
+              that is actually about the subject.
+     sweep    a band of visibility travels up through the element, so it is
+              uncovered from its bottom edge and, later, uncovered out of
+              existence from the same edge. One direction, one pass, no
+              rewinding in the middle.
+     the figures scrub. The big number counts as you scroll and counts back
+              down when you scroll up. The ring winds and unwinds. The facing
+              bars grow out of the centre line. The 87 map arcs draw across
+              the chapter and retract when you leave it.
+
+   Blur costs real time to composite, so only the elements that carry --blur
+   get any, and never more than 6px. Everything else is transform and opacity,
+   which the compositor does for free.
+
+   A reader who asked for no animation gets the page at rest, in focus.       */
 (function () {
   'use strict';
 
@@ -37,87 +48,217 @@
   var STILL = window.matchMedia &&
               window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var items = all('.reveal');
-  var stage = document.getElementById('mapStage');
+  var doc = document.documentElement;
 
-  /* The resting state of a .reveal is hidden, so if this file cannot run,
-     everything below the fold has to be put back by hand. */
-  function showEverything() {
-    items.forEach(function (e) { e.setAttribute('data-seen', 'in'); });
-    if (stage) stage.setAttribute('data-live', 'true');
-  }
+  function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+  function smooth(v) { return v * v * (3 - 2 * v); }
 
-  if (STILL || !window.IntersectionObserver) { showEverything(); return; }
+  /* ---- what is tracked -------------------------------------------------- */
 
-  /* ---- 1. the stagger --------------------------------------------------- */
-  /* Siblings that arrive together arrive in order instead. 70ms is enough to
-     read as a sequence and short enough that the last one is not late. */
+  var items = [];
 
-  all('.figureWrap, .statRow, .statementBody').forEach(function (group) {
-    var kids = Array.prototype.filter.call(group.children, function (c) {
-      return c.classList.contains('reveal');
-    });
-    kids.forEach(function (k, i) { k.style.setProperty('--d', (i * 70) + 'ms'); });
+  function track(el, write) { items.push({ el: el, write: write, live: true }); }
+
+  /* the general case: everything that was a .reveal */
+  all('.reveal').forEach(function (el) {
+    if (!el.hasAttribute('data-fx')) el.setAttribute('data-fx', 'focus');
+    track(el, null);
   });
 
-  /* ---- 2. in, and out the top ------------------------------------------- */
-  /* Three states rather than the usual two. "below" is not reached yet,
-     "above" has left through the top, and they are different: a thing that
-     has been read should leave the way it came, going up, not fade back down
-     into the state it was in before you read it. */
+  /* Two showpieces get the sweep as well as the focus pull, and both of them
+     have to be things the loop already tracks: the sweep reads --t, and an
+     element nobody writes --t to would sit at the default, which is masked,
+     which is invisible. .coverTitle and .kicker are not .reveal elements, so
+     they stay on the focus pull. */
+  all('.bigNumber, .ringBlock').forEach(function (el) {
+    if (el.hasAttribute('data-fx')) el.setAttribute('data-fx', 'sweep');
+  });
 
-  var io = new IntersectionObserver(function (rows) {
-    rows.forEach(function (r) {
-      if (r.isIntersecting) { r.target.setAttribute('data-seen', 'in'); return; }
-      r.target.setAttribute('data-seen',
-        r.boundingClientRect.top < 0 ? 'above' : 'below');
-    });
-  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
-
-  items.forEach(function (e) { io.observe(e); });
-
-  /* ---- 3. the map ------------------------------------------------------- */
-  /* The arcs used to draw at load, two screens above where anyone could see
-     them, so the one real piece of motion on the page was spent on an empty
-     room. app.js now waits for this attribute. */
-
-  if (stage) {
-    var mio = new IntersectionObserver(function (rows) {
-      if (!rows[0].isIntersecting) return;
-      stage.setAttribute('data-live', 'true');
-      mio.disconnect();
-    }, { threshold: 0.15 });
-    mio.observe(stage);
+  if (STILL) {
+    all('[data-fx]').forEach(function (el) { el.setAttribute('data-fx', 'off'); });
+    doc.setAttribute('data-motion', 'off');
+    return;
   }
 
-  /* ---- 4. the cover, and the rail --------------------------------------- */
-  /* Both are one number: how far down the reader is. The cover gets its own
-     progress because it only cares about its own height; the rail gets the
-     whole document, because it is the whole document. */
+  /* ---- 1. the number that counts with the scroll ------------------------ */
+  /* It used to count up once, on a 700ms timer, the first time it was seen.
+     Now the scroll is the timer: it reads 0 of 31 as the figure arrives and
+     1 of 31 by the time it is centred, and it goes back to 0 if you do. */
+
+  all('[data-to]').forEach(function (el) {
+    var to = Number(el.getAttribute('data-to')) || 0;
+    var shown = -1;
+    track(el, function (m) {
+      var n = Math.round(to * m.p);
+      if (n !== shown) { shown = n; el.textContent = String(n); }
+    });
+  });
+
+  var big = document.getElementById('bigNumber');
+  if (big) {
+    var of = big.querySelector('.of');
+    var tail = of ? of.outerHTML : '';
+    var last = -1;
+    track(big, function (m) {
+      var n = m.p < 0.55 ? 0 : 1;
+      if (n !== last) { last = n; big.innerHTML = String(n) + tail; }
+    });
+  }
+
+  /* ---- 2. the ring winds and unwinds ------------------------------------ */
+
+  var ringHost = document.getElementById('ring');
+  if (ringHost) {
+    /* Looked up once and kept. getComputedStyle inside the loop would be a
+       forced style recalculation every frame, in the half of the frame that
+       is supposed to be writes only, which is the exact thing the two-pass
+       loop below exists to avoid. The figure is rendered by figures.js after
+       the data arrives, so this stays null until it is there. */
+    var arc = null, arcLen = 0;
+    track(ringHost, function (m) {
+      if (!arc) {
+        arc = ringHost.querySelector('.ringArc');
+        if (!arc) return;
+        arcLen = Number(getComputedStyle(arc).getPropertyValue('--arc')) || 0;
+      }
+      arc.style.strokeDashoffset = (arcLen * (1 - m.p)).toFixed(2);
+    });
+  }
+
+  /* ---- 3. the facing bars grow out of the centre line ------------------- */
+  /* Each row carries its own share of the progress, so the continents arrive
+     in the order they are printed rather than all at once. */
+
+  var facing = document.getElementById('facing');
+  if (facing) {
+    track(facing, function (m) {
+      var rows = facing.children;
+      for (var i = 0; i < rows.length; i++) {
+        var q = clamp((m.p - i * 0.07) / 0.62, 0, 1);
+        rows[i].style.setProperty('--grow', smooth(q).toFixed(3));
+      }
+    });
+  }
+
+  /* ---- 4. the map draws itself across the chapter ----------------------- */
+  /* 87 arcs, each with its own place in the run, all of them computed by the
+     browser from one number. Writing 87 inline styles a frame would cost more
+     than the whole rest of this file put together; writing one custom
+     property and letting report.css do the arithmetic costs nothing. */
+
+  var map = document.getElementById('map');
+  var stage = document.getElementById('mapStage');
+  if (map && stage) {
+    map.classList.add('scrub');
+    var flows = null;
+    track(stage, function (m) {
+      /* An empty answer is not an answer. The arcs are drawn by app.js once
+         the data has loaded, and the first frame can easily come first; a
+         cached empty list would leave all 87 of them without a place in the
+         run, and the whole map would draw at once. */
+      if (!flows || !flows.length) {
+        flows = all('#map .flow');
+        flows.forEach(function (f, i) {
+          f.style.setProperty('--n', (i / Math.max(1, flows.length - 1)).toFixed(4));
+        });
+      }
+      map.style.setProperty('--p', m.p.toFixed(4));
+    });
+  }
+
+  /* ---- 5. the statement arrives a word at a time ------------------------ */
+
+  var lead = document.getElementById('statementLead') ||
+             document.querySelector('.statementLead');
+  if (lead && !lead.querySelector('span')) {
+    var words = lead.textContent.trim().split(/\s+/);
+    lead.textContent = '';
+    words.forEach(function (w, i) {
+      var sp = document.createElement('span');
+      sp.className = 'word';
+      sp.textContent = w;
+      sp.style.setProperty('--n', (i / Math.max(1, words.length - 1)).toFixed(4));
+      lead.appendChild(sp);
+      if (i !== words.length - 1) lead.appendChild(document.createTextNode(' '));
+    });
+    track(lead, function (m) { lead.style.setProperty('--p', m.p.toFixed(4)); });
+  }
+
+  /* ---- 6. the cover, and the rail --------------------------------------- */
 
   var cover = document.getElementById('ch1');
   var rail  = document.getElementById('rail');
 
-  function tick() {
-    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+  /* ---- the loop --------------------------------------------------------- */
+  /* Read everything, then write everything. Interleaving the two makes the
+     browser recompute layout once per element instead of once per frame,
+     which is the difference between this being free and this being the
+     reason the page stutters. */
+
+  var vh = window.innerHeight;
+  var frame = 0;
+  var lit = false;
+
+  function run() {
+    var reads = [];
+    var i, m, r, c, t, a;
+
+    for (i = 0; i < items.length; i++) {
+      r = items[i].el.getBoundingClientRect();
+      /* skip anything a screen and a half away: its numbers are pinned at the
+         extremes already and nothing it could write would change */
+      if (r.bottom < -vh * 0.5 || r.top > vh * 1.5) { reads.push(null); continue; }
+      c = r.top + r.height / 2;
+      t = clamp((c - vh / 2) / ((vh + r.height) / 2), -1, 1);
+      a = smooth(clamp((Math.abs(t) - 0.26) / 0.56, 0, 1));
+      reads.push({
+        t: t,
+        a: a,
+        s: t < 0 ? -a : a,
+        /* p is the other way of asking: zero as the element appears at the
+           bottom, one by the time it has settled in the middle */
+        p: smooth(clamp((vh * 0.92 - r.top) / (vh * 0.56), 0, 1))
+      });
+    }
+
+    for (i = 0; i < items.length; i++) {
+      m = reads[i];
+      if (!m) continue;
+      items[i].el.style.setProperty('--a', m.a.toFixed(3));
+      items[i].el.style.setProperty('--s', m.s.toFixed(3));
+      if (items[i].write) items[i].write(m);
+    }
 
     if (cover) {
-      var h = cover.offsetHeight || 1;
-      cover.style.setProperty('--p', Math.max(0, Math.min(1, y / h)).toFixed(4));
+      r = cover.getBoundingClientRect();
+      cover.style.setProperty('--p',
+        clamp(-r.top / (cover.offsetHeight || 1), 0, 1).toFixed(4));
+    }
+    if (rail) {
+      var span = (doc.scrollHeight - vh) || 1;
+      rail.style.setProperty('--read',
+        clamp((window.pageYOffset || doc.scrollTop || 0) / span, 0, 1).toFixed(4));
     }
 
-    if (rail) {
-      var span = (document.documentElement.scrollHeight - window.innerHeight) || 1;
-      rail.style.setProperty('--read', Math.max(0, Math.min(1, y / span)).toFixed(4));
-    }
+    /* Declared live only once there are real numbers on the page. Setting it
+       before the first frame leaves one frame where the rules are on and
+       every element is at its default, which is to say gone. */
+    if (!lit) { lit = true; doc.setAttribute('data-motion', 'live'); }
+
+    frame = requestAnimationFrame(run);
   }
 
-  var queued = false;
-  window.addEventListener('scroll', function () {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(function () { queued = false; tick(); });
-  }, { passive: true });
-  window.addEventListener('resize', tick, { passive: true });
-  tick();
+  window.addEventListener('resize', function () { vh = window.innerHeight; }, { passive: true });
+
+  /* The presentation stage is a fixed overlay with its own keys; nothing
+     behind it is scrolling, so there is nothing to compute. */
+  var body = document.body;
+  function gate() {
+    var presenting = body.getAttribute('data-mode') === 'stage';
+    if (presenting && frame) { cancelAnimationFrame(frame); frame = 0; }
+    else if (!presenting && !frame) { frame = requestAnimationFrame(run); }
+  }
+  new MutationObserver(gate).observe(body, { attributes: true, attributeFilter: ['data-mode'] });
+
+  gate();
 })();

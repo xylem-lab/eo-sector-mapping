@@ -1,10 +1,11 @@
 /* The report: everything that is not the map.
 
    Two jobs. It moves the chapter rail as you scroll, and it renders the
-   organisation index with its filters. Scroll reveals used to live here too
-   and now belong to motion.js, which owns every piece of movement on the
-   page; two files deciding when a thing appears is how they end up
-   disagreeing.
+   organisation index with its filters. Scroll reveals and the count-up used
+   to live here and now belong to motion.js, which owns every moving thing on
+   the page. The count in particular cannot be shared: it used to run on a
+   700ms timer and motion.js writes the same digits off the scroll position,
+   so between them the figure would have flickered.
 
    Motion is here rather than in app.js because it is one decision: 140 to
    240ms, one curve, and nothing at all when the reader has asked for no
@@ -28,39 +29,6 @@
 
   var SECTOR_ICON = { Commercial: 'commercial', NGO: 'ngo', Government: 'government' };
   var PIN_LABEL = 'The only organisation in the sample headquartered in Africa';
-
-  /* ---- the count-up ----------------------------------------------------- */
-  /* Once, when the stat row first arrives, and only on figures that are worth
-     watching climb. A number that counts up every time you scroll past turns
-     the page into a slot machine. */
-
-  function countUp(el) {
-    var to = Number(el.getAttribute('data-to'));
-    if (!to || STILL) { el.textContent = String(to || el.textContent); return; }
-    var t0 = null, dur = 700;
-    function frame(t) {
-      if (t0 === null) t0 = t;
-      var p = Math.min(1, (t - t0) / dur);
-      var e = 1 - Math.pow(1 - p, 3);
-      el.textContent = String(Math.round(to * e));
-      if (p < 1) requestAnimationFrame(frame);
-    }
-    el.textContent = '0';
-    requestAnimationFrame(frame);
-  }
-
-  function counters() {
-    var items = all('[data-to]');
-    if (STILL || !window.IntersectionObserver) return;
-    var io = new IntersectionObserver(function (rows) {
-      rows.forEach(function (r) {
-        if (!r.isIntersecting) return;
-        countUp(r.target);
-        io.unobserve(r.target);
-      });
-    }, { threshold: 0.6 });
-    items.forEach(function (e) { io.observe(e); });
-  }
 
   /* ---- the chapter rail ------------------------------------------------- */
 
@@ -163,7 +131,7 @@
   }
 
   window.REPORT = {
-    init: function () { scrollBtn(); counters(); rail(); },
+    init: function () { scrollBtn(); rail(); },
     mount: function (d) { D = d; tabs(); body(); }
   };
 })();
