@@ -10,6 +10,13 @@
 
 /* ---------- chapters ---------- */
 
+/* The chapter rail jumps between 1 and 5, and a jump that teleports reads as
+   a page swap rather than a move. This eases those jumps only. It does NOT
+   touch the wheel: scroll hijacking is a different thing, it fights the
+   reader's own input, and it is not what Sunstone does either. */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
 .chapter {
   position: relative;
   scroll-margin-top: 0;
@@ -288,6 +295,23 @@
 }
 .statementBody p { margin: 0; color: var(--statement-ink-2); line-height: 1.7; }
 .statementBody b { color: var(--statement-ink); font-weight: 600; }
+
+/* ---------- the reading tier ----------
+
+   13px on 20px is a UI density: right for a table row, wrong for prose on a
+   page a journalist is meant to read end to end. Sunstone sets its body at
+   18 on 32 (1.78) and that leading, more than any scroll script, is why its
+   page feels calm to move through. Prose here goes to ~17/1.75; the table,
+   the chips and the chrome keep the dense tier, because they are operated
+   rather than read. */
+.statementBody p { font-size: clamp(15px, 1.2vw, 18px); line-height: 1.78; }
+.method li       { font-size: clamp(14px, 1.05vw, 16px); line-height: 1.78; }
+.statKey         { line-height: 1.62; }
+.ringSay small   { font-size: clamp(14px, 1.05vw, 16px); line-height: 1.75; }
+.clusterSay      { font-size: clamp(14px, 1.05vw, 16px); line-height: 1.7; }
+.paperTitle      { font-size: clamp(14px, 1.05vw, 16px); line-height: 1.5; }
+.paperWho        { font-size: clamp(13px, 1vw, 15px); line-height: 1.6; }
+.paperWhere      { font-size: clamp(13px, 1vw, 15px); line-height: 1.7; }
 
 /* ---------- 5. index and method ---------- */
 
