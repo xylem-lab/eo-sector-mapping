@@ -74,7 +74,6 @@
   }
   lagChildren('.statRow', 0.22);
   lagChildren('.statementBody', 0.30);
-  lagChildren('.figureWrap', 0.18);
 
   /* the general case: everything that was a .reveal */
   all('.reveal').forEach(function (el) {
@@ -87,7 +86,7 @@
      element nobody writes --t to would sit at the default, which is masked,
      which is invisible. .coverTitle and .kicker are not .reveal elements, so
      they stay on the focus pull. */
-  all('.bigNumber, .ringBlock').forEach(function (el) {
+  all('.figureWrap, .ringBlock').forEach(function (el) {
     if (el.hasAttribute('data-fx')) el.setAttribute('data-fx', 'sweep');
   });
 
@@ -250,7 +249,7 @@
       reads.push({
         t: t,
         a: (a = smooth(clamp((m2 - 0.30) / 0.46, 0, 1))),
-        f: clamp((m2 - 0.08 + lag * 0.16) / 0.74, 0, 1),
+        f: clamp((m2 - 0.14 + lag * 0.14) / 0.68, 0, 1),
         s: t < 0 ? -a : a,
         /* p is the other way of asking: zero as the element appears at the
            bottom, one by the time it has settled in the middle */

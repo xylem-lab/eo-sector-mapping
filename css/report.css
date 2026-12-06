@@ -735,17 +735,19 @@ html { scroll-behavior: smooth; }
   filter: blur(calc(var(--f, 1) * var(--blur, 0px)));
   /* and real glass does not defocus into grey: it separates, cool one side
      and warm the other, which is the whole of what a lens fringe is */
-  text-shadow: calc(var(--f, 1) * -2px) 0 0 var(--fringe-a),
-               calc(var(--f, 1) *  2px) 0 0 var(--fringe-b);
+  text-shadow: calc(var(--f, 1) * var(--fringe-k, 0) * -1.2px) 0 0 var(--fringe-a),
+               calc(var(--f, 1) * var(--fringe-k, 0) *  1.2px) 0 0 var(--fringe-b);
 }
 /* Blur is the one effect here the compositor cannot do for free, so it stays
    on a handful of elements and off anything with a lot of area: a blurred
    full-width block costs more than every transform on this page together. */
-[data-motion="live"] .bigNumber,
-[data-motion="live"] .bigCaption  { --blur: 14px; }
-[data-motion="live"] .kicker,
-[data-motion="live"] .bigEyebrow  { --blur: 10px; }
-[data-motion="live"] .statRow > * { --blur: 9px; }
+/* The fringe rides with the blur and nowhere else. Separation is what being
+   out of focus looks like, so on an element that never goes out of focus it
+   is not an effect, it is a rendering fault. --fringe-k is set here and only
+   here, beside each --blur. */
+[data-motion="live"] .figureWrap  { --blur: 10px; --fringe-k: 1; }
+[data-motion="live"] .kicker      { --blur:  8px; --fringe-k: 1; }
+[data-motion="live"] .statRow > * { --blur:  6px; --fringe-k: 1; }
 
 /* The sweep. A band of visibility travels up through the element over the
    whole of its pass: uncovered from its bottom edge on the way in, and

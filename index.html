@@ -8,11 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
-<link rel="stylesheet" href="css/tokens.css?v=18">
-<link rel="stylesheet" href="css/components.css?v=18">
-<link rel="stylesheet" href="css/app.css?v=18">
-<link rel="stylesheet" href="css/report.css?v=18">
-<link rel="stylesheet" href="css/stage.css?v=18">
+<link rel="stylesheet" href="css/tokens.css?v=19">
+<link rel="stylesheet" href="css/components.css?v=19">
+<link rel="stylesheet" href="css/app.css?v=19">
+<link rel="stylesheet" href="css/report.css?v=19">
+<link rel="stylesheet" href="css/stage.css?v=19">
 </head>
 <body>
 
@@ -62,10 +62,16 @@
   <div class="chapterInner">
     <p class="kicker reveal"><span class="num">02</span> The count</p>
 
-    <div class="beat"><div class="figureWrap">
-      <p class="bigEyebrow reveal">Based in Africa</p>
-      <p class="bigNumber reveal" id="bigNumber">1<span class="of"> of 31</span></p>
-      <p class="bigCaption reveal">That one is <mark class="hl">Syecomp</mark>, in Ghana. The other 30 run their
+    <!-- One reveal on the wrapper, not three on the children. An eyebrow, a
+         number and a four-line caption stacked 500px apart each resolve
+         against their own distance from the middle of the screen, so when the
+         number is centred the caption is 300px past it and still out of
+         focus: they can never be sharp together. They are one statement and
+         they focus as one. -->
+    <div class="beat"><div class="figureWrap reveal">
+      <p class="bigEyebrow">Based in Africa</p>
+      <p class="bigNumber" id="bigNumber">1<span class="of"> of 31</span></p>
+      <p class="bigCaption">That one is <mark class="hl">Syecomp</mark>, in Ghana. The other 30 run their
         Africa work from somewhere else.</p>
     </div></div>
 
@@ -240,17 +246,17 @@
   <p class="stageHint" id="stageHint"></p>
 </section>
 
-<script src="js/vendor/lenis.min.js?v=18"></script>
-<script src="js/components.js?v=18"></script>
-<script src="js/icons.js?v=18"></script>
-<script src="js/flags.js?v=18"></script>
-<script src="js/figures.js?v=18"></script>
-<script src="js/world.js?v=18"></script>
-<script src="js/stage.js?v=18"></script>
-<script src="js/report.js?v=18"></script>
-<script src="js/app.js?v=18"></script>
-<script src="js/motion.js?v=18"></script>
-<script src="js/scroll.js?v=18"></script>
+<script src="js/vendor/lenis.min.js?v=19"></script>
+<script src="js/components.js?v=19"></script>
+<script src="js/icons.js?v=19"></script>
+<script src="js/flags.js?v=19"></script>
+<script src="js/figures.js?v=19"></script>
+<script src="js/world.js?v=19"></script>
+<script src="js/stage.js?v=19"></script>
+<script src="js/report.js?v=19"></script>
+<script src="js/app.js?v=19"></script>
+<script src="js/motion.js?v=19"></script>
+<script src="js/scroll.js?v=19"></script>
 
 </body>
 </html>
