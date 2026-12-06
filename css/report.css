@@ -997,15 +997,19 @@ mark.hl {
 .ctCircle[data-cls="4"] { fill: var(--carto-4); }
 .ctCircle[data-cls="0"] { fill: var(--carto-empty); stroke: var(--carto-empty-line); }
 
-/* Focus dims the field rather than brightening one circle. Brightening works
-   on a chart with six marks; across fifty it just adds a fifty-first value to
-   the colour scale the reader is already reading. */
-.cartoBlock[data-focused]:not([data-focused=""]) .ctCircle { opacity: .34; }
-.cartoBlock[data-focused]:not([data-focused=""]) .ctCircle.is-on {
-  opacity: 1;
-  stroke: var(--ink);
-  stroke-width: 2;
-}
+/* Hovering rings ONE circle and changes nothing else. Dimming the field on
+   hover meant the ramp sat washed out for as long as the cursor was anywhere
+   over the figure, and the ramp is what the figure is read by. */
+.ctCircle.is-on { stroke: var(--ink); stroke-width: 2; }
+
+/* Holding a country is the state that earns the dim, because the reader asked
+   for it by clicking and it stays until they let it go. */
+.cartoBlock[data-held]:not([data-held=""]) .ctCircle { opacity: .3; }
+.cartoBlock[data-held]:not([data-held=""]) .ctCircle.is-on { opacity: 1; }
+.cartoBlock[data-held]:not([data-held=""]) .ctName { opacity: .3; }
+.cartoBlock[data-held]:not([data-held=""]) .ctName.is-on { opacity: 1; }
+
+.ctReadClear { margin: var(--space-2) 0 0; }
 .ctCircle:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 .ctName {

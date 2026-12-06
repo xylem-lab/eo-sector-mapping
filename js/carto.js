@@ -52,7 +52,7 @@
   var FLAG_NAME = { COD: 'Congo DRC', CIV: "Cote d'Ivoire", SDS: 'South Sudan' };
   function nameFor(r) { return FLAG_NAME[r.iso] || r.label; }
 
-  var D = null, focused = null;
+  var D = null;
 
   function circles(rows) {
     return rows.map(function (r) {
@@ -75,8 +75,13 @@
     return rows.map(function (r) {
       var chars = r.label.length;
       if (r.rr < 26 || chars * 5.2 > r.rr * 1.85) return '';
-      return '<text class="ctName" data-cls="' + r.cls + '" x="' + r.cx +
-             '" y="' + r.cy + '" text-anchor="middle" dominant-baseline="central"' +
+      /* data-iso so the held state reaches the label too. The labels sit in
+         their own <g>, so they are not siblings of their circles and no
+         sibling selector can find them. They take pointer-events: none, so
+         carrying the attribute does not make them hover targets. */
+      return '<text class="ctName" data-iso="' + r.iso + '" data-cls="' + r.cls +
+             '" x="' + r.cx + '" y="' + r.cy +
+             '" text-anchor="middle" dominant-baseline="central"' +
              ' aria-hidden="true">' + esc(r.label) + '</text>';
     }).join('');
   }
@@ -137,7 +142,7 @@
       }).join('');
   }
 
-  function readout(r) {
+  function readout(r, held) {
     if (!r) {
       return '<p class="ctReadHint">Hover a circle, or pick a country, to see ' +
              'who works there.</p>';
@@ -152,14 +157,36 @@
     return '<p class="ctReadName">' + esc(r.label) + '</p>' +
            '<p class="ctReadStat"><b>' + millions(r.rural) + '</b> rural, ' +
            '<b>' + (r.orgs || 'none') + '</b> ' +
-           plural(r.orgs, 'organisation', 'organisations') + '</p>' + body;
+           plural(r.orgs, 'organisation', 'organisations') + '</p>' + body +
+           (held
+             ? '<p class="ctReadClear">' + window.C.button({
+                 label: 'Clear', size: 'sm', variant: 'tertiary',
+                 data: { clear: 'true' }
+               }) + '</p>'
+             : '');
   }
 
-  function focus(iso) {
-    focused = iso;
+  /* Hover and selection were one state, and that was the bug. Dimming the
+     whole field on hover meant that the moment the cursor touched any circle
+     every OTHER circle dropped to a third of its opacity, and because only
+     leaving the entire section put it back, the colour scale sat washed out
+     for as long as the reader's cursor was anywhere over the figure. The
+     ramp is the thing the figure is read by, so it has to be true whenever
+     nobody is deliberately holding a country.
+
+     So: hovering rings one circle and fills the readout, and lets go the
+     instant the cursor leaves it. Only a CLICK holds a country and dims the
+     rest, and a held country is cleared by the button, by clicking off the
+     circles, or by Escape. */
+  var hovered = null, held = null;
+
+  function current() { return held || hovered; }
+
+  function apply() {
     var host = $('#cartogram');
     if (!host) return;
-    host.setAttribute('data-focused', iso || '');
+    var iso = current();
+    host.setAttribute('data-held', held || '');
     Array.prototype.forEach.call(
       host.querySelectorAll('[data-iso]'),
       function (el) {
@@ -167,7 +194,7 @@
       }
     );
     var r = iso ? D.rows.filter(function (x) { return x.iso === iso; })[0] : null;
-    $('#ctRead').innerHTML = readout(r);
+    $('#ctRead').innerHTML = readout(r, !!held);
   }
 
   function mount(data) {
@@ -235,17 +262,51 @@
         'organisation in the sample records work there.' +
       '</p>';
 
-    /* One listener on the host rather than 49 on the circles and 49 more on the
-       rows. It also means the figure and the list need no knowledge of each
-       other: both carry data-iso and the handler does not care which was hit. */
-    function pick(e) {
+    /* One set of listeners on the host rather than two per circle and two per
+       row. Both carry data-iso, so nothing here needs to know which was hit. */
+    function isoAt(e) {
       var el = e.target.closest ? e.target.closest('[data-iso]') : null;
-      if (el) focus(el.getAttribute('data-iso'));
+      return el && el.getAttribute('data-iso');
     }
-    host.addEventListener('mouseover', pick);
-    host.addEventListener('focusin', pick);
-    host.addEventListener('click', pick);
-    host.addEventListener('mouseleave', function () { focus(null); });
+
+    host.addEventListener('mouseover', function (e) {
+      var iso = isoAt(e);
+      if (iso !== hovered) { hovered = iso; apply(); }
+    });
+    host.addEventListener('mouseout', function (e) {
+      /* mouseout fires leaving the CIRCLE, which is the point: the field comes
+         back as soon as this one circle is left, not when the section is. */
+      if (isoAt(e) && hovered) { hovered = null; apply(); }
+    });
+    host.addEventListener('mouseleave', function () {
+      if (hovered) { hovered = null; apply(); }
+    });
+
+    /* Keyboard gets the same transient treatment as the mouse. */
+    host.addEventListener('focusin', function (e) {
+      var iso = isoAt(e);
+      if (iso !== hovered) { hovered = iso; apply(); }
+    });
+    host.addEventListener('focusout', function () {
+      if (hovered) { hovered = null; apply(); }
+    });
+
+    host.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('[data-clear]')) {
+        held = null; apply(); return;
+      }
+      var iso = isoAt(e);
+      /* clicking the held country again lets it go, and clicking anywhere that
+         is not a circle or a row clears too */
+      held = (iso && iso !== held) ? iso : null;
+      apply();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && held) { held = null; apply(); }
+    });
+
+    apply();
   }
 
   window.CARTO = { mount: mount };
