@@ -101,11 +101,25 @@
      Now the scroll is the timer: it reads 0 of 31 as the figure arrives and
      1 of 31 by the time it is centred, and it goes back to 0 if you do. */
 
+  /* These do NOT ride --p. --p is shared with the ring, the map and the big
+     number, and it is built to finish as a thing CENTRES, which for a row of
+     four figures is far too late: the row reached the middle of the screen
+     still reading 297 of 299, so you watched it tick while you were reading
+     it. A figure is not a progress bar. It should be counted out on the way
+     in and then be a fact.
+
+     So the counters get their own ramp, saturating at t 0.55, which is low on
+     the screen, barely past the point the row clears the bottom edge. The
+     number is final for the whole of its time in the middle. Fading is not
+     this ramp's job and never was: --a carries the row in and out, and it has
+     its own, later schedule. */
+  function countRamp(t) { return smooth(clamp((1 - t) / 0.45, 0, 1)); }
+
   all('[data-to]').forEach(function (el) {
     var to = Number(el.getAttribute('data-to')) || 0;
     var shown = -1;
     track(el, function (m) {
-      var n = Math.round(to * m.p);
+      var n = Math.round(to * countRamp(m.t));
       if (n !== shown) { shown = n; el.textContent = String(n); }
     });
   });
@@ -258,17 +272,15 @@
         f: clamp((m2 - 0.14 + lag * 0.14) / 0.68, 0, 1),
         s: t < 0 ? -a : a,
         /* p is the other way of asking: zero as the element appears at the
-           bottom, one by the time it has settled in the middle. That is what
-           it always claimed and not what it did: measured off r.top against a
-           fixed 0.56vh, it landed when the TOP of the element reached 0.36vh,
-           which for a stat row is a tenth of a screen past centre. The row
-           was still counting while you looked straight at it, and because
-           smoothstep crawls through its last tenth, 299 sat at 298 for most
-           of that. Two changes. It is --t mirrored, so it scales to the
-           element's own height: a tall figure scrubs across its whole travel,
-           a short row over half a screen, and both land in the same place.
-           And it saturates at 0.86, so the number is at rest BEFORE it
-           reaches the middle rather than after. */
+           bottom, one by the time it has settled in the middle. It is --t
+           mirrored, so it scales to the element's own height rather than
+           being measured off r.top against a fixed fraction of the viewport,
+           which landed late for a short element and early for a tall one.
+           It saturates at 0.86, just before centre, because smoothstep has
+           no slope left at the end and the last step of anything riding it
+           would otherwise arrive after you were already looking at it.
+           The ring, the map and the big number read this. The stat counters
+           do not: they have their own, much earlier ramp above. */
         p: smooth(clamp((1 - t) / 0.86, 0, 1))
       });
     }
