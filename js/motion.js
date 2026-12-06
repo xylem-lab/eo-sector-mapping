@@ -258,8 +258,18 @@
         f: clamp((m2 - 0.14 + lag * 0.14) / 0.68, 0, 1),
         s: t < 0 ? -a : a,
         /* p is the other way of asking: zero as the element appears at the
-           bottom, one by the time it has settled in the middle */
-        p: smooth(clamp((vh * 0.92 - r.top) / (vh * 0.56), 0, 1))
+           bottom, one by the time it has settled in the middle. That is what
+           it always claimed and not what it did: measured off r.top against a
+           fixed 0.56vh, it landed when the TOP of the element reached 0.36vh,
+           which for a stat row is a tenth of a screen past centre. The row
+           was still counting while you looked straight at it, and because
+           smoothstep crawls through its last tenth, 299 sat at 298 for most
+           of that. Two changes. It is --t mirrored, so it scales to the
+           element's own height: a tall figure scrubs across its whole travel,
+           a short row over half a screen, and both land in the same place.
+           And it saturates at 0.86, so the number is at rest BEFORE it
+           reaches the middle rather than after. */
+        p: smooth(clamp((1 - t) / 0.86, 0, 1))
       });
     }
 
