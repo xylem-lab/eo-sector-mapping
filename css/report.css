@@ -17,20 +17,24 @@
 .chapterInner {
   max-width: 1180px;
   margin: 0 auto;
-  padding: clamp(72px, 11vh, 150px) var(--space-6);
+  padding: clamp(56px, 7vh, 104px) var(--space-6);
 }
 
-/* A beat is one thing to look at. It holds most of a screen and centres its
-   content in that space, so the next beat shows as a sliver at the bottom and
-   you know to keep going. Four small figures crammed into one viewport is what
-   this replaces: the eye could not tell which of them it was meant to read. */
+/* A beat is one thing to look at: it holds most of a screen, centres its
+   content there, and lets the next beat show at the bottom edge.
+
+   It is a WRAPPER and never a class on the content itself. Put .beat on an
+   element that already sets its own display (.statRow is a grid) and the grid
+   wins, justify-content stops meaning vertical, and the content pins to the
+   top of a tall box with a hole under it. That is the gap. */
 .beat {
-  min-height: 82vh;
+  min-height: 70vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-block: clamp(40px, 7vh, 88px);
+  padding-block: clamp(24px, 4vh, 56px);
 }
+.beat > * { width: 100%; }
 
 /* each section announces itself once, quietly */
 .kicker {
