@@ -375,12 +375,17 @@
       fetch('img/logos/logos.json').then(function (r) { return r.json(); })
         .catch(function () { return {}; }),
       fetch('data/cartogram.json').then(function (r) { return r.json(); })
+        .catch(function () { return null; }),
+      /* The submissions are optional in the same way: chapter 6 says so and
+         nothing above it depends on this file. */
+      fetch('data/submissions.json?v=30').then(function (r) { return r.json(); })
         .catch(function () { return null; })
     ]).then(function (res) {
       D = res[0];
       window.LOGOS = res[1];
       render();
       if (window.CARTO) window.CARTO.mount(res[2]);
+      if (window.REPORT) window.REPORT.subs(res[3]);
     });
   }
 

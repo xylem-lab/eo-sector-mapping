@@ -108,6 +108,56 @@
     }).join('');
   }
 
+  /* ---- the submissions, chapter 6 -----------------------------------------
+
+     A separate renderer from body() above, deliberately, even though both
+     draw an .orgTable. They are two different kinds of data and the page's
+     whole argument depends on not confusing them, so there is no shared
+     function that could be made to serve both and then quietly drift.
+
+     Two differences carry that in the markup. There are no filter tabs: a
+     self-selected list filtered down to "commercial" invites exactly the
+     comparison the chapter says cannot be made. And the African head offices
+     are a GROUP with a heading rather than a highlighted row, because 41 of
+     80 rows struck through would read as a styling accident, not a finding;
+     the single highlight in chapter 5 works precisely because there is one.  */
+
+  function subs(S) {
+    var host = $('#subBody');
+    if (!host) return;
+    if (!S || !S.rows) {
+      host.innerHTML = '<tr><td colspan="3">The submissions file did not load, ' +
+                       'so this list is not showing.</td></tr>';
+      return;
+    }
+    var af = S.rows.filter(function (o) { return o.africa; });
+    var out = S.rows.filter(function (o) { return !o.africa; });
+    host.innerHTML =
+      group('Head office in Africa', af) + rows(af) +
+      group('Head office elsewhere', out) + rows(out);
+  }
+
+  function group(label, list) {
+    return '<tr class="subGroup"><th colspan="3" scope="colgroup">' +
+           C.esc(label) + '<span class="subCount">' + list.length + '</span></th></tr>';
+  }
+
+  function rows(list) {
+    return list.map(function (o) {
+      return '<tr>' +
+             '<td class="nm"><span class="who"><span>' + C.esc(o.name) + '</span>' +
+               (o.subs > 1 ? '<span class="subTwice">entered ' +
+                 (o.subs === 2 ? 'twice' : o.subs + ' times') + '</span>' : '') +
+               (o.known ? '<span class="subKnown">on the 2021 map</span>' : '') +
+             '</span></td>' +
+             '<td><span class="place">' +
+               (window.FLAG ? window.FLAG(o.hq) : '') +
+               '<span>' + C.esc(o.hq) + '</span></span></td>' +
+             '<td><span class="subCat">' + C.esc(o.cat) + '</span></td>' +
+             '</tr>';
+    }).join('');
+  }
+
   /* ---- the cover's one control ------------------------------------------ */
 
   function scrollBtn() {
@@ -132,6 +182,7 @@
 
   window.REPORT = {
     init: function () { scrollBtn(); rail(); },
-    mount: function (d) { D = d; tabs(); body(); }
+    mount: function (d) { D = d; tabs(); body(); },
+    subs: subs
   };
 })();

@@ -189,11 +189,37 @@
            '<circle cx="48" cy="55" r="1.8"></circle></svg>';
   }
 
+  /* The form's plate: 80 rows, the 41 African head offices inked.
+
+     markRows above can only mark ONE row, because the dataset it draws has
+     one African organisation in it. Here the point is a share, so the ink is
+     scattered through the list with a fixed seed rather than taken off the
+     top: the African entries are spread through the submissions, and a solid
+     block of 41 at the head would read as a sorted file instead of a count. */
+  function markForm(total, inked) {
+    var pick = {}, got = 0, seed = 20250331, guard = 0;
+    while (got < inked && guard++ < 10000) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      var i = seed % total;
+      if (!pick[i]) { pick[i] = 1; got++; }
+    }
+    var r = '';
+    for (var k = 0; k < total; k++) {
+      var on = !!pick[k];
+      r += '<rect x="2" y="' + (2 + k * 0.8).toFixed(1) + '" width="' +
+           (on ? 64 : 42 + ((k * 7) % 3) * 7) + '" height="' + (on ? '0.6' : '0.5') +
+           '" rx="0.3"' + (on ? ' class="mkInk"' : '') + '></rect>';
+    }
+    return '<svg class="srcMark" viewBox="0 0 72 68" role="img" aria-label="' + total +
+           ' rows, ' + inked + ' of them marked">' + r + '</svg>';
+  }
+
   var MARKS = {
     paper:    markPaper,
     dataset:  function () { return markRows(31, 18); },
     marketmap: function () { return markField(23, 13, 31); },
-    database: markOrbits
+    database: markOrbits,
+    form:     function () { return markForm(80, 41); }
   };
 
   window.FIGURES = {

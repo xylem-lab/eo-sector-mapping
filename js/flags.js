@@ -26,7 +26,13 @@
     'Niger': 'ne', 'Nigeria': 'ng', 'Rwanda': 'rw', 'Senegal': 'sn',
     'Somalia': 'so', 'South Africa': 'za', 'South Sudan': 'ss', 'Sudan': 'sd',
     'Tanzania': 'tz', 'Tunisia': 'tn', 'Uganda': 'ug', 'Zambia': 'zm',
-    'Zimbabwe': 'zw'
+    'Zimbabwe': 'zw',
+
+    /* Added 2026-12-06 for the self-reported submissions in chapter 6, which
+       name eleven countries the 31 never did. Same source, same licence. */
+    'Benin': 'bj', 'Botswana': 'bw', 'Czech Republic': 'cz', 'Djibouti': 'dj',
+    'Gambia': 'gm', 'Germany': 'de', 'Guinea': 'gn', 'Japan': 'jp',
+    'Mexico': 'mx', 'Sri Lanka': 'lk', 'United Arab Emirates': 'ae'
   };
 
   /* The flag is decorative: the country is written next to it every time it

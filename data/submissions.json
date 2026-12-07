@@ -1,0 +1,811 @@
+{
+ "note": "Self-reported submissions to the Mapping the Earth Observations for Agriculture Sector in Africa form, open since March 2025. Organisations enter themselves. This is NOT the random sample of 31 the paper analysed, and the two must not be compared as like for like.",
+ "opened": "2025-03-31",
+ "submissions": 85,
+ "orgs": 80,
+ "africa": 41,
+ "inPopulation": 2,
+ "africaNew": 40,
+ "rows": [
+  {
+   "name": "University of Parakou",
+   "hq": "Benin",
+   "cat": "Research",
+   "sector": "Government",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "African Rangelands",
+   "hq": "Botswana",
+   "cat": "Startup (for Profit)",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "IGAD-ICPAC",
+   "hq": "Djibouti",
+   "cat": "Research",
+   "sector": "InterRegional Governments",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Addis Ababa University",
+   "hq": "Ethiopia",
+   "cat": "Research",
+   "sector": "Government",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Remote Sensing and Geoinformatics, Addis Ababa University",
+   "hq": "Ethiopia",
+   "cat": "Research",
+   "sector": "Autonomus University",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Center for Innovations in Climate Adaptation and Resilience Building (CICARB)",
+   "hq": "Gambia",
+   "cat": "Research",
+   "sector": "NGO",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "U.S. Peace Corps Response - The Gambia National Disaster Management Agency",
+   "hq": "Gambia",
+   "cat": "Industry",
+   "sector": "Government",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "GIGANTESQ CONNEXION",
+   "hq": "Guinea",
+   "cat": "Incubateur et accélérateur de projets",
+   "sector": "NGO",
+   "ag": "No",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "AntuGrow",
+   "hq": "Kenya",
+   "cat": "Startup (for Profit)",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Geo-Infinity",
+   "hq": "Kenya",
+   "cat": "Startup (for Profit)",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 2
+  },
+  {
+   "name": "KayoPulse",
+   "hq": "Kenya",
+   "cat": "Startup (for Profit)",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Landscape Alliance",
+   "hq": "Kenya",
+   "cat": "Research",
+   "sector": "INGO",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "LocateIT Ltd",
+   "hq": "Kenya",
+   "cat": "Industry",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 2
+  },
+  {
+   "name": "RESEARCH",
+   "hq": "Kenya",
+   "cat": "Research",
+   "sector": "NGO",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "ROXR Earth Limited",
+   "hq": "Kenya",
+   "cat": "Startup (for Profit)",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Zingira Pesa",
+   "hq": "Kenya",
+   "cat": "Startup (for Profit)",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Smart Saha",
+   "hq": "Madagascar",
+   "cat": "Startup (for Profit)",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Presidential Delivery Unit",
+   "hq": "Malawi",
+   "cat": "Delivery",
+   "sector": "Government",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Center for Remote Sensing Applications, University Mohammed VI Polytechnic",
+   "hq": "Morocco",
+   "cat": "Research",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "INRA Morocco",
+   "hq": "Morocco",
+   "cat": "Research",
+   "sector": "Government",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Alliance for Progressive and Sustainable Environment (NGO)",
+   "hq": "Nigeria",
+   "cat": "Research",
+   "sector": "NGO",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "ClimatrixAI",
+   "hq": "Nigeria",
+   "cat": "Startup (for Profit)",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "CropSense AI",
+   "hq": "Nigeria",
+   "cat": "Startup (for Profit)",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "OBA Global Citizens Limited",
+   "hq": "Nigeria",
+   "cat": "Startup (for Profit)",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Sharp-Sharp Global Concept",
+   "hq": "Nigeria",
+   "cat": "Research",
+   "sector": "Commercial",
+   "ag": "No",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "CHARIS UAS",
+   "hq": "Rwanda",
+   "cat": "Industry",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Ganza Green Solutions",
+   "hq": "Rwanda",
+   "cat": "Startup (for Profit)",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "One Acre Fund",
+   "hq": "Rwanda",
+   "cat": "Industry",
+   "sector": "INGO",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Laboratoire de Physique de l'Atmosphère et de l'Océan (LPAO-SF)/University of Dakar",
+   "hq": "Senegal",
+   "cat": "Research",
+   "sector": "NGO",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "TOLBI",
+   "hq": "Senegal",
+   "cat": "Startup (for Profit)",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Ministry of Agriculture and Irrigation of federal republic of somalia",
+   "hq": "Somalia",
+   "cat": "Research",
+   "sector": "Government",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Digital Earth Africa",
+   "hq": "South Africa",
+   "cat": "Research",
+   "sector": "Government",
+   "ag": "Yes",
+   "africa": true,
+   "known": true,
+   "subs": 1
+  },
+  {
+   "name": "University of Cape Town",
+   "hq": "South Africa",
+   "cat": "Research",
+   "sector": "Government",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 2
+  },
+  {
+   "name": "University of Johannesburg",
+   "hq": "South Africa",
+   "cat": "Research",
+   "sector": "Government",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "AgriSpatial Company Ltd",
+   "hq": "Tanzania",
+   "cat": "Startup (for Profit)",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Flamingoo Foods",
+   "hq": "Tanzania",
+   "cat": "Startup (for Profit)",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "TERRASIGHT GEOSPATIAL LIMITED",
+   "hq": "Tanzania",
+   "cat": "Industry",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Terra Nature Alliance",
+   "hq": "Uganda",
+   "cat": "Research",
+   "sector": "NGO",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Greenfield Pvt Ltd",
+   "hq": "Zimbabwe",
+   "cat": "Industry",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Lupane State University",
+   "hq": "Zimbabwe",
+   "cat": "Research",
+   "sector": "Government",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Summerplace Natural Resources PL",
+   "hq": "Zimbabwe",
+   "cat": "Startup (for Profit)",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": true,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "UNODC",
+   "hq": "Austria",
+   "cat": "Research",
+   "sector": "INGO",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "University of Calgary",
+   "hq": "Canada",
+   "cat": "Research",
+   "sector": "Government",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Space4Innovation Lab s.r.o",
+   "hq": "Czech Republic",
+   "cat": "Startup (for Profit)",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Plantix",
+   "hq": "Germany",
+   "cat": "Startup (for Profit)",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "WWF",
+   "hq": "Germany",
+   "cat": "NGO",
+   "sector": "NGO",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "WWF DE (Africa team)",
+   "hq": "Germany",
+   "cat": "Large NGO",
+   "sector": "NGO",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Zalf researcher center",
+   "hq": "Germany",
+   "cat": "Research",
+   "sector": "Government",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "FAO",
+   "hq": "Italy",
+   "cat": "Research",
+   "sector": "INGO",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Varda Foundation",
+   "hq": "Italy",
+   "cat": "not for profit tech provider",
+   "sector": "INGO",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Tenchijin inc",
+   "hq": "Japan",
+   "cat": "Startup (for Profit)",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "CIMMYT",
+   "hq": "Mexico",
+   "cat": "Research",
+   "sector": "INGO",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 2
+  },
+  {
+   "name": "Acacia Water",
+   "hq": "Netherlands",
+   "cat": "consultant agency",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "HCP international",
+   "hq": "Netherlands",
+   "cat": "Industry",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "IHE Delft Institute for Water Education",
+   "hq": "Netherlands",
+   "cat": "Research",
+   "sector": "Government",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "OpenTrace Africa",
+   "hq": "Netherlands",
+   "cat": "Startup (for Profit)",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Resilience BV",
+   "hq": "Netherlands",
+   "cat": "startup and consultancy",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 2
+  },
+  {
+   "name": "Lobelia Earth",
+   "hq": "Spain",
+   "cat": "Industry",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "International Water Management Insitute",
+   "hq": "Sri Lanka",
+   "cat": "Research",
+   "sector": "INGO",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "IWMI",
+   "hq": "Sri Lanka",
+   "cat": "Research",
+   "sector": "INGO",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "University of Neuchatel",
+   "hq": "Switzerland",
+   "cat": "Research",
+   "sector": "Government",
+   "ag": "No",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "World Overview of Conservation Approaches and Technologies/CDE/University of Bern",
+   "hq": "Switzerland",
+   "cat": "Research",
+   "sector": "network",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "ElementsAI Technologies LLC Abu Dhabi",
+   "hq": "United Arab Emirates",
+   "cat": "Technology Consulting",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "4R Digital",
+   "hq": "United Kingdom",
+   "cat": "Startup (for Profit)",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Fauna & Flora",
+   "hq": "United Kingdom",
+   "cat": "Biodiversity conservation INGO",
+   "sector": "INGO",
+   "ag": "No",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Groundwater Relief",
+   "hq": "United Kingdom",
+   "cat": "Charity",
+   "sector": "NGO",
+   "ag": "No",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Harper Adams University",
+   "hq": "United Kingdom",
+   "cat": "Research",
+   "sector": "Government",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Space intelligence",
+   "hq": "United Kingdom",
+   "cat": "Startup (for Profit)",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": false,
+   "known": true,
+   "subs": 1
+  },
+  {
+   "name": "University of Exeter",
+   "hq": "United Kingdom",
+   "cat": "Research",
+   "sector": "University",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "6th Grain Corporation",
+   "hq": "United States",
+   "cat": "decision support for governments and industry",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "ba & associates",
+   "hq": "United States",
+   "cat": "Industry",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "EarthRise LLC",
+   "hq": "United States",
+   "cat": "Startup (for Profit)",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Google Research - Open Buildings",
+   "hq": "United States",
+   "cat": "Research",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Kent State University",
+   "hq": "United States",
+   "cat": "Research",
+   "sector": "R1 University",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "OpenFarm Analytics",
+   "hq": "United States",
+   "cat": "Non-profit",
+   "sector": "NGO",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Rutgers University",
+   "hq": "United States",
+   "cat": "Research",
+   "sector": "NGO",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Smitchell Consulting, LLC",
+   "hq": "United States",
+   "cat": "Research",
+   "sector": "NGO",
+   "ag": "No",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "The Carter Center",
+   "hq": "United States",
+   "cat": "Medical treatment and prevention",
+   "sector": "NGO",
+   "ag": "No",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "University of Wyoming",
+   "hq": "United States",
+   "cat": "Research",
+   "sector": "University",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  },
+  {
+   "name": "Wilpa Capacity Development LLC",
+   "hq": "United States",
+   "cat": "Startup (for Profit)",
+   "sector": "Commercial",
+   "ag": "Yes",
+   "africa": false,
+   "known": false,
+   "subs": 1
+  }
+ ]
+}

@@ -8,12 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
-<link rel="stylesheet" href="css/tokens.css?v=29">
-<link rel="stylesheet" href="css/components.css?v=29">
-<link rel="stylesheet" href="css/app.css?v=29">
-<link rel="stylesheet" href="css/report.css?v=29">
-<link rel="stylesheet" href="css/stage.css?v=29">
-<link rel="stylesheet" href="css/responsive.css?v=29">
+<link rel="stylesheet" href="css/tokens.css?v=30">
+<link rel="stylesheet" href="css/components.css?v=30">
+<link rel="stylesheet" href="css/app.css?v=30">
+<link rel="stylesheet" href="css/report.css?v=30">
+<link rel="stylesheet" href="css/stage.css?v=30">
+<link rel="stylesheet" href="css/responsive.css?v=30">
 </head>
 <body>
 
@@ -24,6 +24,7 @@
   <a href="#ch3" data-ch="ch3" aria-label="3. The map">3</a>
   <a href="#ch4" data-ch="ch4" aria-label="4. Why it matters">4</a>
   <a href="#ch5" data-ch="ch5" aria-label="5. The list">5</a>
+  <a href="#ch6" data-ch="ch6" aria-label="6. The form, still open">6</a>
 </nav>
 
 <header class="masthead">
@@ -200,10 +201,74 @@
           NGOs and the regional hubs, because their money gets counted twice. Nobody was
           hand-picked.</li>
         <li>The other 268 have a name and a home country and nothing else. No project locations,
-          no coordinates. They cannot be drawn.</li>
+          no coordinates. They cannot be drawn. The list in chapter 6 is a different thing
+          altogether: organisations that came forward after the paper was published.</li>
         <li>NASA Harvest works in Somalia, but the file has no coordinate for it. Somalia is the
           30th African country on the list and the only one missing from the map, so you see 87
           of the 88 links.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- 6. THE FORM, STILL OPEN --------------------------------------------- -->
+<section class="chapter" id="ch6">
+  <div class="chapterInner">
+    <p class="kicker reveal"><span class="num">06</span> The form, still open</p>
+
+    <h2 class="bigCaption reveal" style="margin-left:0;margin-top:0;max-width:40ch">The 31 are
+      closed. The form behind them is not.</h2>
+
+    <p class="subLede reveal">Since 31 March 2025 the lab has kept a form open for anyone doing
+      this work to add their own organisation. 85 people have filled it in, from 80
+      organisations. This is that list, and it is still growing.</p>
+
+    <div class="caveat reveal" role="note">
+      <h3>Read this list differently</h3>
+      <p>These organisations put themselves here. Nobody drew them at random and nobody checked
+        them, so no figure below belongs next to the 1 in 31 above: that one is a random sample
+        of a closed population, and this is whoever found the form. What it can show is who the
+        2021 map left out.</p>
+    </div>
+
+    <div class="statRow reveal">
+      <div><span class="statVal" data-to="80">80</span><span class="statKey">organisations, from 85 submissions</span></div>
+      <div><span class="statVal" data-to="41">41</span><span class="statKey">with their head office in Africa, just over half</span></div>
+      <div><span class="statVal" data-to="40">40</span><span class="statKey">of those 41 were not on the 2021 map at all</span></div>
+      <div><span class="statVal" data-to="32">32</span><span class="statKey">countries in all, 18 of them African</span></div>
+    </div>
+
+    <div class="tableScroll" tabindex="0" role="region"
+         aria-label="The 80 organisations that entered themselves, scrolls sideways on a narrow screen">
+      <table class="orgTable subTable">
+        <thead>
+          <tr>
+            <th scope="col">Organisation</th>
+            <th scope="col">Head office</th>
+            <th scope="col">What they do</th>
+          </tr>
+        </thead>
+        <tbody id="subBody"></tbody>
+      </table>
+    </div>
+
+    <div class="method">
+      <h3>How this list was made</h3>
+      <ul>
+        <li>The form has been open since 31 March 2025 and is still taking entries. The 85
+          submissions came from 80 organisations: five groups were entered twice, once each by
+          two different people or once with the web address typed into the name.</li>
+        <li>We matched all 85 against the 299, by name and by the domain people gave. Two were
+          already on it, Digital Earth Africa and Space Intelligence. Five more are another arm
+          of a group that was, CIMMYT and IWMI among them.</li>
+        <li>That leaves 40 organisations with African head offices that the 2021 map did not
+          have. It is a count of what was missing, not a rate: the form cannot tell us how many
+          more there are.</li>
+        <li>People gave their name, email and a contact on the form. None of that is on this
+          page. Only the organisation, where its head office is and what it says it does.</li>
+        <li>What they do is printed as it was typed, in whatever words and language each person
+          used.</li>
       </ul>
     </div>
 
@@ -238,6 +303,15 @@
           </div>
         </div>
         <div class="paper">
+          <div class="paperPlate"><span class="srcMarkBox" data-mark="form"></span><i>85 submissions, 80 groups</i></div>
+          <div>
+            <p class="paperTitle">Mapping the Earth observations for agriculture sector in Africa</p>
+            <p class="paperWho">Open form, Xylem Lab, since 31 March 2025</p>
+            <p class="paperWhere">Chapter 6 is this form. Organisations enter themselves, so it
+              is a record of who came forward and not a sample of anything.</p>
+          </div>
+        </div>
+        <div class="paper">
           <div class="paperPlate"><span class="srcMarkBox" data-mark="database"></span><i>who flies what</i></div>
           <div>
             <p class="paperTitle">Union of Concerned Scientists satellite database</p>
@@ -267,18 +341,18 @@
   <p class="stageHint" id="stageHint"></p>
 </section>
 
-<script src="js/vendor/lenis.min.js?v=29"></script>
-<script src="js/components.js?v=29"></script>
-<script src="js/icons.js?v=29"></script>
-<script src="js/flags.js?v=29"></script>
-<script src="js/figures.js?v=29"></script>
-<script src="js/carto.js?v=29"></script>
-<script src="js/world.js?v=29"></script>
-<script src="js/stage.js?v=29"></script>
-<script src="js/report.js?v=29"></script>
-<script src="js/app.js?v=29"></script>
-<script src="js/motion.js?v=29"></script>
-<script src="js/scroll.js?v=29"></script>
+<script src="js/vendor/lenis.min.js?v=30"></script>
+<script src="js/components.js?v=30"></script>
+<script src="js/icons.js?v=30"></script>
+<script src="js/flags.js?v=30"></script>
+<script src="js/figures.js?v=30"></script>
+<script src="js/carto.js?v=30"></script>
+<script src="js/world.js?v=30"></script>
+<script src="js/stage.js?v=30"></script>
+<script src="js/report.js?v=30"></script>
+<script src="js/app.js?v=30"></script>
+<script src="js/motion.js?v=30"></script>
+<script src="js/scroll.js?v=30"></script>
 
 </body>
 </html>

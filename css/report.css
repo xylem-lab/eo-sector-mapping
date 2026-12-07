@@ -1266,3 +1266,86 @@ mark.hl {
   line-height: var(--lh-read);
   color: var(--ink-2);
 }
+
+
+/* ---------- 6. the submissions ----------
+
+   Chapter 6 reuses .orgTable and .statRow and adds nothing to them. What it
+   does need is its own way of saying "this list is not the other list", and
+   that is the caveat block plus the group heads inside the table. Both are
+   type and rule, not colour: a tinted panel here would read as a warning
+   about the data's quality, and the data is fine. It is the COMPARISON that
+   is wrong, which is a thing to say in words.                                */
+
+.subLede {
+  margin: var(--space-5) 0 0;
+  max-width: 68ch;
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: var(--leading-read);
+  color: var(--ink-2);
+}
+
+/* A left rule, the way a printed sidebar is set off. No fill, no status hue:
+   see the note above. */
+.caveat {
+  margin-top: var(--space-6);
+  padding: var(--space-4) 0 var(--space-4) var(--space-5);
+  border-left: 2px solid var(--line-strong);
+  max-width: 68ch;
+}
+.caveat h3 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-md);
+  line-height: var(--leading-sm);
+  font-weight: 600;
+  color: var(--ink);
+}
+.caveat p {
+  margin: 0;
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: var(--leading-read);
+  color: var(--ink-2);
+}
+
+#ch6 .statRow { margin-top: var(--space-10); }
+#ch6 .tableScroll { margin-top: var(--space-10); }
+
+/* The group head sits INSIDE the table, so it has to be wider than a row and
+   quieter than the column heads above it, or the table reads as two tables.
+   A top rule and the count carry it. */
+.subTable .subGroup th {
+  padding: var(--space-5) var(--space-3) var(--space-2);
+  border-bottom: 1px solid var(--line-strong);
+  white-space: normal;
+  color: var(--ink);
+  font-size: var(--text-md);
+  line-height: var(--leading-sm);
+}
+.subTable .subGroup:first-child th { padding-top: var(--space-2); }
+.subTable .subCount {
+  margin-left: var(--space-2);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.subTable .nm { max-width: 40ch; }
+.subTable .who { align-items: baseline; flex-wrap: wrap; row-gap: 2px; }
+.subTable .who > span:first-child { font-weight: 500; }
+.subCat { color: var(--ink-2); }
+
+/* Two small labels on a row, both passive, both 12px and borderless. x2 says
+   two people entered the same organisation; "on the 2021 map" says this one
+   was already in the 299, which is the whole reason the other 40 matter. */
+.subTwice,
+.subKnown {
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-weight: 400;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.subKnown {
+  padding: 0 6px;
+  border-radius: var(--radius-control);
+  background: var(--surface-2);
+}
