@@ -344,7 +344,7 @@
   function renderChrome() {
     $('#chrome').innerHTML =
       C.button({ label: 'Present', size: 'md', variant: 'primary', className: 'js-present' }) +
-      C.button({ label: 'Clear selection', size: 'md', className: 'js-clear', disabled: true }) +
+      C.button({ icon: 'close', label: 'Clear selection', size: 'md', className: 'js-clear', disabled: true }) +
       C.button({ icon: 'moon', size: 'md', ariaLabel: 'Switch theme', className: 'js-theme' });
     $('.js-present').addEventListener('click', function () {
       if (window.STAGE) window.STAGE.enter();

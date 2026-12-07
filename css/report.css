@@ -1088,10 +1088,18 @@ mark.hl {
    even when a true map sits beside them, so this is linked rather than
    merely present: focusing a circle lights the same country here. */
 
+/* Top LEFT, not bottom right. Bottom right is where this cartogram puts
+   northeast Africa, so the inset was sitting on four countries at once:
+   Egypt (65 x 196 units of it), Ethiopia (214 x 42), Eritrea and a sliver of
+   Sudan. Ethiopia is the single largest circle in the figure, 102.8M rural,
+   and the lede directly above tells the reader the biggest circles are the
+   palest: covering a corner of the one it means is the worst square on the
+   board to take. Measured against every circle's bounding box, top left is
+   the only corner with zero overlap at this box size, at any width. */
 .ctLoc {
   position: absolute;
-  right: 0;
-  bottom: 0;
+  left: 0;
+  top: 0;
   width: 27%;
   max-width: 190px;
   margin: 0;

@@ -1,0 +1,208 @@
+/* EO Sector Mapping — small screens.
+
+   Loaded LAST, so every rule here wins on specificity alone and nothing in
+   this file needs !important. It is the single place that answers "what
+   changes on a phone", rather than a media query tucked under each component
+   in four different files.
+
+   Three widths, and each one is a real decision:
+
+     1180   the chapter rail and the floating map panel stop fitting beside
+            the content. Both already move at this width in report.css; what
+            was missing is a height for the list once the panel is no longer
+            floating, which is why the organisation list ran to 1400px and
+            had no scroll of its own.
+     760    tablet and down. The masthead sheds what it cannot carry, and the
+            two wide things on the page (the world map and the 31-row table)
+            start scrolling sideways instead of being squeezed to nothing.
+     560    phones. The mirrored bar chart stops being mirrored, because two
+            bars facing each other across a 96px column is a layout that needs
+            width to mean anything.                                           */
+
+
+/* ---------- 0. the page itself ---------- */
+
+/* A single stray overflow anywhere turns the whole document into a sideways
+   scroller, and on a phone that reads as the page being broken rather than as
+   one element being too wide. `clip` rather than `hidden`: `hidden` on a
+   scroll container makes `position: sticky` stop working, which would drop the
+   masthead. This is a net, not a fix. Anything that actually overflows is
+   given a real scroll container below. */
+html { overflow-x: clip; }
+
+/* Mobile browsers count the URL bar inside 100vh, so a 100vh cover is taller
+   than the screen until the bar retracts and the layout jumps while you read.
+   svh is the small viewport height, which is the stable one. The vh line stays
+   first as the fallback. */
+.cover { min-height: calc(100vh - 56px); min-height: calc(100svh - 56px); }
+.beat { min-height: 70vh; min-height: 70svh; }
+
+
+/* ---------- 1. the map's own scroller ---------- */
+
+/* On a wide screen this element does nothing at all: the map fits, and the
+   wrapper is a plain block. It only becomes a scroller at 760. */
+.mapScroll { min-width: 0; }
+
+
+/* ---------- 2. the table's scroll region ---------- */
+
+/* The table is four columns of real content and it cannot usefully narrow
+   past about 560px: the organisation names wrap to four lines each and the
+   count column collapses. So it keeps its width and the region scrolls.
+
+   tabindex="0" in the markup is not decoration. A scroll container that only
+   responds to touch and trackpad is unreachable by keyboard, so the region is
+   focusable and shows a ring when it is focused. */
+.tableScroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.tableScroll:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+
+/* ---------- 3. 1180 and down: the panel stops floating ---------- */
+
+@media (max-width: 1180px) {
+  /* report.css already drops the panel out of its absolute corner here and
+     clears its max-height. That left .mapList with no height to be a fraction
+     of, so `flex: 1 1 auto` resolved to the full 31 rows, the panel grew to
+     about 1400px, and the list's own overflow-y never had anything to do.
+     Giving it a height is what turns it back into a scroll area. */
+  .mapList { max-height: 320px; }
+  .mapPanel { margin: var(--space-4) var(--space-4) var(--space-6); }
+}
+
+
+/* ---------- 4. 760 and down ---------- */
+
+@media (max-width: 760px) {
+
+  /* ---- the masthead ----
+
+     At 375px the bar was carrying a two-line lockup, a dot, the page title,
+     and three buttons, one of them labelled "Clear selection". That is about
+     520px of content in 343px of bar, which is what pushed the whole document
+     sideways.
+
+     What goes, and why each one:
+       the wordmark   repeats the cover title, which is one screen below it
+       Present        drives a full-screen presentation built for a projector
+                      in a webinar. There is nothing it can usefully do on a
+                      phone, and it is the widest control in the bar.
+       Clear's label  the button stays, because you can still select an
+                      organisation by pressing a dot and you need a way back.
+                      It keeps its 32px height and becomes the close glyph. */
+  .masthead { padding: 0 var(--space-4); gap: var(--space-2); }
+  .wordmark, .mastDot { display: none; }
+  .masthead .js-present { display: none; }
+  .masthead .js-clear > span:not(.dsBtnCount) {
+    /* clip-based hiding, not display:none, so the button keeps its accessible
+       name for a screen reader while the glyph is all that is drawn */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .masthead .js-clear { padding-inline: var(--space-2); }
+
+  /* ---- the map pans instead of shrinking ----
+
+     The SVG is a world map with a fixed aspect ratio. At 343px wide it draws
+     about 90px tall: the arcs collapse into one band, the head office dots
+     land on top of each other, and nothing on it can be pressed. It keeps a
+     width it can be read at and the reader moves it. */
+  .mapScroll {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mapScroll .map { min-width: 680px; }
+
+  /* ---- the table ---- */
+  .tableScroll .orgTable { min-width: 560px; }
+
+  /* ---- the cover ----
+     space-16 of padding above the collage is a third of a phone screen spent
+     before anything is said. */
+  .cover { padding-top: var(--space-10); padding-bottom: var(--space-6); }
+  .coverThesis { margin-top: var(--space-5); }
+  .coverFoot { margin-top: var(--space-6); gap: var(--space-4); }
+
+  /* ---- everything else that was sized for a desk ---- */
+  .chapterInner { padding-top: clamp(40px, 6vh, 72px); padding-bottom: clamp(40px, 6vh, 72px); }
+  .attrib { gap: var(--space-3) var(--space-5); }
+  .method { margin-top: var(--space-10); }
+  .tabs { gap: var(--space-2); }
+}
+
+
+/* ---------- 5. 560 and down: phones ---------- */
+
+@media (max-width: 560px) {
+
+  /* ---- the facing bars stop facing ----
+
+     The figure is two quantities per row read against a centred name, and it
+     works because the eye has a wide middle column to hang the name in. At
+     560 that column is under 90px, so "Digital Agriculture Services" wraps to
+     four lines and every row becomes a different height.
+
+     Stacked, the row reads name, then the two numbers side by side, and the
+     head above it still says which number is which. */
+  .facingHead {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+  }
+  .facingHead span:first-child { text-align: left; }
+  .facingHead span:nth-child(2) { display: none; }
+
+  .facingRow {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "name name"
+      "left right";
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-3) var(--space-3);
+  }
+  .facingName {
+    grid-area: name;
+    text-align: left;
+    font-weight: 500;
+  }
+  .facingSide[data-side="left"] {
+    grid-area: left;
+    flex-direction: row;
+  }
+  .facingSide[data-side="right"] { grid-area: right; }
+  /* the left bar grew from its right edge to meet the centre column; stacked,
+     both bars start at their own left edge and run the same way */
+  .facingSide[data-side="left"] .facingBar { transform-origin: 0 50%; }
+  .facingBar { height: 16px; }
+  .facingVal { font-size: var(--text-md); }
+
+  /* ---- the ring ---- */
+  .ringBlock { padding: var(--space-6) var(--space-4); gap: var(--space-5); }
+  .ringSay { min-width: 0; }
+
+  /* ---- the big figure ---- */
+  .bigCaption { margin-top: var(--space-4); }
+
+  /* ---- the stat row ----
+     auto-fit already gives one column at this width; what it does not do is
+     close the 56px gap that was sized for four columns side by side. */
+  .statRow { gap: var(--space-6); padding-top: var(--space-6); }
+
+  /* ---- sources ---- */
+  .paper { grid-template-columns: 56px 1fr; }
+  .cover { padding-top: var(--space-8); }
+}

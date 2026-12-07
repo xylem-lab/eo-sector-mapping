@@ -8,11 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
-<link rel="stylesheet" href="css/tokens.css?v=28">
-<link rel="stylesheet" href="css/components.css?v=28">
-<link rel="stylesheet" href="css/app.css?v=28">
-<link rel="stylesheet" href="css/report.css?v=28">
-<link rel="stylesheet" href="css/stage.css?v=28">
+<link rel="stylesheet" href="css/tokens.css?v=29">
+<link rel="stylesheet" href="css/components.css?v=29">
+<link rel="stylesheet" href="css/app.css?v=29">
+<link rel="stylesheet" href="css/report.css?v=29">
+<link rel="stylesheet" href="css/stage.css?v=29">
+<link rel="stylesheet" href="css/responsive.css?v=29">
 </head>
 <body>
 
@@ -112,8 +113,10 @@
   </div>
 
   <div class="mapStage" id="mapStage">
-    <svg class="map" id="map" role="img"
-         aria-label="World map with lines running from head offices to the African countries where they work"></svg>
+    <div class="mapScroll" id="mapScroll">
+      <svg class="map" id="map" role="img"
+           aria-label="World map with lines running from head offices to the African countries where they work"></svg>
+    </div>
 
     <aside class="mapPanel">
       <p class="mapPanelHead" id="panelhead"></p>
@@ -171,17 +174,20 @@
 
     <div class="tabs" id="tabs"></div>
 
-    <table class="orgTable">
-      <thead>
-        <tr>
-          <th scope="col">Organisation</th>
-          <th scope="col">Head office</th>
-          <th scope="col">Type</th>
-          <th scope="col" class="num">African countries</th>
-        </tr>
-      </thead>
-      <tbody id="orgBody"></tbody>
-    </table>
+    <div class="tableScroll" tabindex="0" role="region"
+         aria-label="All 31 organisations, scrolls sideways on a narrow screen">
+      <table class="orgTable">
+        <thead>
+          <tr>
+            <th scope="col">Organisation</th>
+            <th scope="col">Head office</th>
+            <th scope="col">Type</th>
+            <th scope="col" class="num">African countries</th>
+          </tr>
+        </thead>
+        <tbody id="orgBody"></tbody>
+      </table>
+    </div>
 
     <div class="method">
       <h3>How we picked the 31</h3>
@@ -209,7 +215,7 @@
           <div>
             <p class="paperTitle">Whose Priorities? Examining Inequities in Earth Observation
               Advancements Across Africa</p>
-            <p class="paperWho">Catherine Nakalembe, Hannah Devereux, Alana G.</p>
+            <p class="paperWho">Catherine Nakalembe, Taryn Devereux, Alana G.</p>
             <p class="paperWhere">The paper this page is built from.</p>
           </div>
         </div>
@@ -261,18 +267,18 @@
   <p class="stageHint" id="stageHint"></p>
 </section>
 
-<script src="js/vendor/lenis.min.js?v=28"></script>
-<script src="js/components.js?v=28"></script>
-<script src="js/icons.js?v=28"></script>
-<script src="js/flags.js?v=28"></script>
-<script src="js/figures.js?v=28"></script>
-<script src="js/carto.js?v=28"></script>
-<script src="js/world.js?v=28"></script>
-<script src="js/stage.js?v=28"></script>
-<script src="js/report.js?v=28"></script>
-<script src="js/app.js?v=28"></script>
-<script src="js/motion.js?v=28"></script>
-<script src="js/scroll.js?v=28"></script>
+<script src="js/vendor/lenis.min.js?v=29"></script>
+<script src="js/components.js?v=29"></script>
+<script src="js/icons.js?v=29"></script>
+<script src="js/flags.js?v=29"></script>
+<script src="js/figures.js?v=29"></script>
+<script src="js/carto.js?v=29"></script>
+<script src="js/world.js?v=29"></script>
+<script src="js/stage.js?v=29"></script>
+<script src="js/report.js?v=29"></script>
+<script src="js/app.js?v=29"></script>
+<script src="js/motion.js?v=29"></script>
+<script src="js/scroll.js?v=29"></script>
 
 </body>
 </html>
