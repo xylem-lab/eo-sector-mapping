@@ -411,7 +411,7 @@
         .catch(function () { return null; }),
       /* The submissions are optional in the same way: chapter 6 says so and
          nothing above it depends on this file. */
-      fetch('data/submissions.json?v=31').then(function (r) { return r.json(); })
+      fetch('data/submissions.json?v=32').then(function (r) { return r.json(); })
         .catch(function () { return null; })
     ]).then(function (res) {
       D = res[0];

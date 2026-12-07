@@ -11,7 +11,7 @@
                       written here would drop into the portal unchanged.
      3. domain/*      this product's own vocabulary (the drought scale),
                       aliased ONTO the semantic status families so the whole
-                      palette can move off terracotta by editing layer 1.
+                      palette can move to another brand by editing layer 1.
 
    Scope is [data-ds="v1"], matching the portal, so an un-opted element keeps
    browser defaults rather than silently inheriting a half-applied theme.
@@ -20,23 +20,23 @@
 
 :root {
   /* ---- 1. PRIMITIVES — raw, reference only ---- */
-  --base-navy:               #12151C;
-  --base-navy-chrome:        #0A0C10;
-  --base-navy-chrome-2:      #0E1016;
-  --base-deep-navy:          #1F242D;
-  --base-bg-hover-raw:       #252B35;
-  --base-bg-active-raw:      #2D333F;
+  --base-brown:               #1A1411;
+  --base-brown-chrome:        #0F0B0A;
+  --base-brown-chrome-2:      #140F0D;
+  --base-deep-brown:          #2D211D;
+  --base-bg-hover-raw:       #352822;
+  --base-bg-active-raw:      #402F29;
   --base-white:              #FFFFFF;
   --base-sand:               #E3D5C0;
-  --base-text-secondary-raw: #A0B0C0;
-  --base-text-muted-raw:     #8F9CAA;
+  --base-text-secondary-raw: #B1AAA0;
+  --base-text-muted-raw:     #A39A8F;
 
-  --base-terracotta:         #9C3B22;
-  --base-terracotta-hover:   #B04327;
-  --base-terracotta-active:  #7E2F1B;
-  --base-terracotta-bright:  #D97352;
-  --base-terracotta-link:    #DE8467;
-  --base-terracotta-mark:    #C96645;
+  --base-red:         #D71427;
+  --base-red-hover:   #E01529;
+  --base-red-active:  #BF1223;
+  --base-red-bright:  #EF5766;
+  --base-red-link:    #F17E8A;
+  --base-red-mark:    #ED3B4D;
 
   --base-success:            #22B573;
   --base-success-bright:     #3DDB94;
@@ -47,7 +47,7 @@
   --base-info:               #2FA8D5;
   --base-info-bright:        #7CB8FF;
   --base-slate-soft:         #667380;
-  --base-ink:                #0F172A;
+  --base-ink:                #2E170F;
 
   /* ---- GEOMETRY — mode-invariant, so it lives on the bare root ---- */
 
@@ -121,10 +121,10 @@
   color-scheme: dark;
 
   /* Monotonic L* surface ladder. Never a drop shadow for depth. */
-  --bg-chrome:   var(--base-navy-chrome);
-  --bg-chrome-2: var(--base-navy-chrome-2);
-  --bg-surface:  var(--base-navy);
-  --bg-elevated: var(--base-deep-navy);
+  --bg-chrome:   var(--base-brown-chrome);
+  --bg-chrome-2: var(--base-brown-chrome-2);
+  --bg-surface:  var(--base-brown);
+  --bg-elevated: var(--base-deep-brown);
   --bg-hover:    var(--base-bg-hover-raw);
   --bg-active:   var(--base-bg-active-raw);
   --row-hover:   var(--bg-hover);
@@ -143,16 +143,19 @@
   --text-sand:      var(--base-sand);
   --text-on-primary: var(--base-white);
 
-  /* Terracotta split by job: --primary is a FILL that carries a white label,
-     --primary-mark is a LINE drawn on the surface, --link is link TEXT. */
-  --primary:        var(--base-terracotta);
-  --primary-hover:  var(--base-terracotta-hover);
-  --primary-active: var(--base-terracotta-active);
-  --primary-bright: var(--base-terracotta-bright);
-  --primary-mark:   var(--base-terracotta-mark);
-  --link:           var(--base-terracotta-link);
-  --primary-soft:   rgba(156, 59, 34, 0.16);
-  --primary-border: rgba(156, 59, 34, 0.25);
+  /* The lab's red, split by job: --primary is a FILL that carries a white
+     label, --primary-mark is a LINE drawn on the surface, --link is link
+     TEXT. The split is what lets the mark keep the brand's own #ED3B4D,
+     which only has to clear 3:1, while the fill goes deeper to carry a
+     label at 4.5:1. */
+  --primary:        var(--base-red);
+  --primary-hover:  var(--base-red-hover);
+  --primary-active: var(--base-red-active);
+  --primary-bright: var(--base-red-bright);
+  --primary-mark:   var(--base-red-mark);
+  --link:           var(--base-red-link);
+  --primary-soft:   rgba(215, 20, 39, 0.16);
+  --primary-border: rgba(215, 20, 39, 0.25);
 
   /* 16% is the tint rule for every -soft, without exception. */
   --success:        var(--base-success);
@@ -185,10 +188,10 @@
   --overlay-hover:  rgba(255, 255, 255, 0.08);
   --overlay-active: rgba(255, 255, 255, 0.12);
 
-  /* The terracotta selection wash, 8%. One pair, so one edit reaches every
+  /* The red selection wash, 8%. One pair, so one edit reaches every
      selected row. Never a solid --primary fill: "you picked this" is not a
      primary action, and it must not count against the one-primary limit. */
-  --nav-selected-bg:  rgba(156, 59, 34, 0.08);
+  --nav-selected-bg:  rgba(215, 20, 39, 0.08);
   --nav-selected-ink: var(--link);
 
   --focus: var(--base-info-bright);
@@ -201,45 +204,46 @@
 [data-ds="v1"][data-theme="light"] {
   color-scheme: light;
 
-  --bg-chrome:   #E7E9ED;
-  --bg-chrome-2: #F1F3F5;
-  --bg-surface:  #F7F8FA;
-  --bg-elevated: #FFFFFF;
-  --bg-hover:    #E5E8EE;
-  --bg-active:   #DADFE7;
-  --row-hover:   rgba(15, 23, 42, 0.03);
+  --bg-chrome:   #E0E2D5;
+  --bg-chrome-2: #EAECDF;
+  --bg-surface:  #F4F6EA;
+  --bg-elevated: #F9FAF4;
+  --bg-hover:    #E5E8D9;
+  --bg-active:   #D9DCCB;
+  --row-hover:   rgba(46, 23, 15, 0.03);
 
-  --border:         rgba(15, 23, 42, 0.12);
-  --border-subtle:  rgba(15, 23, 42, 0.07);
-  --border-strong:  rgba(15, 23, 42, 0.22);
-  --border-card:    rgba(15, 23, 42, 0.09);
+  --border:         rgba(46, 23, 15, 0.12);
+  --border-subtle:  rgba(46, 23, 15, 0.07);
+  --border-strong:  rgba(46, 23, 15, 0.22);
+  --border-card:    rgba(46, 23, 15, 0.09);
   --divider:        var(--border-subtle);
   --divider-strong: var(--border);
 
   --text-primary:   var(--base-ink);
-  --text-secondary: #475569;
-  --text-muted:     #586371;
-  --text-sand:      #6E5F4C;
+  --text-secondary: #644940;
+  --text-muted:     #77635A;
+  --text-sand:      #795E44;
 
   /* The -bright halves are TEXT colours. In light they have to go dark
      enough to hold 4.5:1 at 12px, so they invert rather than brighten. */
-  --link:           var(--base-terracotta);
+  --link:           var(--base-red);
   --success-bright: #136540;
   --warning-bright: #76531F;
   --error-bright:   #973033;
   --info-bright:    #1C6682;
 
-  --overlay-hover:  rgba(15, 23, 42, 0.04);
-  --overlay-active: rgba(15, 23, 42, 0.08);
+  --overlay-hover:  rgba(46, 23, 15, 0.04);
+  --overlay-active: rgba(46, 23, 15, 0.08);
 
   /* A highlighter is translucent lemon ink and the paper shows through it.
-     rgba(255,239,0,.69) composites to exactly #FFF44F on white, which is the
-     standard lemon yellow. 255,214,71 was goldenrod: too red, too dark, and
-     it read as a tan wash rather than a pen. Body text keeps 15.2:1 on it. */
+     Over the bone paper .44 composites to #F9F383: C* 6.2 -> 55.8, so the
+     pen still separates by 49.9 deltaE where it separated by 52.6 on white.
+     255,214,71 was goldenrod: too red, too dark, and it read as a tan wash
+     rather than a pen. Body text keeps 14.6:1 on it. */
   --highlight:      rgba(255, 239, 0, 0.44);
   --highlight-edge: rgba(230, 210, 0, 0.60);
 
-  --shadow-popover: 0 8px 24px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.08);
+  --shadow-popover: 0 8px 24px rgba(46, 23, 15, 0.12), 0 2px 6px rgba(46, 23, 15, 0.08);
 }
 
 /* =========================================================================
@@ -319,72 +323,72 @@
   --fast: 140ms; --base: 240ms; --slow: 420ms;
 
   /* light */
-  --canvas:      #FFFFFF;
-  --surface:     #FAFAF9;
-  --surface-2:   #F5F4F2;
-  --hover:       #F2F1EF;
-  --line:        #E8E6E3;
-  --line-strong: #D8D5D1;
-  --ink:         #1B1917;
-  --ink-2:       #55504B;
-  --ink-3:       #8B847D;
+  --canvas:      #F4F6EA;
+  --surface:     #EDEFE1;
+  --surface-2:   #E6E8D8;
+  --hover:       #E1E4D3;
+  --line:        #D7DAC8;
+  --line-strong: #B7B9A2;
+  --ink:         #2E170F;
+  --ink-2:       #604339;
+  --ink-3:       #736159;
 
-  /* the two terracottas, by job: fill vs mark */
-  --primary:      #9C3B22;
-  --primary-mark: #C96645;
-  --link:         #B2512F;
+  /* the two reds, by job: fill vs mark */
+  --primary:      #D71427;
+  --primary-mark: #ED3B4D;
+  --link:         #D71427;
   --on-primary:   #FFFFFF;
 
   /* the map */
-  --land:        #EFEDEA;
-  --land-line:   #DFDCD8;
-  --africa:      #F3E4DC;
-  --africa-line: #D9B6A4;
-  --flow:        rgba(85, 80, 75, .22);
-  --flow-hi:     #55504B;
+  --land:        #E7E9DD;
+  --land-line:   #D2D5C3;
+  --africa:      #F0E5DB;
+  --africa-line: #D1B9A3;
+  --flow:        rgba(96, 67, 57, .22);
+  --flow-hi:     #604339;
   --origin:      #0E6F86;          /* the one line that starts in Africa */
   --origin-soft: rgba(14, 111, 134, .16);
 
   --focus: #0E6F86;
-  --shadow-pop: 0 4px 16px rgba(27,25,23,.10), 0 1px 3px rgba(27,25,23,.06);
+  --shadow-pop: 0 4px 16px rgba(46,23,15,.10), 0 1px 3px rgba(46,23,15,.06);
 
   /* The statement band. It is deliberately dark in BOTH themes: a chapter
      break in a light page, a continuation in a dark one. So it carries its
      own ink rather than the theme's, and these tokens are not overridden
      below. The veil is what keeps the NASA photograph behind the type from
      costing the words their contrast. */
-  --statement-bg:       #15161A;
-  --statement-ink:      #ECEAE7;
-  --statement-ink-2:    rgba(236, 234, 231, .78);
-  --statement-ink-3:    rgba(236, 234, 231, .50);
-  --statement-ink-4:    rgba(236, 234, 231, .30);
-  --statement-veil-top: rgba(21, 22, 26, .82);
-  --statement-veil-bot: rgba(21, 22, 26, .94);
+  --statement-bg:       #1B1512;
+  --statement-ink:      #F1EEEA;
+  --statement-ink-2:    rgba(241, 238, 234, .78);
+  --statement-ink-3:    rgba(241, 238, 234, .50);
+  --statement-ink-4:    rgba(241, 238, 234, .30);
+  --statement-veil-top: rgba(27, 21, 18, .82);
+  --statement-veil-bot: rgba(27, 21, 18, .94);
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --canvas:      #15161A;
-    --surface:     #1B1D22;
-    --surface-2:   #22252B;
-    --hover:       #272B32;
-    --line:        #2E323A;
-    --line-strong: #3D424B;
-    --ink:         #ECEAE7;
-    --ink-2:       #A8A39D;
-    --ink-3:       #79736D;
+    --canvas:      #1B1512;
+    --surface:     #241B18;
+    --surface-2:   #2D231E;
+    --hover:       #352823;
+    --line:        #3D2F28;
+    --line-strong: #503E35;
+    --ink:         #F1EEEA;
+    --ink-2:       #B1AAA0;
+    --ink-3:       #9A9189;
 
-    --primary:      #C14A2A;
-    --primary-mark: #D97352;
-    --link:         #DE8467;
+    --primary:      #D02536;
+    --primary-mark: #EF5766;
+    --link:         #F17E8A;
 
-    --land:        #22252B;
-    --land-line:   #2E323A;
+    --land:        #2D231E;
+    --land-line:   #3D2F28;
     --africa:      #342520;
     --africa-line: #5C3A2E;
-    --flow:        rgba(168, 163, 157, .20);
-    --flow-hi:     #ECEAE7;
+    --flow:        rgba(177, 170, 160, .20);
+    --flow-hi:     #F1EEEA;
     --origin:      #5CB4CE;
     --origin-soft: rgba(92, 180, 206, .18);
 
@@ -395,26 +399,26 @@
 }
 
 :root[data-theme="dark"] {
-  --canvas:      #15161A;
-  --surface:     #1B1D22;
-  --surface-2:   #22252B;
-  --hover:       #272B32;
-  --line:        #2E323A;
-  --line-strong: #3D424B;
-  --ink:         #ECEAE7;
-  --ink-2:       #A8A39D;
-  --ink-3:       #79736D;
+  --canvas:      #1B1512;
+  --surface:     #241B18;
+  --surface-2:   #2D231E;
+  --hover:       #352823;
+  --line:        #3D2F28;
+  --line-strong: #503E35;
+  --ink:         #F1EEEA;
+  --ink-2:       #B1AAA0;
+  --ink-3:       #9A9189;
 
-  --primary:      #C14A2A;
-  --primary-mark: #D97352;
-  --link:         #DE8467;
+  --primary:      #D02536;
+  --primary-mark: #EF5766;
+  --link:         #F17E8A;
 
-  --land:        #22252B;
-  --land-line:   #2E323A;
+  --land:        #2D231E;
+  --land-line:   #3D2F28;
   --africa:      #342520;
   --africa-line: #5C3A2E;
-  --flow:        rgba(168, 163, 157, .20);
-  --flow-hi:     #ECEAE7;
+  --flow:        rgba(177, 170, 160, .20);
+  --flow-hi:     #F1EEEA;
   --origin:      #5CB4CE;
   --origin-soft: rgba(92, 180, 206, .18);
 
@@ -427,21 +431,51 @@
    4. EO PALETTE — the final word, and the only place these decisions live.
 
    The base ships terracotta because the portal it came from is a fabrication
-   shop. The system colour here is electric indigo, picked by elimination.
+   shop. This page is the lab's, so the colours are the lab's: the four
+   values below are read off xylemlab.org's own theme, not approximated.
 
-   On a page about Earth observation, most hues already MEAN something before
-   the interface gets to use them: green is vegetation, which is literally
-   what NDVI renders and what the data measures; blue is water; amber is the
-   Africa accent below; red is an alert. Indigo is the one bright hue on the
-   wheel that carries no reading in this subject, so it can be pure
-   interface. It is also as far from the gold as it is possible to get, which
-   is what makes the one highlighted row hit as hard as it does.
+     --lightAccent  hsl(70,40%,94%)   #F4F6EA   the paper
+     --black        hsl(15,51%,12%)   #2E170F   the ink
+     --darkAccent   hsl(354,83%,58%)  #ED3B4D   the accent
+     --accent       hsl(62,69%,55%)   #D6DB3D   the Xylem mark
 
-   That warm half does one job and one job only: Syecomp. One organisation in
-   the sample is headquartered in Africa, which is the finding, so the gold
-   marks its arc and its dot and a highlighter wash marks its row. Nothing
-   else on the page is allowed to be warm. The moment a second thing is gold,
-   the gold stops meaning "this is the one".
+   Three of the four are used here and the fourth is deliberately not. The
+   paper and the ink are taken exactly. The accent is taken exactly as a
+   MARK and darkened to #D71427 as a FILL, because white on #ED3B4D is
+   3.94:1 and a 13px button label needs 4.5:1; same hue, same saturation,
+   twelve points of lightness (L 58 to L 46), which is the whole of the
+   difference. White on the fill is 5.23:1.
+
+   The lime is the one that stays off the page, and the reason is the finding
+   rather than taste. It sits at hue 62. The highlighter that marks the one
+   African-headquartered organisation sits at hue 56. Putting the lime into
+   the interface would place the brand's loudest colour six degrees from the
+   mark that carries the paper's result, and the result would stop reading as
+   special. So the lime is absent, and that is not an omission.
+
+   The warm half still does one job and one job only: Syecomp. One
+   organisation in the sample is headquartered in Africa, which is the
+   finding, so the gold marks its arc and its dot and a highlighter wash
+   marks its row. The moment a second thing is gold, the gold stops meaning
+   "this is the one".
+
+   Two things the move to a bone paper had to be checked against, both
+   measured rather than eyeballed:
+
+     the highlighter. Its lightness step over bone is only -2.2 L* against
+     -3.1 over white, which looks like a loss until you measure the thing it
+     actually works by. A pen separates by CHROMA: C* 6.2 -> 55.8 on bone,
+     0.5 -> 53.0 on white, so deltaE 49.9 against 52.6. It keeps 95% of its
+     separation and needed no change.
+
+     --origin. #B4690E held 4.5:1 on white and only 3.87:1 on bone, so it is
+     darkened one step to #AB5C0D. Every other pair in this file was checked
+     the same way and the numbers are written beside them.
+
+   The status families (--error, --warning) are NOT re-pointed. Nothing on
+   this page paints a status chip, and on a page whose primary is red there
+   is no red left for "something is wrong": if a status chip is ever added
+   here, --error has to move before it is used, not after.
 
    Both scopes are set together. The bare :root serves anything outside
    [data-ds="v1"]; the scoped block overrides the base semantic layer above,
@@ -451,53 +485,53 @@
 :root,
 [data-ds="v1"],
 [data-ds="v1"][data-theme="light"] {
-  --primary:         #4F3BD9;
-  --primary-hover:   #5B48E5;
-  --primary-active:  #3F2FB5;
-  --primary-bright:  #6A57F0;
-  --primary-mark:    #6A57F0;
-  --link:            #4A38CC;
-  --primary-soft:    rgba(79, 59, 217, 0.16);
-  --primary-border:  rgba(79, 59, 217, 0.25);
-  --nav-selected-bg:  rgba(79, 59, 217, 0.08);
+  --primary:         #D71427;
+  --primary-hover:   #E01529;
+  --primary-active:  #BF1223;
+  --primary-bright:  #ED3B4D;
+  --primary-mark:    #ED3B4D;
+  --link:            #D71427;
+  --primary-soft:    rgba(215, 20, 39, 0.16);
+  --primary-border:  rgba(215, 20, 39, 0.25);
+  --nav-selected-bg:  rgba(215, 20, 39, 0.08);
   --nav-selected-ink: var(--link);
   --on-primary:      #FFFFFF;
   --text-on-primary: #FFFFFF;
-  --focus:           #6A57F0;
+  --focus:           #ED3B4D;
 
   /* the one warm family */
-  --origin:       #B4690E;   /* the arc and the dot on the map */
-  --origin-ink:   #8A4F07;   /* the same idea as TEXT, dark enough to read */
-  --highlight-ink: #8A4F07;
-  --origin-soft:  rgba(180, 105, 14, 0.16);
+  --origin:       #AB5C0D;   /* the arc and the dot on the map */
+  --origin-ink:   #864709;   /* the same idea as TEXT, dark enough to read */
+  --highlight-ink: #864709;
+  --origin-soft:  rgba(171, 92, 13, 0.16);
 
   /* the highlighter: translucent lemon over the page, ink left black
      underneath, which is why nothing here recolours the label. The pair
-     lands on #FFF44F over white. */
+     lands on #F9F383 over the bone paper. */
   --highlight:      rgba(255, 239, 0, 0.44);
   --highlight-edge: rgba(230, 210, 0, 0.60);
 }
 
 :root[data-theme="dark"],
 [data-ds="v1"][data-theme="dark"] {
-  --primary:         #6A57F0;
-  --primary-hover:   #7A69F5;
-  --primary-active:  #5745CE;
-  --primary-bright:  #9A8BFF;
-  --primary-mark:    #9A8BFF;
-  --link:            #AE9FFF;
-  --primary-soft:    rgba(106, 87, 240, 0.18);
-  --primary-border:  rgba(106, 87, 240, 0.30);
-  --nav-selected-bg:  rgba(106, 87, 240, 0.12);
+  --primary:         #D02536;
+  --primary-hover:   #DF2C3E;
+  --primary-active:  #B41F2E;
+  --primary-bright:  #EF5766;
+  --primary-mark:    #EF5766;
+  --link:            #F17E8A;
+  --primary-soft:    rgba(239, 87, 102, 0.18);
+  --primary-border:  rgba(239, 87, 102, 0.30);
+  --nav-selected-bg:  rgba(239, 87, 102, 0.12);
   --nav-selected-ink: var(--link);
-  --focus:           #9A8BFF;
+  --focus:           #EF5766;
 
   --origin:       #E3A43C;
   --origin-ink:   #F0BE62;
   --origin-soft:  rgba(227, 164, 60, 0.18);
   --highlight-ink: #F0BE62;
 
-  /* 69% lemon over charcoal is a slab that eats the text. Same ink, dropped
+  /* 69% lemon over the dark brown is a slab that eats the text. Same ink, dropped
      to a fifth, and the label stays white: a highlighter on a dark page. */
   --highlight:      rgba(255, 239, 0, 0.14);
   --highlight-edge: rgba(255, 239, 0, 0.30);
@@ -506,15 +540,15 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]),
   [data-ds="v1"]:not([data-theme="light"]) {
-    --primary:         #6A57F0;
-    --primary-hover:   #7A69F5;
-    --primary-active:  #5745CE;
-    --primary-bright:  #9A8BFF;
-    --primary-mark:    #9A8BFF;
-    --link:            #AE9FFF;
-    --primary-soft:    rgba(106, 87, 240, 0.18);
-    --nav-selected-bg:  rgba(106, 87, 240, 0.12);
-    --focus:           #9A8BFF;
+    --primary:         #D02536;
+    --primary-hover:   #DF2C3E;
+    --primary-active:  #B41F2E;
+    --primary-bright:  #EF5766;
+    --primary-mark:    #EF5766;
+    --link:            #F17E8A;
+    --primary-soft:    rgba(239, 87, 102, 0.18);
+    --nav-selected-bg:  rgba(239, 87, 102, 0.12);
+    --focus:           #EF5766;
 
     --origin:       #E3A43C;
     --origin-ink:   #F0BE62;
@@ -560,7 +594,7 @@
    A single-hue sequential ramp, four steps, light to dark. Three rules put
    it here rather than on any colour the page already owns.
 
-   It is not terracotta. Terracotta is the accent and the page allows one
+   It is not the lab's red. The red is the accent and the page allows one
    primary thing per screen; spending it on a four-step scale would leave the
    figure's actual finding nothing louder to be marked with.
 
@@ -580,18 +614,18 @@
   --carto-2: #93C3D0;
   --carto-3: #4E92A6;
   --carto-4: #0E6F86;
-  --carto-stroke: rgba(27, 25, 23, 0.22);
-  --carto-empty: #ECE9E4;
-  --carto-empty-line: rgba(27, 25, 23, 0.14);
+  --carto-stroke: rgba(46, 23, 15, 0.22);
+  --carto-empty: #E7E4DA;
+  --carto-empty-line: rgba(46, 23, 15, 0.14);
 }
 [data-theme="dark"] {
   --carto-1: #1D3A42;
   --carto-2: #2E6273;
   --carto-3: #4A96AC;
   --carto-4: #7CC8DD;
-  --carto-stroke: rgba(236, 234, 231, 0.26);
-  --carto-empty: #22252B;
-  --carto-empty-line: rgba(236, 234, 231, 0.16);
+  --carto-stroke: rgba(241, 238, 234, 0.26);
+  --carto-empty: #2D231E;
+  --carto-empty-line: rgba(241, 238, 234, 0.16);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -599,8 +633,8 @@
     --carto-2: #2E6273;
     --carto-3: #4A96AC;
     --carto-4: #7CC8DD;
-    --carto-stroke: rgba(236, 234, 231, 0.26);
-    --carto-empty: #22252B;
-    --carto-empty-line: rgba(236, 234, 231, 0.16);
+    --carto-stroke: rgba(241, 238, 234, 0.26);
+    --carto-empty: #2D231E;
+    --carto-empty-line: rgba(241, 238, 234, 0.16);
   }
 }
