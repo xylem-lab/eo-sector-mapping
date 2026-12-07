@@ -208,19 +208,57 @@
              '<span class="n">' + o.af.length + '</span></span>';
     }).join('');
 
-    /* The head earns its line only while the list is NARROWED. At rest it was
-       captioning a list that captions itself: the rows are the organisations
-       and the count is on the page twice already. Pressed on a stacked point
-       it is load-bearing, because without it the list quietly gets shorter and
-       reads as data going missing rather than as a filter. */
-    var head = $('#panelhead');
-    head.hidden = !g;
-    head.innerHTML = g
-      ? '<b>' + esc(g.hq) + '</b><span>' + g.ids.length + ' of ' + sorted.length +
-        ', one head office point</span>'
-      : '';
-
+    panelHead();
     bindRows();
+  }
+
+  /* The panel's head row, and the only home of the Clear control.
+
+     It used to be two separate things in two places. The head earned its line
+     only while the list was NARROWED by a stacked point: at rest it captioned
+     a list that captions itself, since the rows are the organisations and the
+     count is on the page twice already. Pressed on a stack it is load-bearing,
+     because without it the list quietly gets shorter and reads as data going
+     missing rather than as a filter. Clear, meanwhile, sat in the global
+     masthead, disabled, on all six chapters, for a control that can only do
+     anything inside this one. It carried the longest label in the bar to say
+     nothing most of the time.
+
+     So the row now appears whenever there is something to clear OR something
+     narrowed, and holds both: what is being shown on the left, the way out of
+     it hard right. When only an organisation is selected the left side stays
+     empty on purpose. The detail block directly below already names it, and
+     captioning it again is the same repetition the head was taken out of.    */
+  function panelHead() {
+    var head = $('#panelhead');
+    if (!head) return;
+    var g = stackFilter === null ? null : stacks[stackFilter];
+    var on = !!g || sel !== null;
+
+    head.hidden = !on;
+    if (!on) { head.innerHTML = ''; return; }
+
+    head.innerHTML =
+      '<span class="panelHeadText">' + (g
+        ? '<b>' + esc(g.hq) + '</b><span>' + g.ids.length + ' of ' + sorted.length +
+          ', one head office point</span>'
+        : '') + '</span>' +
+      C.button({
+        icon: 'close', label: 'Clear', size: 'sm', className: 'js-clear',
+        title: 'Show every organisation again'
+      });
+
+    /* Two ways out, because there are two things the row can be reporting.
+       Selecting an organisation is the usual one and select() toggles it off.
+       A stack narrowing with nothing selected only exists for the instant
+       between bindDots setting it and select() running, so it is never
+       painted, but a button that can be drawn and cannot act is a bug waiting
+       for the next change to that handler. */
+    var b = head.querySelector('.js-clear');
+    if (b) b.addEventListener('click', function () {
+      if (sel !== null) select(sel);
+      else if (stackFilter !== null) { stackFilter = null; renderList(); }
+    });
   }
 
   /* the arcs arrive once; a reader who asked for no animation gets them
@@ -289,8 +327,7 @@
 
     detail(sel === null ? null : byId[sel]);
 
-    var clear = $('.js-clear');
-    if (clear) clear.disabled = (sel === null && stackFilter === null);
+    panelHead();
 
     if (sel !== null) {
       var row = document.querySelector('.dsNavItem[data-key="' + sel + '"]');
@@ -344,13 +381,9 @@
   function renderChrome() {
     $('#chrome').innerHTML =
       C.button({ label: 'Present', size: 'md', variant: 'primary', className: 'js-present' }) +
-      C.button({ icon: 'close', label: 'Clear selection', size: 'md', className: 'js-clear', disabled: true }) +
       C.button({ icon: 'moon', size: 'md', ariaLabel: 'Switch theme', className: 'js-theme' });
     $('.js-present').addEventListener('click', function () {
       if (window.STAGE) window.STAGE.enter();
-    });
-    $('.js-clear').addEventListener('click', function () {
-      if (sel !== null) select(sel);
     });
     $('.js-theme').addEventListener('click', function () {
       setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
@@ -378,7 +411,7 @@
         .catch(function () { return null; }),
       /* The submissions are optional in the same way: chapter 6 says so and
          nothing above it depends on this file. */
-      fetch('data/submissions.json?v=30').then(function (r) { return r.json(); })
+      fetch('data/submissions.json?v=31').then(function (r) { return r.json(); })
         .catch(function () { return null; })
     ]).then(function (res) {
       D = res[0];

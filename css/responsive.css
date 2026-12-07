@@ -94,25 +94,13 @@ html { overflow-x: clip; }
        Present        drives a full-screen presentation built for a projector
                       in a webinar. There is nothing it can usefully do on a
                       phone, and it is the widest control in the bar.
-       Clear's label  the button stays, because you can still select an
-                      organisation by pressing a dot and you need a way back.
-                      It keeps its 32px height and becomes the close glyph. */
+
+     Clear used to be the third thing cut here, down to its close glyph. It
+     is no longer in the masthead at all: it moved into the map panel's head
+     row, beside the list it acts on, so there is nothing left to shed. */
   .masthead { padding: 0 var(--space-4); gap: var(--space-2); }
   .wordmark, .mastDot { display: none; }
   .masthead .js-present { display: none; }
-  .masthead .js-clear > span:not(.dsBtnCount) {
-    /* clip-based hiding, not display:none, so the button keeps its accessible
-       name for a screen reader while the glyph is all that is drawn */
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .masthead .js-clear { padding-inline: var(--space-2); }
 
   /* ---- the map pans instead of shrinking ----
 

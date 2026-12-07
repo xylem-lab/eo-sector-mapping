@@ -217,15 +217,35 @@ html { scroll-behavior: smooth; }
   box-shadow: var(--shadow-pop);
   overflow: hidden;
 }
+/* A split row: what is being shown on the left, the way out of it hard right.
+   It carries the Clear control, which used to live in the global masthead and
+   was disabled on five chapters out of six. The vertical padding is --space-2
+   rather than --space-3 because a 28px button inside 12px padding makes a
+   56px bar hanging over the map; 8px puts the row at 44px, which is the
+   button plus its own breathing room and nothing more. */
 .mapPanelHead {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-2);
-  padding: var(--space-3);
+  padding: var(--space-2) var(--space-3);
   border-bottom: 1px solid var(--line);
   font-size: var(--text-sm);
   color: var(--ink-3);
 }
+/* The text side is empty whenever only an organisation is selected: the
+   detail block below already names it. min-width: 0 so the stack caption
+   truncates rather than pushing the button off the panel's edge. */
+.panelHeadText {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mapPanelHead .dsBtn { flex: 0 0 auto; }
 .mapPanelHead b { color: var(--ink); font-weight: 600; }
 /* display: flex above beats the user-agent's [hidden] { display: none }, so
    hiding it needs saying here or the empty head keeps its padding and rule. */
