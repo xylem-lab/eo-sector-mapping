@@ -407,7 +407,7 @@
       fetch('data/edges.json').then(function (r) { return r.json(); }),
       fetch('img/logos/logos.json').then(function (r) { return r.json(); })
         .catch(function () { return {}; }),
-      fetch('data/cartogram.json').then(function (r) { return r.json(); })
+      fetch('data/cartogram.json?v=31').then(function (r) { return r.json(); })
         .catch(function () { return null; }),
       /* The submissions are optional in the same way: chapter 6 says so and
          nothing above it depends on this file. */
